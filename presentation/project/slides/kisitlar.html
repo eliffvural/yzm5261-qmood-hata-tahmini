@@ -1,0 +1,22 @@
+<section id="kisitlar" class="ikinci" lang="tr">
+<div class="ust">
+<p class="kas">06 · Sonuç · Geçerlilik tehditleri</p>
+<h2>Sonuçları sınırlayan dört durum</h2>
+</div>
+<div class="sira2" style="flex:1">
+<div class="kart"><h3>Yapı geçerliliği</h3><p class="kart-metin">Metrikleri kendi çıkarıcımız hesapladı; tanım farkları olabilir. Moose ile doğrulama ve farkların açıkça raporlanmasıyla azaltıldı.</p></div>
+<div class="kart"><h3>İç geçerlilik</h3><p class="kart-metin">Hiperparametre ayarı yapılmadı, eşik 0,5. Tüm modeller aynı koşul ve katlarda; SMOTE yalnızca eğitimde.</p></div>
+<div class="kart turuncu"><h3>Dış geçerlilik</h3><p class="kart-metin">AS1 ve AS3 tek sistemde (Lucene). AS2’de 5 sistem kullanılması riski kısmen azaltıyor.</p></div>
+<div class="kart turuncu"><h3>Sonuç geçerliliği</h3><p class="kart-metin">Eğilim testleri 8 sürüme, AS3 63 hatalı sınıfa dayanıyor; korelasyonlar zayıf–orta. Çoklu test düzeltmesi uygulandı; korelasyon nedensellik değil.</p></div>
+</div>
+<div class="alt"><p class="alt-yazi">YZM 5261 · Lucene: QMOOD ve hata tahmini</p><div class="no"></div></div>
+<aside>“Çalışmanın kısıtlarını dürüstçe söylemek istiyorum.
+
+Yapı geçerliliği: metrikleri kendi aracımla hesapladım, tanım farkları sonuçları etkileyebilir. Bunu Moose ile doğrulayarak ve farkları açıkça raporlayarak azalttım.
+
+İç geçerlilik: modellerin ayarlarını optimize etmedim. Ama hepsini aynı koşullarda, aynı veri bölünmelerinde karşılaştırdım; bu yüzden kıyas adil.
+
+Dış geçerlilik: AS1 ve AS3 sadece Lucene üzerinde. Sonuçları başka sistemlere doğrudan genelleyemem.
+
+Sonuç geçerliliği: eğilim testi 8 sürüme dayanıyor, AS3’te 63 hatalı sınıf var ve korelasyonlar zayıf ile orta arasında. Çok sayıda test yaptığım için Benjamini–Hochberg düzeltmesi uyguladım. Son olarak: korelasyon nedensellik değildir; anlaşılırlık düşük diye hata çıkıyor diyemem, sadece birlikte görüldüklerini söyleyebilirim.”</aside>
+</section>

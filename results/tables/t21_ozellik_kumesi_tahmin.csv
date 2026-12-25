@@ -1,0 +1,13 @@
+,,AUC,AUC,MCC,MCC
+,,mean,std,mean,std
+model,kume,,,,
+Lojistik Regresyon,CK+OO + QMOOD (26),0.705,0.073,0.198,0.095
+Lojistik Regresyon,CK+OO metrikleri (17),0.685,0.076,0.164,0.09
+Lojistik Regresyon,QMOOD metrikleri (9),0.674,0.08,0.159,0.071
+Lojistik Regresyon,QMOOD nitelikleri (6),0.706,0.075,0.176,0.076
+Lojistik Regresyon,Yalnızca LOC,0.65,0.092,0.118,0.098
+Rastgele Orman,CK+OO + QMOOD (26),0.728,0.047,0.167,0.1
+Rastgele Orman,CK+OO metrikleri (17),0.73,0.042,0.224,0.129
+Rastgele Orman,QMOOD metrikleri (9),0.688,0.054,0.138,0.088
+Rastgele Orman,QMOOD nitelikleri (6),0.637,0.05,0.089,0.086
+Rastgele Orman,Yalnızca LOC,0.589,0.072,0.076,0.071

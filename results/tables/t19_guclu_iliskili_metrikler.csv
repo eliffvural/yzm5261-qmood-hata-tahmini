@@ -1,0 +1,15 @@
+metrik_1,metrik_2,spearman_rho
+lcom,numberOfMethods,1.0
+numberOfLinesOfCode,rfc,0.955
+numberOfLinesOfCode,wmc,0.954
+rfc,wmc,0.928
+numberOfMethods,wmc,0.867
+lcom,wmc,0.867
+cbo,fanOut,0.848
+fanOut,rfc,0.845
+numberOfMethods,rfc,0.841
+lcom,rfc,0.841
+numberOfLinesOfCode,numberOfMethods,0.829
+lcom,numberOfLinesOfCode,0.828
+numberOfMethods,numberOfPublicMethods,0.803
+lcom,numberOfPublicMethods,0.803

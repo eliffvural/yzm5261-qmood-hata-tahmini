@@ -1,0 +1,8 @@
+,Lojistik Regresyon,Karar Ağacı,KNN,Rastgele Orman,XGBoost,LightGBM,CatBoost
+Lojistik Regresyon,1.0,0.0,0.0,0.0,0.4587,1.0,0.1286
+Karar Ağacı,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+KNN,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+Rastgele Orman,0.0,0.0,0.0,1.0,0.0678,0.0001,0.3057
+XGBoost,0.4587,0.0,0.0,0.0678,1.0,0.6075,0.9947
+LightGBM,1.0,0.0,0.0,0.0001,0.6075,1.0,0.2107
+CatBoost,0.1286,0.0,0.0,0.3057,0.9947,0.2107,1.0

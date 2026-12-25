@@ -1,0 +1,36 @@
+hedef,model,AUC_cpdp,MCC_cpdp,AUC_wpdp,MCC_wpdp
+eclipse,Lojistik Regresyon,0.758,0.288,0.79,0.436
+eclipse,Karar Ağacı,0.573,0.138,0.681,0.342
+eclipse,KNN,0.634,0.161,0.789,0.403
+eclipse,Rastgele Orman,0.746,0.361,0.862,0.511
+eclipse,XGBoost,0.716,0.362,0.854,0.532
+eclipse,LightGBM,0.694,0.326,0.847,0.532
+eclipse,CatBoost,0.685,0.329,0.846,0.51
+equinox,Lojistik Regresyon,0.739,0.358,0.806,0.426
+equinox,Karar Ağacı,0.641,0.331,0.662,0.324
+equinox,KNN,0.708,0.364,0.739,0.328
+equinox,Rastgele Orman,0.766,0.349,0.79,0.385
+equinox,XGBoost,0.692,0.312,0.796,0.363
+equinox,LightGBM,0.719,0.292,0.791,0.35
+equinox,CatBoost,0.74,0.287,0.801,0.392
+lucene,Lojistik Regresyon,0.641,0.126,0.708,0.185
+lucene,Karar Ağacı,0.526,0.04,0.582,0.139
+lucene,KNN,0.585,0.12,0.712,0.212
+lucene,Rastgele Orman,0.656,0.184,0.727,0.255
+lucene,XGBoost,0.602,0.284,0.68,0.197
+lucene,LightGBM,0.618,0.232,0.684,0.2
+lucene,CatBoost,0.639,0.244,0.699,0.225
+mylyn,Lojistik Regresyon,0.723,0.246,0.773,0.31
+mylyn,Karar Ağacı,0.574,0.125,0.624,0.223
+mylyn,KNN,0.622,0.147,0.704,0.224
+mylyn,Rastgele Orman,0.687,0.297,0.782,0.329
+mylyn,XGBoost,0.698,0.283,0.778,0.324
+mylyn,LightGBM,0.681,0.254,0.776,0.323
+mylyn,CatBoost,0.71,0.282,0.791,0.339
+pde,Lojistik Regresyon,0.711,0.222,0.747,0.263
+pde,Karar Ağacı,0.562,0.098,0.595,0.167
+pde,KNN,0.643,0.169,0.706,0.257
+pde,Rastgele Orman,0.702,0.268,0.772,0.275
+pde,XGBoost,0.705,0.247,0.756,0.232
+pde,LightGBM,0.705,0.234,0.753,0.234
+pde,CatBoost,0.702,0.252,0.75,0.242

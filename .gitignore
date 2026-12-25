@@ -1,0 +1,20 @@
+# Ham veriler: büyük ve yeniden indirilebilir (src/00_veri_indir.sh)
+data/raw/
+
+# Python ve araç çıktıları
+__pycache__/
+*.pyc
+.venv/
+catboost_info/
+
+# LaTeX ara dosyaları
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Kişisel çalışma notları
+CALISMA_NOTLARI.md
+
+# İşletim sistemi
+.DS_Store

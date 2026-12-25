@@ -1,0 +1,7 @@
+bizim_metrik,moose_metrik,spearman_rho,p_degeri,birebir_ayni_%
+NOM,numberOfMethods,0.966,0.0e+00,19.6
+NOM+yapici,numberOfMethods,0.944,1.4e-310,55.4
+CIS,numberOfPublicMethods,0.956,0.0e+00,30.9
+CIS+yapici,numberOfPublicMethods,0.942,3.6e-307,60.7
+alan_sayisi,numberOfAttributes,0.995,0.0e+00,97.8
+alt_tip_sayisi,noc,0.902,1.7e-236,92.1

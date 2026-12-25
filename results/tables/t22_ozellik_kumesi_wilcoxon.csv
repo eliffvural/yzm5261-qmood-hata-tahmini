@@ -1,0 +1,9 @@
+model,kume,AUC_farki_CK_ya_gore,wilcoxon_p
+Rastgele Orman,Yalnızca LOC,-0.141,0.0
+Rastgele Orman,QMOOD nitelikleri (6),-0.094,0.0
+Rastgele Orman,QMOOD metrikleri (9),-0.043,0.0007
+Rastgele Orman,CK+OO + QMOOD (26),-0.002,0.874
+Lojistik Regresyon,Yalnızca LOC,-0.035,0.1229
+Lojistik Regresyon,QMOOD nitelikleri (6),0.022,0.2872
+Lojistik Regresyon,QMOOD metrikleri (9),-0.011,0.7164
+Lojistik Regresyon,CK+OO + QMOOD (26),0.02,0.016

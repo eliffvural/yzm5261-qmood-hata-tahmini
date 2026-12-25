@@ -1,0 +1,702 @@
+%% YZM 5261 - Yazılım Ölçütlerinde İleri Konular - Proje 1 Raporu
+%% Ders şablonu (IEEEtran, conference) temel alınmıştır.
+%% Derleme: Overleaf'te pdfLaTeX ile ya da yerelde `tectonic main.tex` (XeLaTeX) ile.
+%% Kaynak dosyalar: IEEEtran.cls (ders şablonundaki özel "ozet" ve "IEEEanahtar" ortamlarını içerir),
+%% sekiller/*.pdf (proje1-hibrit/results/figures klasöründen kopyalanmıştır).
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% --- Türkçe karakterler: pdfLaTeX (Overleaf varsayılanı) ve XeLaTeX ile çalışır ---
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+% Türkçe heceleme; shorthands=off -> babel'in "=" gibi karakterleri değiştirmesini engeller
+\usepackage[shorthands=off,turkish]{babel}
+\addto\captionsturkish{%
+  \renewcommand{\abstractname}{Abstract}%
+  \renewcommand{\figurename}{Şekil}%
+  \renewcommand{\tablename}{Tablo}}
+\def\IEEEkeywordsname{Keywords}
+
+\usepackage{cite}
+\usepackage{graphicx}
+\graphicspath{{sekiller/}}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{url}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+
+\title{Nesneye Dayalı Kalite Niteliklerinin Evrimi ve Hata Eğilimi ile İlişkisi: Apache Lucene Üzerinde QMOOD ve Makine Öğrenmesi Tabanlı Hibrit Bir İnceleme}
+
+% !!! YAZAR BİLGİLERİNİ DOLDURUNUZ !!!
+\author{\IEEEauthorblockN{Ad Soyad 1, Öğrenci No 1 \\ Ad Soyad 2, Öğrenci No 2}
+\IEEEauthorblockA{Bölüm Adı\\
+Üniversite Adı\\
+Şehir, Türkiye\\
+\{eposta1, eposta2\}@ornek.edu.tr}
+}
+
+\maketitle
+
+\begin{ozet}
+Nesneye dayalı tasarım kalitesini ölçen QMOOD modeli yazılım evrimi çalışmalarında sıkça kullanılmasına karşın, ürettiği kalite puanlarının gerçek hata eğilimiyle ne ölçüde örtüştüğü az incelenmiştir. Bu çalışmada Apache Lucene'in 1.9.1--3.0.0 arasındaki on sürümü için QMOOD'un 11 tasarım metriği, Bansiya ve Davis'in tanımlarına uygun olarak geliştirdiğimiz bir Java ayrıştırıcısı ile hesaplanmış ve Moose aracının değerleriyle doğrulanmıştır (Spearman $\rho=0{,}90$--$0{,}99$). Toplam Kalite İndeksi (TQI) sürümler boyunca anlamlı biçimde artmıştır ($\rho=0{,}93$; $p=0{,}001$); ancak katkı analizi bu artışın büyük ölçüde sistem boyutundan kaynaklandığını, boyuttan arındırılmış TQI'nın ise azalma eğiliminde olduğunu ($4{,}01\rightarrow3{,}76$) göstermiştir. Anlaşılırlık niteliği tutarlı biçimde düşmüştür ($\rho=-0{,}91$; $p=0{,}002$). İkinci aşamada Bug Prediction Dataset'teki beş sistemin 5371 sınıfı üzerinde yedi sınıflandırıcı, SMOTE ve $5\times5$ tekrarlı çapraz doğrulama ile karşılaştırılmıştır. Rastgele Orman en yüksek ortalama başarıyı vermiş (MCC=0,351; AUC=0,787), ancak Friedman--Nemenyi testine göre ilk beş model arasında anlamlı fark bulunmamıştır. Doğruluk (accuracy) ölçütünün dengesiz veride yanıltıcı olduğu, hiçbir hata tahmin etmeyen taban modelin 0,806 doğruluk elde etmesiyle gösterilmiştir. SHAP analizi bağlaşım (fanOut) ve boyut metriklerini en etkili özellikler olarak belirlemiştir. Son olarak sınıf düzeyinde QMOOD nitelikleri ile hata sayıları ilişkilendirilmiş; Anlaşılırlık, sınıf büyüklüğü kontrol edildikten sonra da hatalarla anlamlı ilişkili tek olumsuz nitelik olmuştur (kısmi $\rho=-0{,}165$; $q<0{,}001$). Bulgular, QMOOD'un boyuttan arındırılarak ve nitelik düzeyinde yorumlanması gerektiğini ve Lucene'de zamanla düşen anlaşılırlığın gerçek bir risk sinyali taşıdığını göstermektedir.
+\end{ozet}
+\begin{IEEEanahtar}
+QMOOD, yazılım kalitesi, yazılım evrimi, hata tahmini, CK metrikleri, makine öğrenmesi, SHAP, Apache Lucene
+\end{IEEEanahtar}
+
+\begin{abstract}
+The QMOOD model is widely used to assess object-oriented design quality across software releases, yet the extent to which its quality scores reflect actual defect-proneness has received little attention. We compute the 11 QMOOD design metrics for ten releases of Apache Lucene (1.9.1--3.0.0) with a custom Java parser that follows Bansiya and Davis's definitions, and validate it against the Moose tool (Spearman $\rho=0.90$--$0.99$). The Total Quality Index (TQI) increases significantly across releases ($\rho=0.93$, $p=0.001$); however, a contribution analysis reveals that the increase is driven mainly by system size, while a size-neutral TQI shows a declining trend ($4.01\rightarrow3.76$). Understandability decreases consistently ($\rho=-0.91$, $p=0.002$). We then compare seven classifiers on 5,371 classes from the five systems of the Bug Prediction Dataset using SMOTE and $5\times5$ repeated cross-validation. Random Forest achieves the best mean performance (MCC=0.351, AUC=0.787), but the Friedman--Nemenyi test finds no significant difference among the top five models. We show that accuracy is misleading on imbalanced data: a majority-class baseline that predicts no defects reaches 0.806 accuracy. SHAP analysis identifies coupling (fanOut) and size metrics as the most influential features. Finally, class-level QMOOD attributes are linked to defect counts: Understandability is the only attribute that remains significantly and negatively associated with defects after controlling for class size (partial $\rho=-0.165$, $q<0.001$). The results suggest that QMOOD should be interpreted at the attribute level and normalised for size, and that the declining understandability of Lucene is a genuine risk signal.
+\end{abstract}
+\begin{IEEEkeywords}
+QMOOD, software quality, software evolution, defect prediction, CK metrics, machine learning, SHAP, Apache Lucene
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+\IEEEpubidadjcol
+
+%======================================================================
+\section{GİRİŞ}
+%======================================================================
+Yazılım sistemleri yaşam döngüleri boyunca sürekli değişir. Yeni özellikler eklendikçe kod büyür, sınıflar arasındaki bağımlılıklar artar ve tasarım kalitesi zamanla bozulabilir. Bu bozulmayı erken fark etmek, bakım maliyetini düşürmenin ve hatalı yazılım yayımlama riskini azaltmanın ön koşuludur. Nesneye dayalı (ND) yazılımlarda tasarım kalitesini nicel olarak izlemenin en yaygın yollarından biri yazılım metrikleridir. Chidamber ve Kemerer'in (CK) metrik takımı \cite{ck1994} sınıf düzeyinde bağlaşım, uyum, kalıtım ve karmaşıklığı ölçerken, Bansiya ve Davis'in QMOOD modeli \cite{bansiya2002} bu tür tasarım metriklerini ağırlıklı formüllerle Tekrar Kullanılabilirlik, Esneklik, Anlaşılırlık, İşlevsellik, Genişletilebilirlik ve Etkinlik gibi üst düzey kalite niteliklerine dönüştürür.
+
+QMOOD'un sürümler arası kalite değişimini tek bir sayıyla özetleyebilmesi, onu evrim çalışmaları ve arama tabanlı yeniden yapılandırma \cite{okeeffe2008} için çekici kılar. Ancak bu yaklaşımın iki önemli açığı vardır. Birincisi, modelin bazı nitelikleri sistemdeki sınıf sayısı gibi \emph{boyut} metriklerini doğrudan içerdiğinden, büyüyen bir sistem tasarımı iyileşmese bile ``daha kaliteli'' görünebilir. İkincisi, QMOOD puanlarının hata eğilimi gibi gözlemlenebilir bir kalite göstergesiyle ilişkisi sınırlı sayıda çalışmada sınanmıştır \cite{olague2007}. Öte yandan metrik tabanlı hata tahmini literatürü \cite{basili1996,gyimothy2005,menzies2007,hall2012} metriklerin hatalarla ilişkisini kapsamlı biçimde incelemiş, ancak QMOOD'un nitelik düzeyindeki puanlarını nadiren kullanmıştır.
+
+Bu çalışma iki yaklaşımı aynı sistem, Apache Lucene \cite{lucene} üzerinde birleştiren hibrit bir inceleme sunmaktadır. Lucene'in seçilmesinin nedeni, hem kaynak kodunun on sürüm boyunca erişilebilir olması hem de sınıf düzeyinde hata bilgisinin Bug Prediction Dataset (BPD) \cite{dambros2010,dambros2012} içinde yer almasıdır. Böylece kalite evrimi ile hata eğilimi aynı kod tabanı üzerinden ilişkilendirilebilmektedir. Çalışma aşağıdaki üç araştırma sorusunu (AS) yanıtlamaktadır:
+
+\begin{itemize}
+  \item \textbf{AS1:} Lucene'in QMOOD kalite nitelikleri 1.9.1--3.0.0 arasındaki on sürüm boyunca nasıl değişmiştir ve bu değişimi hangi tasarım özellikleri yönlendirmiştir?
+  \item \textbf{AS2:} Sınıf düzeyindeki CK ve diğer nesneye dayalı (OO) metrikler ile hatalı sınıflar makine öğrenmesi yöntemleriyle ne kadar başarılı tahmin edilebilir ve tahminde hangi metrikler belirleyicidir?
+  \item \textbf{AS3:} QMOOD'un düşük puan verdiği sınıflar gerçekten daha fazla hata içermekte midir ve QMOOD hata tahminine CK metriklerinin ötesinde bilgi katmakta mıdır?
+\end{itemize}
+
+Çalışmanın katkıları şunlardır: (i) QMOOD metriklerini özgün tanımlarına uygun hesaplayan ve harici bir araçla doğrulanmış, tamamen tekrar üretilebilir bir çıkarıcı; (ii) QMOOD'daki kalite artışının boyuttan kaynaklanan kısmını ayıran katkı analizi ve boyuttan arındırılmış TQI; (iii) doğruluk yerine MCC ve AUC ile, istatistiksel anlamlılık testleri ve etki büyüklükleri eşliğinde yapılan model karşılaştırması; (iv) QMOOD niteliklerinin sınıf büyüklüğünün karıştırıcı etkisi \cite{elemam2001} kontrol edilerek hata verisiyle ilişkilendirilmesi.
+
+Makalenin geri kalanı şöyle düzenlenmiştir: Bölüm~\ref{sec:ilgili} ilgili çalışmaları özetlemektedir. Bölüm~\ref{sec:yaklasim} kullanılan yaklaşımı ve araçları, Bölüm~\ref{sec:degerlendirme} üç araştırma sorusuna ait bulguları ve geçerlilik tehditlerini sunmaktadır. Bölüm~\ref{sec:sonuc} ise çalışmayı özetlemektedir.
+
+%======================================================================
+\section{İLGİLİ ÇALIŞMALAR}\label{sec:ilgili}
+%======================================================================
+\subsection{Nesneye Dayalı Metrikler ve QMOOD}
+Chidamber ve Kemerer \cite{ck1994} WMC, DIT, NOC, CBO, RFC ve LCOM metriklerinden oluşan takımı önermiş, Basili ve arkadaşları \cite{basili1996} bu metriklerin hata eğilimini öngörmede kullanılabileceğini ilk kez deneysel olarak göstermiştir. Bansiya ve Davis \cite{bansiya2002}, ISO 9126 benzeri hiyerarşik bir yapı kurarak 11 tasarım özelliğini (tasarım boyutu, hiyerarşiler, soyutlama, kapsülleme, bağlaşım, uyum, kompozisyon, kalıtım, çok biçimlilik, mesajlaşma, karmaşıklık) birer metrikle eşlemiş ve bunları altı kalite niteliğine bağlayan ağırlıkları tanımlamıştır. QMOOD, sürümler arası kalite karşılaştırmalarının yanı sıra arama tabanlı yeniden yapılandırmada amaç fonksiyonu olarak da kullanılmıştır \cite{okeeffe2008}. Olague ve arkadaşları \cite{olague2007} CK, MOOD ve QMOOD metrik takımlarını Mozilla Rhino'nun çevik geliştirilen sürümlerinde karşılaştırmış ve CK ile QMOOD metriklerinin hata eğilimini öngörmede MOOD'dan daha başarılı olduğunu raporlamıştır. Ancak bu çalışma QMOOD'un tasarım metriklerini kullanmış, ağırlıklı kalite \emph{niteliklerini} hatalarla ilişkilendirmemiştir. Shatnawi ve Li \cite{shatnawi2008} ise Eclipse'in ardışık sürümlerinde metriklerin hata öngörme gücünün evrim sürecinde değiştiğini göstermiştir.
+
+\subsection{Metrik Tabanlı Hata Tahmini}
+Gyimóthy ve arkadaşları \cite{gyimothy2005} Mozilla üzerinde CBO ve satır sayısının en iyi göstergeler olduğunu bulmuştur. Menzies ve arkadaşları \cite{menzies2007} statik kod özellikleriyle öğrenilen tahmin modellerinin pratikte yararlı olduğunu göstermiş, Hall ve arkadaşları \cite{hall2012} ise 208 çalışmayı kapsayan sistematik incelemelerinde basit modellerin (Naive Bayes, Lojistik Regresyon) iyi sonuç verdiğini ve başarının büyük ölçüde veri ile metrik seçimine bağlı olduğunu raporlamıştır. D'Ambros ve arkadaşları \cite{dambros2010,dambros2012} bu çalışmada da kullanılan BPD'yi yayımlamış ve kod, değişim ve hata geçmişi metriklerini karşılaştırmıştır. Lessmann ve arkadaşları \cite{lessmann2008} ile Ghotra ve arkadaşları \cite{ghotra2015} çok sayıda sınıflandırıcıyı karşılaştırarak modeller arasındaki farkların çoğu zaman istatistiksel olarak anlamlı olmadığını, Rastgele Orman gibi topluluk yöntemlerinin ise üst grupta yer aldığını göstermiştir. Zimmermann ve arkadaşları \cite{zimmermann2009} projeler arası tahminin (CPDP) proje içi tahmine göre belirgin biçimde zor olduğunu raporlamıştır.
+
+\subsection{Değerlendirme Yöntemleri ve Açıklanabilirlik}
+Hata verilerinin dengesiz yapısı, doğruluk (accuracy) ölçütünü yanıltıcı kılar. Chicco ve Jurman \cite{chicco2020} dengesiz ikili sınıflandırmada MCC'nin doğruluk ve F1'e göre daha güvenilir olduğunu göstermiştir. Dengesizliği gidermek için SMOTE \cite{chawla2002} sıklıkla kullanılmakla birlikte, Tantithamthavorn ve arkadaşları \cite{tantithamthavorn2020} yeniden örneklemenin yalnızca eğitim verisine uygulanması gerektiğini vurgulamıştır. Model doğrulamada tekrarlı çapraz doğrulama \cite{tantithamthavorn2017}, çoklu model karşılaştırmasında ise Friedman ve Nemenyi testleri \cite{demsar2006} önerilmektedir. Model kararlarının açıklanmasında SHAP \cite{lundberg2017,lundberg2020} yaygınlaşmıştır. Ancak Jiarpakdee ve arkadaşları \cite{jiarpakdee2021}, birbiriyle güçlü ilişkili metriklerin özellik önemi yorumlarını bozabileceğini göstermiştir. El Emam ve arkadaşları \cite{elemam2001} ise birçok ND metriğinin hatalarla ilişkisinin sınıf büyüklüğü kontrol edildiğinde zayıfladığını ya da kaybolduğunu göstermiş ve büyüklüğün karıştırıcı etkisinin hesaba katılmasını önermiştir.
+
+Bu çalışma, belirtilen iki literatür hattını birleştirmekte, QMOOD nitelik puanlarını büyüklük kontrolü altında hata verisiyle sınamakta ve model karşılaştırmasında yukarıda önerilen yöntemsel ilkeleri uygulamaktadır.
+
+%======================================================================
+\section{KULLANILAN YAKLAŞIM ve ARAÇLAR}\label{sec:yaklasim}
+%======================================================================
+\subsection{Kullanılan Yaklaşım}
+
+\subsubsection{Genel Akış}
+Çalışma birbirini besleyen üç aşamadan oluşmaktadır: (1) Lucene'in on sürümünden QMOOD metriklerinin çıkarılması ve kalite niteliklerinin hesaplanması (AS1); (2) BPD'deki beş sistem üzerinde makine öğrenmesi ile hata tahmini (AS2); (3) Lucene 2.4.0 sınıflarının QMOOD değerleri ile BPD'deki hata sayılarının eşleştirilmesi (AS3). Üçüncü aşama, ilk iki aşamanın çıktılarını aynı sınıflar üzerinde birleştirdiği için çalışmayı tek bir bütün hâline getirmektedir.
+
+\subsubsection{İncelenen Sistem ve Veri Setleri}
+Apache Lucene, Java ile yazılmış açık kaynaklı bir tam metin arama kütüphanesidir \cite{lucene}. AS1 için 2006--2009 yılları arasında yayımlanan sekiz ana (1.9.1, 2.0.0, 2.1.0, 2.2.0, 2.3.0, 2.4.0, 2.9.0, 3.0.0) ve iki ara/düzeltme (2.3.2, 2.4.1) sürümünün kaynak kodu GitHub'daki resmî Lucene deposundan indirilmiştir. Her sürümde kütüphanenin çekirdeğini oluşturan \texttt{src/java} klasörü analiz edilmiştir.
+
+AS2 ve AS3 için BPD \cite{dambros2010} kullanılmıştır. Veri seti, Eclipse JDT Core, Equinox, Lucene, Mylyn ve Eclipse PDE UI sistemlerine ait toplam 5371 sınıfı içermektedir. Her sınıf için 17 kaynak kod metriği (6 CK metriği ile fanIn, fanOut, satır sayısı ve çeşitli öznitelik/metot sayıları; bundan sonra ``CK+OO metrikleri'' olarak anılacaktır) ve sürüm sonrası hata sayısı bulunmaktadır. Metrikler Moose platformu \cite{nierstrasz2005} ile hesaplanmıştır. Bir sınıf, en az bir hatası varsa \emph{hatalı} olarak etiketlenmiştir. Tablo~\ref{tab:veri} sistemlerin özetini vermektedir. Hatalı sınıf oranının \%9,3 (Lucene) ile \%39,8 (Equinox) arasında değişmesi, verinin belirgin biçimde dengesiz olduğunu göstermektedir. Eksik değer bulunmamaktadır.
+
+\begin{table}[!t]
+\centering
+\caption{Bug Prediction Dataset Sistemlerinin Özeti}
+\label{tab:veri}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Sistem} & \textbf{Sınıf} & \textbf{Hatalı} & \textbf{Hatalı (\%)} & \textbf{Ort. LOC}\\
+\midrule
+Eclipse JDT Core & 997 & 206 & 20,7 & 224,7\\
+Equinox & 324 & 129 & 39,8 & 122,0\\
+Lucene & 691 & 64 & 9,3 & 105,9\\
+Mylyn & 1862 & 245 & 13,2 & 83,8\\
+Eclipse PDE UI & 1497 & 209 & 14,0 & 98,2\\
+\midrule
+\textbf{Toplam} & \textbf{5371} & \textbf{853} & \textbf{15,9} & 119,1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{QMOOD Modeli}
+QMOOD \cite{bansiya2002} dört katmanlıdır: tasarım bileşenleri (sınıflar, metotlar, alanlar), tasarım metrikleri, tasarım özellikleri ve kalite nitelikleri. Tablo~\ref{tab:ozellik} her tasarım özelliğinin hangi metrikle ölçüldüğünü ve metriğin bu çalışmada nasıl hesaplandığını göstermektedir. DSC ve NOH sistem düzeyinde toplam, diğer metrikler sınıf ortalaması olarak hesaplanmıştır. Tanımsız durumlar (örneğin hiç alanı olmayan bir sınıfın DAM değeri) ortalamaya katılmamıştır.
+
+\begin{table}[!t]
+\centering
+\caption{QMOOD Tasarım Özellikleri, Metrikleri ve Hesaplanma Biçimi}
+\label{tab:ozellik}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{1.55cm} p{0.85cm} >{\raggedright\arraybackslash}p{4.55cm}}
+\toprule
+\textbf{Özellik} & \textbf{Metrik} & \textbf{Hesaplama}\\
+\midrule
+Tasarım Boyutu & DSC & Sistemdeki sınıf ve arayüz sayısı\\
+Hiyerarşiler & NOH & Alt tipi olan kök sınıf sayısı\\
+Soyutlama & ANA & Sistem içi atalarının (extends + implements, geçişli) ortalama sayısı\\
+Kapsülleme & DAM & private/protected alanların tüm alanlara oranı\\
+Bağlaşım & DCC & Alan ve parametre tiplerinde kullanılan farklı sistem sınıfı sayısı\\
+Uyum & CAM & Metot parametre tiplerinin sınıftaki parametre tipleriyle örtüşme oranı\\
+Kompozisyon & MOA & Tipi kullanıcı tanımlı olan (statik olmayan) alan sayısı\\
+Kalıtım & MFA & Kalıtılan ve ezilmeyen metotların erişilebilir tüm metotlara oranı\\
+Çok Biçimlilik & NOP & Soyut ya da alt sınıfta ezilen metot sayısı\\
+Mesajlaşma & CIS & public metot sayısı\\
+Karmaşıklık & NOM & Sınıfta tanımlı metot sayısı\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sürümler arası karşılaştırmada ölçek farklarını gidermek için her metrik, ilk sürümün (1.9.1) değerine bölünerek normalize edilmiştir (Denklem~\ref{eq:norm}):
+\begin{equation}
+\tilde{m}_{k}(v) = \frac{m_{k}(v)}{m_{k}(\text{1.9.1})}
+\label{eq:norm}
+\end{equation}
+Burada $m_k(v)$, $k$ metriğinin $v$ sürümündeki değeridir. Böylece ilk sürümde her normalize değer 1'e eşit olur. Kalite nitelikleri, normalize değerlerin Tablo~\ref{tab:formul}'de verilen ağırlıklarla toplanmasıyla elde edilir (Denklem~\ref{eq:nitelik}). Örneğin Tekrar Kullanılabilirlik, Denklem~\ref{eq:reuse}'deki gibi hesaplanır:
+\begin{equation}
+Q_a(v)=\sum_{k} w_{a,k}\,\tilde{m}_k(v)
+\label{eq:nitelik}
+\end{equation}
+\begin{equation}
+\textit{TK}= -0{,}25\cdot\widetilde{\textit{DCC}} + 0{,}25\cdot\widetilde{\textit{CAM}} + 0{,}5\cdot\widetilde{\textit{CIS}} + 0{,}5\cdot\widetilde{\textit{DSC}}
+\label{eq:reuse}
+\end{equation}
+Toplam Kalite İndeksi (TQI) altı niteliğin toplamıdır (Denklem~\ref{eq:tqi}):
+\begin{equation}
+\textit{TQI}(v)=\sum_{a=1}^{6} Q_a(v)
+\label{eq:tqi}
+\end{equation}
+
+\begin{table}[!t]
+\centering
+\caption{QMOOD Kalite Niteliği Formüllerindeki Ağırlıklar \cite{bansiya2002}}
+\label{tab:formul}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Metrik} & \textbf{TK} & \textbf{Esn.} & \textbf{Anl.} & \textbf{İşl.} & \textbf{Gen.} & \textbf{Etk.}\\
+\midrule
+DSC & +0,50 & & $-$0,33 & +0,22 & & \\
+NOH & & & & +0,22 & & \\
+ANA & & & $-$0,33 & & +0,50 & +0,20\\
+DAM & & +0,25 & +0,33 & & & +0,20\\
+DCC & $-$0,25 & $-$0,25 & $-$0,33 & & $-$0,50 & \\
+CAM & +0,25 & & +0,33 & +0,12 & & \\
+MOA & & +0,50 & & & & +0,20\\
+MFA & & & & & +0,50 & +0,20\\
+NOP & & +0,50 & $-$0,33 & +0,22 & +0,50 & +0,20\\
+CIS & +0,50 & & & +0,22 & & \\
+NOM & & & $-$0,33 & & & \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize TK: Tekrar Kullanılabilirlik, Esn.: Esneklik, Anl.: Anlaşılırlık,}\\
+\multicolumn{7}{l}{\scriptsize İşl.: İşlevsellik, Gen.: Genişletilebilirlik, Etk.: Etkinlik}\\
+\end{tabular}
+\end{table}
+
+\textbf{Boyuttan arındırılmış TQI ve katkı analizi.} Tablo~\ref{tab:formul} incelendiğinde DSC'nin üç nitelikte, NOH'un ise İşlevsellik'te doğrudan yer aldığı görülmektedir. Bu nedenle sınıf sayısı artan bir sistem, tasarım yapısı değişmese bile daha yüksek TQI alabilir. Bu etkiyi ayırmak için iki ek ölçü tanımlanmıştır. Boyuttan arındırılmış TQI, Denklem~\ref{eq:tqi}'nin $\widetilde{\textit{DSC}}=\widetilde{\textit{NOH}}=1$ sabitlenerek hesaplanmasıdır. Katkı analizinde ise bir niteliğin ilk sürüme göre değişimi, metrik katkılarının toplamı olarak ayrıştırılır (Denklem~\ref{eq:katki}):
+\begin{equation}
+\Delta Q_a(v)=Q_a(v)-Q_a(\text{1.9.1})=\sum_k \underbrace{w_{a,k}\,\big(\tilde{m}_k(v)-1\big)}_{c_{a,k}(v)}
+\label{eq:katki}
+\end{equation}
+$c_{a,k}$ terimi, $k$ metriğinin $a$ niteliğindeki değişime kattığı payı verir. Sürümler boyunca eğilimin anlamlılığı, sekiz ana sürüm üzerinde Spearman sıra korelasyonu ile sınanmıştır.
+
+\subsubsection{Hata Tahmini Deney Düzeni}
+BPD'deki 17 metrik özellik, ``hatalı'' etiketi hedef değişken olarak kullanılmıştır. Metriklerin sağa çarpık dağılımı nedeniyle önce $\log(1+x)$ dönüşümü, ardından standartlaştırma uygulanmıştır. Sınıf dengesizliği SMOTE \cite{chawla2002} ile giderilmiştir. Veri sızıntısını önlemek için tüm ön işleme adımları ve SMOTE, bir işlem hattı (pipeline) içinde \emph{yalnızca eğitim katlarına} uygulanmıştır \cite{tantithamthavorn2020}. Her model SMOTE'lu ve SMOTE'suz olarak iki kez eğitilmiştir.
+
+Karşılaştırılan modeller şunlardır: çoğunluk sınıfını tahmin eden taban model (DummyClassifier), Lojistik Regresyon (LR), Karar Ağacı (KA), $k$-En Yakın Komşu (KNN, $k=5$), Rastgele Orman (RO, 300 ağaç) \cite{breiman2001}, XGBoost \cite{chen2016}, LightGBM \cite{ke2017} ve CatBoost \cite{prokhorenkova2018}. Hiperparametre ayarı yapılmamış, kütüphanelerin makul varsayılanları kullanılmıştır. Rastgelelik tohumu tüm deneylerde 42 olarak sabitlenmiştir.
+
+İki senaryo incelenmiştir. \emph{Proje içi tahminde} (WPDP) her sistemde $5$ katlı tabakalı çapraz doğrulama 5 kez tekrarlanmıştır \cite{tantithamthavorn2017}. Böylece her model ve sistem için 25, toplamda $5\times25=125$ eşli ölçüm elde edilmiştir. Tüm modeller aynı katları kullandığından karşılaştırma eşlidir. \emph{Projeler arası tahminde} (CPDP) ise her seferinde dört sistemle eğitilip kalan sistemde test edilmiştir \cite{zimmermann2009}.
+
+Başarı ölçütleri olarak Doğruluk (Accuracy), Kesinlik (Precision), Duyarlılık (Recall), F1, ROC eğrisi altındaki alan (AUC) ve Matthews korelasyon katsayısı (MCC) kullanılmıştır. Dengesiz veride en güvenilir ölçüt olduğu için \cite{chicco2020} birincil ölçüt MCC seçilmiştir (Denklem~\ref{eq:mcc}):
+\begin{equation}
+\resizebox{0.88\columnwidth}{!}{$\textit{MCC}=\dfrac{TP\cdot TN - FP\cdot FN}{\sqrt{(TP{+}FP)(TP{+}FN)(TN{+}FP)(TN{+}FN)}}$}
+\label{eq:mcc}
+\end{equation}
+MCC, $-1$ ile $+1$ arasında değer alır ve hiçbir hatayı tahmin etmeyen bir modelde 0'dır. Doğruluk ise bu modelde hatasız sınıf oranına eşit olur. Bu fark, Bölüm~\ref{sec:as2}'de doğruluğun yanıltıcılığını göstermek için kullanılmıştır.
+
+\subsubsection{İstatistiksel Analiz ve Açıklanabilirlik}
+Modeller 125 eşli ölçüm üzerinde Friedman testi ile karşılaştırılmış, anlamlı fark bulunduğunda Nemenyi post-hoc testi uygulanmıştır \cite{demsar2006}. İki modelin ortalama sıraları arasındaki fark Denklem~\ref{eq:cd}'deki kritik farktan (CD) büyükse fark anlamlıdır:
+\begin{equation}
+\textit{CD}=q_{\alpha}\sqrt{\frac{k(k+1)}{6N}}
+\label{eq:cd}
+\end{equation}
+Burada $k=7$ model sayısı, $N=125$ ölçüm sayısı ve $q_{0{,}05}=2{,}949$'dur. Bu değerlerle $\textit{CD}=0{,}806$ bulunmuştur. Anlamlılığa ek olarak farkın pratik büyüklüğü Cliff's delta \cite{cliff1993} ile ölçülmüştür (Denklem~\ref{eq:cliff}):
+\begin{equation}
+\delta=\frac{\#(x_i>y_j)-\#(x_i<y_j)}{n_x\,n_y}
+\label{eq:cliff}
+\end{equation}
+$|\delta|<0{,}147$ önemsiz, $<0{,}33$ küçük, $<0{,}474$ orta, aksi hâlde büyük etki olarak yorumlanmıştır \cite{romano2006}.
+
+Modellerin kararlarını açıklamak için RO ve CatBoost modellerine SHAP TreeExplainer \cite{lundberg2017,lundberg2020} uygulanmıştır. SHAP değerleri, beş sistemin birleşik verisiyle eğitilen modellerde 1500 sınıflık rastgele bir örneklem üzerinde hesaplanmış ve her metriğin ortalama mutlak SHAP değeri önem ölçüsü olarak kullanılmıştır. Güçlü ilişkili metriklerin önem sıralamasını bozabileceği \cite{jiarpakdee2021} göz önüne alınarak metrikler dört aileye (Boyut/Karmaşıklık, Bağlaşım, Uyum, Kalıtım) ayrılmış ve aile düzeyinde SHAP payları da raporlanmıştır.
+
+\subsubsection{QMOOD--Hata İlişkisinin İncelenmesi}
+AS3 için Lucene 2.4.0'ın sınıf düzeyi QMOOD metrikleri, BPD'deki Lucene sınıflarıyla tam nitelikli sınıf adı üzerinden eşleştirilmiştir. DSC ve NOH sistem düzeyinde tanımlı olduğundan sınıf düzeyi formüllerden çıkarılmıştır. Bu, AS1'deki boyuttan arındırılmış yaklaşımla tutarlıdır. Tanımsız değerler medyanla doldurulmuş, metriklerin çarpıklığına dayanıklı olması için her metrik sistem içindeki yüzdelik sırasına (0--1) dönüştürülmüştür. Sağlamlık kontrolü olarak analiz $z$-skor ($\log(1+x)$ sonrası) normalizasyonuyla tekrarlanmıştır.
+
+Her nitelik ve metrik için hata sayısıyla Spearman korelasyonu hesaplanmıştır. Sınıf büyüklüğünün karıştırıcı etkisini \cite{elemam2001} kontrol etmek için satır sayısı (LOC) sabit tutularak kısmi Spearman korelasyonu (Denklem~\ref{eq:kismi}) kullanılmıştır:
+\begin{equation}
+\rho_{xy\cdot z}=\frac{\rho_{xy}-\rho_{xz}\,\rho_{yz}}{\sqrt{(1-\rho_{xz}^2)(1-\rho_{yz}^2)}}
+\label{eq:kismi}
+\end{equation}
+Burada $x$ nitelik, $y$ hata sayısı ve $z$ LOC'tur. Çoklu test yapıldığından $p$ değerleri Benjamini--Hochberg yöntemiyle \cite{benjamini1995} düzeltilmiş ($q$ değeri), hatalı ve hatasız sınıflar Mann--Whitney U testi ve Cliff's delta ile karşılaştırılmıştır. Son olarak QMOOD'un tahmin değerini ölçmek için beş özellik kümesi (yalnızca LOC, 6 QMOOD niteliği, 9 QMOOD metriği, 17 CK+OO metriği ve bunların birleşimi) RO ve LR ile, AS2'deki işlem hattı ve $5\times5$ çapraz doğrulamayla karşılaştırılmış, farklar Wilcoxon işaretli sıralar testiyle sınanmıştır.
+
+\subsection{Kullanılan Araçlar}
+Tüm analizler Python~3.11 ile gerçekleştirilmiştir. Kullanılan kütüphaneler ve görevleri Tablo~\ref{tab:araclar}'da listelenmiştir.
+
+\begin{table}[!t]
+\centering
+\caption{Kullanılan Araçlar ve Kütüphaneler}
+\label{tab:araclar}
+\footnotesize
+\begin{tabular}{>{\raggedright}p{2.35cm} >{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+\textbf{Araç} & \textbf{Kullanım amacı}\\
+\midrule
+javalang \cite{javalang} & Java kaynak kodunun sözdizim ağacına ayrıştırılması (QMOOD çıkarıcısı)\\
+pandas, NumPy & Veri işleme, birleştirme ve özet tablolar\\
+scikit-learn \cite{pedregosa2011} & LR, KA, KNN, RO; çapraz doğrulama ve ölçütler\\
+XGBoost, LightGBM, CatBoost & Gradyan artırmalı karar ağacı modelleri\\
+imbalanced-learn \cite{lemaitre2017} & SMOTE ve sızıntısız işlem hattı\\
+SHAP & Model kararlarının açıklanması\\
+SciPy, scikit-posthocs & Spearman, Friedman, Nemenyi, Wilcoxon, Mann--Whitney testleri\\
+Matplotlib & Şekiller (renk körlüğüne uygun palet)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{QMOOD çıkarıcısı.} QMOOD metriklerinin tanımları araçtan araca farklılık gösterdiğinden, hazır bir araç yerine Bansiya ve Davis'in \cite{bansiya2002} tanımlarına uygun bir çıkarıcı geliştirilmiştir. Çıkarıcı, javalang ile her Java dosyasını ayrıştırır ve iç içe tipler dâhil tüm sınıf, arayüz ve enum'ları çıkarır. Tip adları; kapsayan sınıf zinciri, tekil ve joker (wildcard) içe aktarmalar ile aynı paket bilgisi kullanılarak sistem içi sınıflara çözümlenir. Bu çözümleme ANA, DCC, MOA, MFA ve NOP gibi sistem içi ilişki gerektiren metrikler için zorunludur. On sürümdeki tüm dosyalar hatasız ayrıştırılmıştır.
+
+\textbf{Çıkarıcının doğrulanması.} Çıkarıcının doğruluğunu sınamak için Lucene 2.4.0'ın (çekirdek, demo ve contrib modülleri dâhil 892 tip) sınıf düzeyi değerleri, BPD'deki Moose değerleriyle karşılaştırılmıştır. BPD'deki 691 Lucene sınıfının 644'ü (\%93,2) eşleşmiştir. Tablo~\ref{tab:dogrulama}'da görüldüğü gibi tüm karşılaştırmalarda çok güçlü sıra korelasyonu elde edilmiştir ($\rho\geq0{,}90$). Metot sayısında birebir eşleşme oranının düşük olması tanım farkından kaynaklanmaktadır. Moose yapıcıları (constructor) metot olarak saymakta, QMOOD tanımı ise saymamaktadır. Yapıcılar eklendiğinde birebir eşleşme \%19,6'dan \%55,4'e yükselmektedir. Eşleşmeyen 47 sınıfın 19'u yalnızca 2.9.0 sürümünde bulunmaktadır. Bu durum, BPD'deki Lucene anlık görüntüsünün 2.4.0'dan biraz sonraki bir geliştirme dalına ait olduğunu göstermektedir. Kalan sınıfların çoğu test yardımcıları ve demo kodudur.
+
+\begin{table}[!t]
+\centering
+\caption{QMOOD Çıkarıcısının Moose Değerleriyle Doğrulanması (Lucene 2.4.0, $n=644$)}
+\label{tab:dogrulama}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Bu çalışma} & \textbf{Moose (BPD)} & \textbf{Spearman $\rho$} & \textbf{Birebir (\%)}\\
+\midrule
+NOM & numberOfMethods & 0,966 & 19,6\\
+NOM + yapıcılar & numberOfMethods & 0,944 & 55,4\\
+CIS & numberOfPublicMethods & 0,956 & 30,9\\
+CIS + yapıcılar & numberOfPublicMethods & 0,942 & 60,7\\
+Alan sayısı & numberOfAttributes & 0,995 & 97,8\\
+Doğrudan alt tip & noc & 0,902 & 92,1\\
+\bottomrule
+\multicolumn{4}{l}{\scriptsize Tüm korelasyonlar için $p<10^{-200}$.}
+\end{tabular}
+\end{table}
+
+\textbf{Tekrar üretilebilirlik.} Çalışma, numaralandırılmış betiklerden oluşmaktadır. \texttt{00} veriyi indirir, \texttt{01} veri setini inceler, \texttt{02} QMOOD metriklerini çıkarır ve doğrular, \texttt{03} kalite niteliklerini hesaplar, \texttt{04} hata tahmini ile istatistiksel analizi yapar, \texttt{05} ise QMOOD--hata ilişkisini inceler. Betikler sırayla çalıştırıldığında bu raporun tüm tablo ve şekilleri yeniden üretilmektedir.
+
+%======================================================================
+\section{DEĞERLENDİRME}\label{sec:degerlendirme}
+%======================================================================
+\subsection{AS1: Lucene'in Kalite Evrimi}\label{sec:as1}
+
+Tablo~\ref{tab:metrikler} on sürüm için hesaplanan tasarım metriklerini göstermektedir. Sistem 255 sınıftan 598 sınıfa büyümüş, hiyerarşi sayısı 27'den 74'e çıkmıştır. En büyük sıçrama 2.4.1$\rightarrow$2.9.0 geçişinde gerçekleşmiştir (460$\rightarrow$633 sınıf). 2.9.0$\rightarrow$3.0.0 geçişinde ise, 3.0 sürümünde kullanımdan kaldırılmış (deprecated) API'lerin temizlenmesiyle uyumlu olarak sınıf sayısı 598'e düşmüştür. Sınıf başına bağlaşım (DCC) 1,48'den 1,83'e (\%24) yükselmiş, kapsülleme (DAM) ve kalıtım (MFA) ise azalmıştır. İki ara sürüm, kendi ana sürümleriyle neredeyse aynı değerlere sahiptir. Ana sürüm geçişlerinde ortalama $|\Delta\textit{TQI}|=0{,}193$ iken ara sürüm geçişlerinde yalnızca $0{,}003$'tür. Bu sonuç, çıkarıcının kararlı olduğunu ve ölçülen değişimlerin gerçek tasarım değişikliklerinden kaynaklandığını desteklemektedir.
+
+\begin{table*}[!t]
+\centering
+\caption{Lucene Sürümlerinin QMOOD Tasarım Metrikleri (* ara/düzeltme sürümü)}
+\label{tab:metrikler}
+\footnotesize
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+\textbf{Sürüm} & \textbf{DSC} & \textbf{NOH} & \textbf{ANA} & \textbf{DAM} & \textbf{DCC} & \textbf{CAM} & \textbf{MOA} & \textbf{MFA} & \textbf{NOP} & \textbf{CIS} & \textbf{NOM}\\
+\midrule
+1.9.1 & 255 & 27 & 0,804 & 0,645 & 1,478 & 0,363 & 0,912 & 0,254 & 0,890 & 5,043 & 6,639\\
+2.0.0 & 249 & 27 & 0,795 & 0,654 & 1,474 & 0,363 & 0,931 & 0,242 & 0,863 & 4,896 & 6,494\\
+2.1.0 & 279 & 33 & 0,785 & 0,675 & 1,455 & 0,379 & 0,942 & 0,237 & 0,892 & 4,939 & 6,663\\
+2.2.0 & 322 & 38 & 0,783 & 0,682 & 1,481 & 0,374 & 0,936 & 0,237 & 0,891 & 4,876 & 6,494\\
+2.3.0 & 372 & 39 & 0,761 & 0,670 & 1,599 & 0,385 & 0,991 & 0,232 & 0,855 & 4,949 & 6,839\\
+2.3.2* & 372 & 39 & 0,761 & 0,668 & 1,599 & 0,384 & 0,991 & 0,232 & 0,855 & 4,949 & 6,847\\
+2.4.0 & 460 & 58 & 0,804 & 0,590 & 1,780 & 0,380 & 1,080 & 0,207 & 0,922 & 4,815 & 6,933\\
+2.4.1* & 460 & 58 & 0,804 & 0,590 & 1,783 & 0,380 & 1,083 & 0,208 & 0,922 & 4,817 & 6,933\\
+2.9.0 & 633 & 78 & 0,976 & 0,606 & 1,720 & 0,391 & 1,005 & 0,243 & 0,902 & 4,870 & 6,657\\
+3.0.0 & 598 & 74 & 0,926 & 0,614 & 1,828 & 0,383 & 1,132 & 0,220 & 0,878 & 4,587 & 6,376\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Bu metriklerden hesaplanan kalite nitelikleri Tablo~\ref{tab:nitelikler}'de ve Şekil~\ref{fig:nitelikler}'de verilmektedir. Tekrar Kullanılabilirlik (1,00$\rightarrow$1,58) ve İşlevsellik (1,00$\rightarrow$1,66) güçlü ve anlamlı artış eğilimi göstermektedir ($\rho=0{,}952$; $p<0{,}001$). Buna karşın Anlaşılırlık $-0{,}99$'dan $-1{,}54$'e düşmüştür ($\rho=-0{,}905$; $p=0{,}002$). Genişletilebilirlik 2.4.0'a kadar azalmış (0,82), 2.9.0'da toparlanmış ve 3.0.0'da yeniden düşmüştür. Esneklik ve Etkinlik ise neredeyse sabit kalmıştır. Bu iki niteliğin eğilimi anlamlı değildir.
+
+\begin{table}[!t]
+\centering
+\caption{Kalite Nitelikleri, TQI ve Boyuttan Arındırılmış TQI (TQI\textsubscript{BA})}
+\label{tab:nitelikler}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Sürüm} & \textbf{TK} & \textbf{Esn.} & \textbf{Anl.} & \textbf{İşl.} & \textbf{Gen.} & \textbf{Etk.} & \textbf{TQI} & \textbf{TQI\textsubscript{BA}}\\
+\midrule
+1.9.1 & 1,00 & 1,00 & $-$0,99 & 1,00 & 1,00 & 1,00 & 4,01 & 4,01\\
+2.0.0 & 0,98 & 1,00 & $-$0,96 & 0,98 & 0,96 & 0,99 & 3,95 & 3,96\\
+2.1.0 & 1,05 & 1,03 & $-$0,98 & 1,07 & 0,96 & 1,00 & 4,14 & 4,05\\
+2.2.0 & 1,12 & 1,03 & $-$1,03 & 1,14 & 0,95 & 1,00 & 4,21 & 4,02\\
+2.3.0 & 1,22 & 1,01 & $-$1,12 & 1,19 & 0,87 & 0,99 & 4,16 & 3,88\\
+2.3.2* & 1,21 & 1,01 & $-$1,12 & 1,19 & 0,87 & 0,99 & 4,16 & 3,88\\
+2.4.0 & 1,34 & 1,04 & $-$1,36 & 1,43 & 0,82 & 0,99 & 4,26 & 3,70\\
+2.4.1* & 1,34 & 1,04 & $-$1,36 & 1,43 & 0,83 & 0,99 & 4,26 & 3,70\\
+2.9.0 & 1,70 & 1,00 & $-$1,60 & 1,75 & 1,01 & 1,05 & 4,90 & 3,91\\
+3.0.0 & 1,58 & 1,04 & $-$1,54 & 1,66 & 0,88 & 1,04 & 4,67 & 3,76\\
+\midrule
+$\rho$ & 0,95 & 0,64 & $-$0,91 & 0,95 & $-$0,36 & 0,33 & 0,93 & $-$0,69\\
+$p$ & $<$0,001 & 0,086 & 0,002 & $<$0,001 & 0,385 & 0,420 & 0,001 & 0,058\\
+\bottomrule
+\multicolumn{9}{l}{\scriptsize $\rho$, $p$: sekiz ana sürüm üzerinde Spearman eğilim testi.}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{s1_kalite_nitelikleri_surumler.pdf}
+\caption{Altı QMOOD kalite niteliğinin sürümlere göre değişimi. Tüm paneller aynı dikey aralığı kullandığından değişimlerin büyüklükleri doğrudan karşılaştırılabilir. İçi boş işaretler ara/düzeltme sürümlerini göstermektedir.}
+\label{fig:nitelikler}
+\end{figure*}
+
+TQI, 4,01'den 4,67'ye yükselmiş ve sürümler boyunca anlamlı bir artış eğilimi göstermiştir ($\rho=0{,}929$; $p=0{,}001$). Bu ilk bakışta Lucene'in tasarım kalitesinin iyileştiği şeklinde yorumlanabilir. Ancak Şekil~\ref{fig:tqi}'de görüldüğü gibi, DSC ve NOH sabitlendiğinde tablo tersine dönmektedir. Boyuttan arındırılmış TQI 4,01'den 3,76'ya gerilemiş, eğilim negatif olmuştur ($\rho=-0{,}690$; $p=0{,}058$). Sekiz sürümle istatistiksel gücün sınırlı olması nedeniyle bu eğilim sınırda anlamlıdır.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s2_toplam_kalite_indeksi.pdf}
+\caption{Standart TQI ile boyuttan arındırılmış TQI'nın karşılaştırması. Standart TQI'daki artış, sınıf sayısının etkisi çıkarıldığında azalmaya dönüşmektedir.}
+\label{fig:tqi}
+\end{figure}
+
+Şekil~\ref{fig:isi} tasarım özelliklerinin ilk sürüme göre değişimini logaritmik ölçekte göstermektedir. Tasarım boyutu ve hiyerarşiler ($\sim$2,3--2,9 kat) diğer özelliklere göre çok daha hızlı büyümüştür. Bağlaşım ve kompozisyon artarken kapsülleme ve kalıtım azalmıştır.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s3_tasarim_ozellikleri_isi_haritasi.pdf}
+\caption{Tasarım özelliklerinin 1.9.1 sürümüne göre oransal değişimi ($\log_2$ ölçeği). Renkler yalnızca artış/azalış yönünü gösterir, iyi/kötü anlamı taşımaz.}
+\label{fig:isi}
+\end{figure}
+
+Bu ayrışmanın nedeni, Denklem~\ref{eq:katki} ile yapılan katkı analiziyle (Şekil~\ref{fig:katki}) açıkça görülmektedir. 3.0.0 sürümünde Tekrar Kullanılabilirlik'teki $+0{,}58$'lik artışın $+0{,}67$'si yalnızca Tasarım Boyutu'ndan gelmektedir. Boyut dışındaki tüm katkıların toplamı ise negatiftir ($-0{,}09$). Bunun başlıca nedenleri bağlaşım ($-0{,}06$) ve mesajlaşmadaki ($-0{,}05$) düşüştür. İşlevsellik'teki $+0{,}66$'lık artışın tamamı hiyerarşiler ($+0{,}38$) ve tasarım boyutundan ($+0{,}30$) gelmektedir. Anlaşılırlık'taki $-0{,}55$'lik düşüşün $-0{,}44$'ü büyümeden, $-0{,}08$'i artan bağlaşımdan ve $-0{,}05$'i soyutlamadan kaynaklanmaktadır. Genişletilebilirlik'teki düşüş ($-0{,}12$) ise neredeyse tamamen bağlaşım artışıyla ($-0{,}12$) açıklanmaktadır.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{s4_katki_analizi.pdf}
+\caption{3.0.0 sürümünde her kalite niteliğinin 1.9.1'e göre değişiminin tasarım özelliklerine ayrıştırılması (Denklem~\ref{eq:katki}). Çubuklar $c_{a,k}$ katkılarını, başlık altındaki satır toplam değişimi ($\Delta$) göstermektedir.}
+\label{fig:katki}
+\end{figure*}
+
+\textbf{AS1 yanıtı:} Standart QMOOD, Lucene'in kalitesinin arttığını göstermektedir. Ancak bu artış büyük ölçüde sistemin büyümesinden kaynaklanmaktadır. Boyuttan bağımsız tasarım özelliklerine bakıldığında bağlaşım artmış, kapsülleme ve kalıtım kullanımı azalmış, Anlaşılırlık ise tutarlı biçimde düşmüştür. Bu nedenle QMOOD'un sürümler arası karşılaştırmada boyuttan arındırılarak ve nitelik düzeyinde yorumlanması gerekmektedir.
+
+\subsection{AS2: Makine Öğrenmesi ile Hata Tahmini}\label{sec:as2}
+
+Proje içi senaryoda modellerin beş sistem üzerinden ortalama başarısı Tablo~\ref{tab:ml}'de verilmiştir. SMOTE, ağaç tabanlı modellerin tamamında ve LR ile KNN'de MCC'yi artırmıştır. Örneğin RO'da MCC 0,308'den 0,351'e, duyarlılık 0,308'den 0,462'ye yükselmiştir. LR'de duyarlılık 0,252'den 0,679'a çıkmıştır. Bu nedenle sonraki analizlerde SMOTE'lu modeller kullanılmıştır. En yüksek MCC (0,351) ve AUC (0,787) değerlerini RO elde etmiş, CatBoost ise yakın bir ikinci olmuştur.
+
+\begin{table}[!t]
+\centering
+\caption{Proje İçi Tahmin Sonuçları (SMOTE'lu, 5 Sistem $\times$ 25 Ölçüm Ortalaması)}
+\label{tab:ml}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{MCC} & \textbf{AUC} & \textbf{Sıra}\\
+\midrule
+Rastgele Orman & 0,822 & 0,486 & 0,462 & 0,467 & \textbf{0,351} & \textbf{0,787} & 3,06\\
+CatBoost & 0,817 & 0,464 & 0,471 & 0,462 & 0,342 & 0,777 & 3,26\\
+Lojistik Regr. & 0,721 & 0,360 & \textbf{0,679} & 0,455 & 0,324 & 0,765 & 3,59\\
+LightGBM & 0,823 & 0,489 & 0,414 & 0,439 & 0,328 & 0,770 & 3,68\\
+XGBoost & 0,821 & 0,472 & 0,431 & 0,446 & 0,329 & 0,773 & 3,75\\
+KNN & 0,717 & 0,345 & 0,623 & 0,432 & 0,285 & 0,730 & 4,86\\
+Karar Ağacı & 0,764 & 0,357 & 0,438 & 0,390 & 0,239 & 0,629 & 5,81\\
+\midrule
+Çoğunluk (taban) & \textbf{0,806} & 0,000 & 0,000 & 0,000 & 0,000 & 0,500 & --\\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize Sıra: MCC'ye göre Friedman ortalama sırası (düşük = iyi).}
+\end{tabular}
+\end{table}
+
+\textbf{Doğruluğun yanıltıcılığı.} Hiçbir sınıfı hatalı olarak tahmin etmeyen çoğunluk modeli 0,806 doğruluk elde etmiştir. Bu değer LR (0,721), KNN (0,717) ve KA'dan (0,764) yüksektir (Şekil~\ref{fig:mcc}). Hatalı sınıf oranının yalnızca \%9,3 olduğu Lucene'de taban modelin doğruluğu 0,907'dir. SMOTE'suz RO bunu ancak kıl payı geçmektedir (0,909) ve hatalı sınıfların yalnızca \%10'unu yakalamaktadır. SMOTE'lu RO'nun doğruluğu ise 0,890'a düşmektedir. Buna karşın duyarlılığı 0,263'e, MCC'si 0,200'den 0,255'e yükselmektedir. Yalnızca doğruluk raporlansaydı en işe yaramaz model en iyi görünecekti. Bu nedenle değerlendirmede MCC ve AUC esas alınmıştır.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{s5_model_karsilastirma_mcc_accuracy.pdf}
+\caption{Modellerin MCC ve doğruluk değerleri (5 sistem ortalaması). Kesikli çizgi, hiçbir hata tahmin etmeyen çoğunluk tabanını gösterir. Bu model MCC'de 0 alırken doğrulukta birçok gerçek modeli geçmektedir.}
+\label{fig:mcc}
+\end{figure*}
+
+\textbf{İstatistiksel karşılaştırma.} Friedman testi hem MCC ($\chi^2=155{,}3$; $p=5{,}8\times10^{-31}$) hem de AUC ($\chi^2=387{,}5$; $p=1{,}3\times10^{-80}$) için modeller arasında anlamlı fark olduğunu göstermiştir. Ancak Şekil~\ref{fig:nemenyi}'de görüldüğü gibi, MCC'de ilk beş modelin (RO, CatBoost, LR, LightGBM, XGBoost) ortalama sıraları arasındaki farklar kritik farktan ($\textit{CD}=0{,}806$) küçüktür. Nemenyi testinde bu modeller arasında anlamlı fark yoktur ($p\geq0{,}14$) ve Cliff's delta değerleri önemsiz düzeydedir ($|\delta|\leq0{,}113$). KNN (küçük etki, $\delta=0{,}31$) ve KA (büyük etki, $\delta=0{,}49$) ise RO'dan anlamlı biçimde kötüdür. Bu sonuç, sınıflandırıcı seçiminin belirli bir başarı düzeyinden sonra belirleyici olmadığını gösteren önceki çalışmalarla \cite{lessmann2008,ghotra2015} uyumludur. Basit ve yorumlanabilir LR'nin karmaşık topluluk modelleriyle istatistiksel olarak aynı grupta yer alması pratik açıdan önemlidir.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s6_ortalama_sira_nemenyi.pdf}
+\caption{MCC'ye göre Friedman ortalama sıraları (düşük = iyi). Üstteki çubuk Nemenyi kritik farkının ($\textit{CD}=0{,}806$) uzunluğunu gösterir; ortalama sıraları arasındaki fark bu değerden küçük olan modeller arasında anlamlı fark yoktur.}
+\label{fig:nemenyi}
+\end{figure}
+
+\textbf{Projeler arası tahmin.} Şekil~\ref{fig:cpdp}, modeller başka sistemlerle eğitildiğinde başarının düştüğünü göstermektedir. RO'nun ortalama AUC değeri proje içinde 0,787 iken projeler arasında 0,711'e gerilemiştir. En küçük kayıp LR'de gözlenmiş (0,765$\rightarrow$0,714) ve LR projeler arası senaryoda en yüksek AUC'yi vermiştir. MCC'de ise XGBoost (0,298) ve RO (0,292) öndedir. Bu sonuç, basit modellerin yeni projelere daha iyi genellenebildiğine işaret etmekte ve projeler arası tahminin zorluğuna ilişkin bulgularla \cite{zimmermann2009} örtüşmektedir.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s7_cpdp_wpdp_auc.pdf}
+\caption{Proje içi (WPDP) ve projeler arası (CPDP) tahminde ortalama AUC. Çizgi uzunluğu, model başka sistemlere aktarıldığında kaybedilen başarıyı göstermektedir.}
+\label{fig:cpdp}
+\end{figure}
+
+\textbf{Hangi metrikler belirleyici?} Şekil~\ref{fig:shap} RO için ortalama mutlak SHAP değerlerine göre metrik sıralamasını, Şekil~\ref{fig:beeswarm} ise RO'daki etki yönlerini göstermektedir. Hem RO'da hem de CatBoost'ta en etkili metrik, sınıfın bağımlı olduğu sınıf sayısını ölçen fanOut'tur. RO'da fanOut'u satır sayısı (LOC), CBO, private metot sayısı, RFC ve WMC izlemektedir. Yüksek metrik değerleri hata olasılığını artırmaktadır. Kalıtım metrikleri (NOC, DIT) ise en alt sıralardadır. RO'nun SHAP değerleri sınıfların ait olduğu sisteme göre ayrı ayrı ortalandığında, fanOut beş sistemin beşinde birinci, LOC ise beşinde ikinci sırada yer almıştır. Bu sonuç, bulgunun tek bir sisteme özgü olmadığını göstermektedir.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s8_shap_onem_sirasi.pdf}
+\caption{Rastgele Orman modelinde ortalama mutlak SHAP değerine göre metrik önem sırası.}
+\label{fig:shap}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s9_shap_dagilim.pdf}
+\caption{Rastgele Orman için SHAP dağılım grafiği. Her nokta bir sınıftır; renk metriğin değerini, yatay konum hata tahminine etkisini göstermektedir.}
+\label{fig:beeswarm}
+\end{figure}
+
+İki modelin metrik sıralamaları arasındaki uyum orta düzeydedir (Spearman $\rho=0{,}49$). Örneğin LOC, RO'da ikinci, CatBoost'ta sekizinci sıradadır. Bu farkın nedeni metrikler arasındaki yüksek ilişkidir. 17 metrik arasında $|\rho|\geq0{,}8$ olan 14 çift bulunmuştur. LCOM ile metot sayısı neredeyse özdeştir ($\rho=1{,}00$), LOC ise RFC ($\rho=0{,}955$) ve WMC ($\rho=0{,}954$) ile çok güçlü ilişkilidir. Böyle durumlarda modeller aynı bilgiyi farklı metriklere dağıtabilir \cite{jiarpakdee2021}. Bu nedenle metrikler ailelere ayrıldığında (Tablo~\ref{tab:aile}) iki modelin neredeyse aynı tabloyu verdiği görülmektedir. Önemin yaklaşık \%45'i boyut/karmaşıklık, \%36'sı bağlaşım metriklerinden gelmektedir. Uyum ve kalıtımın payı ise küçüktür.
+
+\begin{table}[!t]
+\centering
+\caption{Metrik Ailelerinin Toplam SHAP Önemindeki Payı (\%)}
+\label{tab:aile}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+\textbf{Metrik ailesi} & \textbf{Rastgele Orman} & \textbf{CatBoost}\\
+\midrule
+Boyut / Karmaşıklık & 47,2 & 44,2\\
+Bağlaşım & 36,0 & 36,3\\
+Kalıtım & 11,5 & 17,2\\
+Uyum & 5,3 & 2,3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{AS2 yanıtı:} Hatalı sınıflar CK ve OO metrikleriyle orta düzeyde bir başarıyla tahmin edilebilmektedir (en iyi MCC=0,351; AUC=0,787). İlk beş model arasında istatistiksel fark yoktur. Projeler arası aktarımda başarı düşmekte, basit LR modeli ise en iyi genellemeyi sağlamaktadır. Tahminde en belirleyici bilgi sınıfın büyüklüğü ve diğer sınıflara bağımlılığıdır (bağlaşım).
+
+\subsection{AS3: QMOOD Nitelikleri ile Hatalar Arasındaki İlişki}\label{sec:as3}
+
+Lucene 2.4.0'ın 644 eşleşen sınıfının 63'ü hatalıdır. Referans olarak, sınıf büyüklüğü (LOC) ile hata sayısı arasındaki Spearman korelasyonu $\rho=0{,}153$'tür. Tablo~\ref{tab:qmoodhata} ve Şekil~\ref{fig:qmoodhata}, QMOOD nitelikleri ve seçilmiş tasarım metrikleri ile hata sayısı arasındaki ham ve LOC sabit tutularak hesaplanan kısmi korelasyonları göstermektedir.
+
+\begin{table}[!t]
+\centering
+\caption{QMOOD Nitelik ve Metriklerinin Hata Sayısıyla İlişkisi (Lucene 2.4.0, $n=644$)}
+\label{tab:qmoodhata}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Değişken} & \textbf{$\rho$} & \textbf{$q$} & \textbf{Kısmi $\rho$} & \textbf{$q_{\text{kısmi}}$} & \textbf{Cliff $\delta$}\\
+\midrule
+Anlaşılırlık & $-$0,220 & $<$0,001 & $-$0,165 & $<$0,001 & $-$0,423\\
+İşlevsellik & 0,140 & 0,001 & 0,127 & 0,003 & 0,269\\
+TQI & $-$0,124 & 0,003 & $-$0,070 & 0,138 & $-$0,239\\
+Genişletilebilirlik & $-$0,096 & 0,023 & $-$0,056 & 0,225 & $-$0,185\\
+Esneklik & 0,060 & 0,171 & 0,044 & 0,353 & 0,112\\
+Etkinlik & 0,020 & 0,652 & 0,011 & 0,773 & 0,040\\
+Tekrar Kullan. & 0,014 & 0,720 & 0,020 & 0,647 & 0,027\\
+\midrule
+DCC (bağlaşım) & 0,203 & $<$0,001 & 0,156 & $<$0,001 & 0,377\\
+NOM (karmaşıklık) & 0,213 & $<$0,001 & 0,150 & $<$0,001 & 0,406\\
+NOP (çok biçimlilik) & 0,114 & 0,007 & 0,140 & 0,002 & 0,132\\
+CIS (mesajlaşma) & 0,185 & $<$0,001 & 0,134 & 0,002 & 0,353\\
+CAM (uyum) & $-$0,180 & $<$0,001 & $-$0,116 & 0,008 & $-$0,345\\
+\bottomrule
+\multicolumn{6}{l}{\scriptsize $q$: Benjamini--Hochberg düzeltmeli $p$; kısmi $\rho$: LOC sabit tutularak.}\\
+\multicolumn{6}{l}{\scriptsize Cliff $\delta$: hatalı ve hatasız sınıfların karşılaştırması.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s10_qmood_hata_korelasyon.pdf}
+\caption{QMOOD niteliklerinin hata sayısıyla ham ve LOC sabit tutulmuş (kısmi) Spearman korelasyonları. * işareti, düzeltilmiş kısmi korelasyonun anlamlı olduğunu ($q<0{,}05$) gösterir.}
+\label{fig:qmoodhata}
+\end{figure}
+
+Bulgular dört noktada özetlenebilir. Birincisi, \textbf{Anlaşılırlık hatalarla en güçlü ilişkili niteliktir}. Anlaşılırlığı düşük sınıflar daha çok hata içermektedir ($\rho=-0{,}220$). Bu ilişki LOC'un hata ile ilişkisinden daha güçlüdür ve büyüklük sabit tutulduğunda da anlamlı kalmaktadır (kısmi $\rho=-0{,}165$; $q<0{,}001$). Hatalı sınıfların medyan anlaşılırlık puanı ($-0{,}546$), hatasız sınıflarınkinden ($-0{,}292$) belirgin biçimde düşüktür ve etki büyüklüğü orta düzeydedir ($\delta=-0{,}42$). AS1'de Lucene'in anlaşılırlığının on sürüm boyunca tutarlı biçimde düştüğü göz önüne alındığında, bu bulgu söz konusu düşüşün yalnızca soyut bir puan değişimi olmadığını, gerçek bir hata riski sinyali taşıdığını göstermektedir.
+
+İkincisi, \textbf{TQI tek başına zayıf bir göstergedir}. Ham korelasyonu anlamlı olsa da ($\rho=-0{,}124$) LOC sabit tutulduğunda anlamlılığını yitirmektedir ($q_{\text{kısmi}}=0{,}138$). Yani TQI'nın hata ile ilişkisi büyük ölçüde sınıf büyüklüğünden kaynaklanmaktadır. Bu sonuç, AS1'deki ``QMOOD'un toplam puanı büyüklükten etkilenmektedir'' bulgusunu sınıf düzeyinde de doğrulamaktadır. Tekrar Kullanılabilirlik, Esneklik ve Etkinlik niteliklerinin hatalarla ilişkisi yoktur. İşlevsellik ise beklenenin aksine pozitif ilişki göstermektedir. Bunun nedeni, formülündeki CIS ve NOP gibi metriklerin daha çok sorumluluk üstlenen sınıflarda yüksek olmasıdır.
+
+Üçüncüsü, \textbf{metrik düzeyinde en güçlü sinyal bağlaşımdır}. LOC sabit tutulduğunda en yüksek kısmi korelasyonu DCC vermektedir (0,156). Bu sonuç, AS2'de SHAP analizinin fanOut'u en etkili metrik olarak belirlemesiyle örtüşmektedir. Farklı veriler (Moose ve bu çalışmanın çıkarıcısı) ve farklı yöntemler (ML açıklaması ve kısmi korelasyon) aynı sonuca ulaşmaktadır. Sonuçlar $z$-skor normalizasyonuyla tekrarlandığında da neredeyse değişmemiştir (Anlaşılırlık için $\rho=-0{,}214$).
+
+\begin{table}[!t]
+\centering
+\caption{Farklı Özellik Kümeleriyle Lucene Hata Tahmini (AUC, $5\times5$ ÇD)}
+\label{tab:kume}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{\textbf{Rastgele Orman}} & \multicolumn{2}{c}{\textbf{Lojistik Regresyon}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Özellik kümesi} & \textbf{AUC} & \textbf{$p$ (CK'ya g.)} & \textbf{AUC} & \textbf{$p$ (CK'ya g.)}\\
+\midrule
+Yalnızca LOC (1) & 0,589 & $<$0,001 & 0,650 & 0,123\\
+QMOOD nitelikleri (6) & 0,637 & $<$0,001 & \textbf{0,706} & 0,287\\
+QMOOD metrikleri (9) & 0,688 & $<$0,001 & 0,674 & 0,716\\
+CK+OO metrikleri (17) & \textbf{0,730} & -- & 0,685 & --\\
+CK+OO + QMOOD (26) & 0,728 & 0,874 & 0,705 & 0,016\\
+\bottomrule
+\multicolumn{5}{l}{\scriptsize $p$: CK+OO (17) kümesine göre Wilcoxon işaretli sıralar testi.}
+\end{tabular}
+\end{table}
+
+Dördüncüsü, \textbf{QMOOD nitelikleri tahmin için kompakt bir özet sunmaktadır} (Tablo~\ref{tab:kume}, Şekil~\ref{fig:kume}). LR ile yalnızca altı QMOOD niteliği (AUC=0,706), 17 CK+OO metriğiyle (0,685) istatistiksel olarak aynı başarıyı vermektedir ($p=0{,}287$). QMOOD'un CK'ya eklenmesi LR'de küçük ama anlamlı bir iyileşme sağlamıştır ($+0{,}020$; $p=0{,}016$). RO'da ise ek bilgi bulunmamaktadır ($p=0{,}874$). RO'nun ham metriklerle daha başarılı olması, ağaç modellerinin metrikler arasındaki etkileşimleri kendisinin öğrenebilmesiyle açıklanabilir. Önceden ağırlıklandırılmış doğrusal QMOOD formülleri ise doğrusal LR modeliyle daha uyumludur.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s11_ozellik_kumesi_auc.pdf}
+\caption{Özellik kümelerine göre Lucene hata tahmini AUC değerleri (ortalama $\pm$ standart sapma). Mavi daireler Rastgele Orman, turuncu kareler Lojistik Regresyon sonuçlarıdır.}
+\label{fig:kume}
+\end{figure}
+
+\textbf{AS3 yanıtı:} QMOOD'un toplam kalite puanı (TQI), büyüklük kontrol edildiğinde hatalarla ilişkisini yitirmektedir. Buna karşın nitelik düzeyinde Anlaşılırlık, büyüklükten bağımsız olarak hata eğilimiyle anlamlı biçimde ilişkilidir. Altı QMOOD niteliği, doğrusal bir modelde 17 CK metriği kadar tahmin gücü taşımaktadır.
+
+\subsection{Geçerlilik Tehditleri}
+\textbf{Yapı geçerliliği.} QMOOD metrikleri kendi geliştirdiğimiz bir çıkarıcı ile hesaplanmıştır. Metrik tanımlarındaki yorum farkları (örneğin yapıcıların sayılması) sonuçları etkileyebilir. Bu risk, Moose ile yapılan doğrulama (Tablo~\ref{tab:dogrulama}) ve tanım farklarının açıkça raporlanmasıyla azaltılmıştır. BPD'deki Lucene anlık görüntüsü 2.4.0 sürümüyle birebir aynı değildir. Bu nedenle AS3'te 47 sınıf eşleştirilememiştir.
+
+\textbf{İç geçerlilik.} Hiperparametre ayarı yapılmamış ve sınıflandırma eşiği 0,5 olarak sabit tutulmuştur. Ayarlama, özellikle gradyan artırma modellerinin başarısını değiştirebilir. Ancak tüm modellerin aynı koşullarda ve aynı katlarda karşılaştırılması adil bir kıyas sağlamaktadır. SMOTE yalnızca eğitim katlarına uygulanarak veri sızıntısı önlenmiştir.
+
+\textbf{Dış geçerlilik.} AS1 ve AS3 tek bir sistem (Lucene) üzerinde yürütülmüştür. Sonuçlar farklı alanlardaki ya da farklı dillerle yazılmış sistemlere doğrudan genellenemez. AS2'de beş farklı sistemin kullanılması bu riski kısmen azaltmaktadır.
+
+\textbf{Sonuç geçerliliği.} Sürüm düzeyi eğilim testleri sekiz gözleme dayandığından istatistiksel gücü sınırlıdır. AS3'teki hatalı sınıf sayısı (63) azdır ve bulunan korelasyonlar zayıf--orta düzeydedir. Çoklu testlerin yol açabileceği yanlış pozitifler Benjamini--Hochberg düzeltmesiyle kontrol edilmiştir. Korelasyonlar nedensellik göstermez.
+
+%======================================================================
+\section{SONUÇ}\label{sec:sonuc}
+%======================================================================
+Bu çalışmada Apache Lucene üzerinde QMOOD tabanlı kalite evrimi analizi ile makine öğrenmesi tabanlı hata tahmini birleştirilmiş ve iki yaklaşım aynı sınıflar üzerinde ilişkilendirilmiştir. Bu amaçla QMOOD metriklerini özgün tanımlarına uygun hesaplayan bir çıkarıcı geliştirilmiş ve Moose değerleriyle doğrulanmıştır ($\rho=0{,}90$--$0{,}99$).
+
+Elde edilen başlıca sonuçlar şunlardır. (1) Lucene'in TQI değeri on sürümde artmıştır (4,01$\rightarrow$4,67). Ancak katkı analizi bu artışın kaynağının büyüme olduğunu göstermiştir. Boyuttan arındırılmış TQI ise azalmıştır (4,01$\rightarrow$3,76). Bu süreçte bağlaşım artmış, Anlaşılırlık tutarlı biçimde düşmüştür. (2) Beş sistemde hata tahmininde Rastgele Orman en yüksek başarıyı vermiştir (MCC=0,351; AUC=0,787). Ancak ilk beş model arasında anlamlı fark bulunmamış ve basit LR projeler arası senaryoda en iyi genellemeyi sağlamıştır. Hiçbir hata tahmin etmeyen modelin 0,806 doğruluk elde etmesi, dengesiz veride doğruluğun tek başına raporlanmaması gerektiğini göstermiştir. SHAP analizine göre en belirleyici bilgi bağlaşım ve boyuttur. (3) Sınıf düzeyinde Anlaşılırlık, büyüklükten bağımsız olarak hatalarla ilişkili en güçlü QMOOD niteliğidir. TQI ise büyüklük kontrol edildiğinde ilişkisini yitirmektedir.
+
+Bu üç sonuç birlikte değerlendirildiğinde iki pratik öneri ortaya çıkmaktadır. Birincisi, QMOOD ile sürüm karşılaştırması yapan uygulayıcılar toplam puan yerine nitelik düzeyindeki değişimleri ve boyuttan arındırılmış değerleri izlemelidir. Aksi hâlde büyüyen bir sistem yanıltıcı biçimde ``daha kaliteli'' görünebilir. İkincisi, Lucene'de zamanla düşen Anlaşılırlık ve artan bağlaşım, hata riski taşıyan sınıfların arttığına işaret etmektedir. Bu nedenle bu iki gösterge, yeniden yapılandırma önceliklerinin belirlenmesinde kullanılabilir.
+
+Gelecek çalışmalarda analizin farklı alanlardaki birden fazla sisteme genişletilmesi, sürüm bazlı hata verisiyle QMOOD evriminin hata evrimiyle doğrudan karşılaştırılması ve hiperparametre optimizasyonunun model sıralamasına etkisinin incelenmesi planlanmaktadır.
+
+%======================================================================
+\begin{thebibliography}{99}
+%======================================================================
+\bibitem{ck1994}
+S.~R. Chidamber and C.~F. Kemerer, ``A metrics suite for object oriented design,'' \emph{IEEE Transactions on Software Engineering}, vol.~20, no.~6, pp. 476--493, 1994.
+
+\bibitem{bansiya2002}
+J.~Bansiya and C.~G. Davis, ``A hierarchical model for object-oriented design quality assessment,'' \emph{IEEE Transactions on Software Engineering}, vol.~28, no.~1, pp. 4--17, 2002.
+
+\bibitem{okeeffe2008}
+M.~O'Keeffe and M.~Ó~Cinnéide, ``Search-based refactoring for software maintenance,'' \emph{Journal of Systems and Software}, vol.~81, no.~4, pp. 502--516, 2008.
+
+\bibitem{olague2007}
+H.~M. Olague, L.~H. Etzkorn, S.~Gholston, and S.~Quattlebaum, ``Empirical validation of three software metrics suites to predict fault-proneness of object-oriented classes developed using highly iterative or agile software development processes,'' \emph{IEEE Transactions on Software Engineering}, vol.~33, no.~6, pp. 402--419, 2007.
+
+\bibitem{basili1996}
+V.~R. Basili, L.~C. Briand, and W.~L. Melo, ``A validation of object-oriented design metrics as quality indicators,'' \emph{IEEE Transactions on Software Engineering}, vol.~22, no.~10, pp. 751--761, 1996.
+
+\bibitem{gyimothy2005}
+T.~Gyimóthy, R.~Ferenc, and I.~Siket, ``Empirical validation of object-oriented metrics on open source software for fault prediction,'' \emph{IEEE Transactions on Software Engineering}, vol.~31, no.~10, pp. 897--910, 2005.
+
+\bibitem{menzies2007}
+T.~Menzies, J.~Greenwald, and A.~Frank, ``Data mining static code attributes to learn defect predictors,'' \emph{IEEE Transactions on Software Engineering}, vol.~33, no.~1, pp. 2--13, 2007.
+
+\bibitem{hall2012}
+T.~Hall, S.~Beecham, D.~Bowes, D.~Gray, and S.~Counsell, ``A systematic literature review on fault prediction performance in software engineering,'' \emph{IEEE Transactions on Software Engineering}, vol.~38, no.~6, pp. 1276--1304, 2012.
+
+\bibitem{lucene}
+The Apache Software Foundation, ``Apache Lucene,'' \url{https://github.com/apache/lucene}, erişim: Aralık 2026.
+
+\bibitem{dambros2010}
+M.~D'Ambros, M.~Lanza, and R.~Robbes, ``An extensive comparison of bug prediction approaches,'' in \emph{Proc. 7th IEEE Working Conference on Mining Software Repositories (MSR)}, 2010, pp. 31--41.
+
+\bibitem{dambros2012}
+M.~D'Ambros, M.~Lanza, and R.~Robbes, ``Evaluating defect prediction approaches: a benchmark and an extensive comparison,'' \emph{Empirical Software Engineering}, vol.~17, no.~4--5, pp. 531--577, 2012.
+
+\bibitem{elemam2001}
+K.~El~Emam, S.~Benlarbi, N.~Goel, and S.~N. Rai, ``The confounding effect of class size on the validity of object-oriented metrics,'' \emph{IEEE Transactions on Software Engineering}, vol.~27, no.~7, pp. 630--650, 2001.
+
+\bibitem{shatnawi2008}
+R.~Shatnawi and W.~Li, ``The effectiveness of software metrics in identifying error-prone classes in post-release software evolution process,'' \emph{Journal of Systems and Software}, vol.~81, no.~11, pp. 1868--1882, 2008.
+
+\bibitem{lessmann2008}
+S.~Lessmann, B.~Baesens, C.~Mues, and S.~Pietsch, ``Benchmarking classification models for software defect prediction: A proposed framework and novel findings,'' \emph{IEEE Transactions on Software Engineering}, vol.~34, no.~4, pp. 485--496, 2008.
+
+\bibitem{ghotra2015}
+B.~Ghotra, S.~McIntosh, and A.~E. Hassan, ``Revisiting the impact of classification techniques on the performance of defect prediction models,'' in \emph{Proc. 37th International Conference on Software Engineering (ICSE)}, 2015, pp. 789--800.
+
+\bibitem{zimmermann2009}
+T.~Zimmermann, N.~Nagappan, H.~Gall, E.~Giger, and B.~Murphy, ``Cross-project defect prediction: A large scale experiment on data vs. domain vs. process,'' in \emph{Proc. ESEC/FSE}, 2009, pp. 91--100.
+
+\bibitem{chicco2020}
+D.~Chicco and G.~Jurman, ``The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation,'' \emph{BMC Genomics}, vol.~21, no.~6, 2020.
+
+\bibitem{chawla2002}
+N.~V. Chawla, K.~W. Bowyer, L.~O. Hall, and W.~P. Kegelmeyer, ``SMOTE: Synthetic minority over-sampling technique,'' \emph{Journal of Artificial Intelligence Research}, vol.~16, pp. 321--357, 2002.
+
+\bibitem{tantithamthavorn2020}
+C.~Tantithamthavorn, A.~E. Hassan, and K.~Matsumoto, ``The impact of class rebalancing techniques on the performance and interpretation of defect prediction models,'' \emph{IEEE Transactions on Software Engineering}, vol.~46, no.~11, pp. 1200--1219, 2020.
+
+\bibitem{tantithamthavorn2017}
+C.~Tantithamthavorn, S.~McIntosh, A.~E. Hassan, and K.~Matsumoto, ``An empirical comparison of model validation techniques for defect prediction models,'' \emph{IEEE Transactions on Software Engineering}, vol.~43, no.~1, pp. 1--18, 2017.
+
+\bibitem{demsar2006}
+J.~Demšar, ``Statistical comparisons of classifiers over multiple data sets,'' \emph{Journal of Machine Learning Research}, vol.~7, pp. 1--30, 2006.
+
+\bibitem{lundberg2017}
+S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Advances in Neural Information Processing Systems (NIPS)}, 2017, pp. 4765--4774.
+
+\bibitem{lundberg2020}
+S.~M. Lundberg, G.~Erion, H.~Chen, A.~DeGrave, J.~M. Prutkin, B.~Nair, R.~Katz, J.~Himmelfarb, N.~Bansal, and S.-I. Lee, ``From local explanations to global understanding with explainable AI for trees,'' \emph{Nature Machine Intelligence}, vol.~2, no.~1, pp. 56--67, 2020.
+
+\bibitem{jiarpakdee2021}
+J.~Jiarpakdee, C.~Tantithamthavorn, and A.~E. Hassan, ``The impact of correlated metrics on the interpretation of defect models,'' \emph{IEEE Transactions on Software Engineering}, vol.~47, no.~2, pp. 320--331, 2021.
+
+\bibitem{nierstrasz2005}
+O.~Nierstrasz, S.~Ducasse, and T.~Gîrba, ``The story of Moose: an agile reengineering environment,'' in \emph{Proc. ESEC/FSE}, 2005, pp. 1--10.
+
+\bibitem{breiman2001}
+L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1, pp. 5--32, 2001.
+
+\bibitem{chen2016}
+T.~Chen and C.~Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, 2016, pp. 785--794.
+
+\bibitem{ke2017}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y. Liu, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Advances in Neural Information Processing Systems (NIPS)}, 2017, pp. 3146--3154.
+
+\bibitem{prokhorenkova2018}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V. Dorogush, and A.~Gulin, ``CatBoost: unbiased boosting with categorical features,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2018, pp. 6638--6648.
+
+\bibitem{cliff1993}
+N.~Cliff, ``Dominance statistics: Ordinal analyses to answer ordinal questions,'' \emph{Psychological Bulletin}, vol.~114, no.~3, pp. 494--509, 1993.
+
+\bibitem{romano2006}
+J.~Romano, J.~D. Kromrey, J.~Coraggio, and J.~Skowronek, ``Appropriate statistics for ordinal level data: Should we really be using t-test and Cohen's d for evaluating group differences on the NSSE and other surveys?'' in \emph{Annual Meeting of the Florida Association of Institutional Research}, 2006.
+
+\bibitem{benjamini1995}
+Y.~Benjamini and Y.~Hochberg, ``Controlling the false discovery rate: A practical and powerful approach to multiple testing,'' \emph{Journal of the Royal Statistical Society: Series B}, vol.~57, no.~1, pp. 289--300, 1995.
+
+\bibitem{javalang}
+C.~Thunes, ``javalang: Pure Python Java parser and tools,'' \url{https://github.com/c2nes/javalang}, erişim: Aralık 2026.
+
+\bibitem{pedregosa2011}
+F.~Pedregosa \emph{et~al.}, ``Scikit-learn: Machine learning in Python,'' \emph{Journal of Machine Learning Research}, vol.~12, pp. 2825--2830, 2011.
+
+\bibitem{lemaitre2017}
+G.~Lemaître, F.~Nogueira, and C.~K. Aridas, ``Imbalanced-learn: A Python toolbox to tackle the curse of imbalanced datasets in machine learning,'' \emph{Journal of Machine Learning Research}, vol.~18, no.~17, pp. 1--5, 2017.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,6 @@
+sira,Eclipse JDT,Equinox,Lucene,Mylyn,Eclipse PDE
+0,fanOut,fanOut,fanOut,fanOut,fanOut
+1,numberOfLinesOfCode,numberOfLinesOfCode,numberOfLinesOfCode,numberOfLinesOfCode,numberOfLinesOfCode
+2,cbo,numberOfAttributes,cbo,numberOfPrivateMethods,cbo
+3,numberOfPrivateMethods,cbo,numberOfPrivateMethods,cbo,numberOfPrivateMethods
+4,wmc,numberOfPrivateMethods,rfc,rfc,rfc

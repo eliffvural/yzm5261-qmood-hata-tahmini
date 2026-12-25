@@ -1,0 +1,18 @@
+,Rastgele Orman,CatBoost,sira_RF,sira_CatBoost
+fanOut,0.0649,0.4283,1,1
+numberOfLinesOfCode,0.0438,0.1628,2,8
+cbo,0.0389,0.1369,3,9
+numberOfPrivateMethods,0.0377,0.2101,4,5
+rfc,0.0323,0.1159,5,12
+wmc,0.0312,0.1041,6,13
+fanIn,0.0254,0.3538,7,2
+numberOfAttributes,0.0254,0.3248,8,4
+numberOfPublicMethods,0.0241,0.3364,9,3
+numberOfMethods,0.0231,0.078,10,14
+lcom,0.0226,0.0564,11,15
+numberOfPrivateAttributes,0.0212,0.1362,12,11
+numberOfMethodsInherited,0.0186,0.1367,13,10
+dit,0.0154,0.2017,14,6
+numberOfAttributesInherited,0.0135,0.1805,15,7
+numberOfPublicAttributes,0.0086,0.046,16,16
+noc,0.0066,0.0436,17,17

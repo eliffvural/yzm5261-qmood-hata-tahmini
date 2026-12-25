@@ -1,0 +1,12 @@
+,Tekrar Kullanılabilirlik,Esneklik,Anlaşılırlık,İşlevsellik,Genişletilebilirlik,Etkinlik
+Bağlaşım,-0.059,-0.059,-0.078,0.0,-0.118,0.0
+Uyum,0.014,0.0,0.018,0.007,0.0,0.0
+Mesajlaşma,-0.045,0.0,0.0,-0.02,0.0,0.0
+Tasarım Boyutu,0.673,0.0,-0.444,0.296,0.0,0.0
+Kapsülleme,0.0,-0.012,-0.016,0.0,0.0,-0.01
+Kompozisyon,0.0,0.12,0.0,0.0,0.0,0.048
+Çok Biçimlilik,0.0,-0.007,0.005,-0.003,-0.007,-0.003
+Soyutlama,0.0,0.0,-0.05,0.0,0.076,0.03
+Karmaşıklık,0.0,0.0,0.013,0.0,0.0,0.0
+Hiyerarşiler,0.0,0.0,0.0,0.383,0.0,0.0
+Kalıtım,0.0,0.0,0.0,0.0,-0.068,-0.027

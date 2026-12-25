@@ -1,0 +1,28 @@
+<section id="qmood-yontem" lang="tr">
+<div class="ust">
+<p class="kas">04 · Kullanılan yaklaşım · AS1</p>
+<h2>QMOOD hesabı: metrikten kalite puanına</h2>
+</div>
+<div class="akis">
+<div class="adim gir" style="--i:0"><p class="adim-baslik">Kaynak kod</p><p class="adim-metin">10 sürüm, javalang ile ayrıştırma</p></div>
+<x-shape kind="arrow-right" class="ok"></x-shape>
+<div class="adim gir" style="--i:1"><p class="adim-baslik">11 metrik</p><p class="adim-metin">DSC, NOH, ANA, DAM, DCC, CAM…</p></div>
+<x-shape kind="arrow-right" class="ok"></x-shape>
+<div class="adim gir" style="--i:2"><p class="adim-baslik">Normalize</p><p class="adim-metin">Her değer ÷ 1.9.1 değeri</p></div>
+<x-shape kind="arrow-right" class="ok"></x-shape>
+<div class="adim gir" style="--i:3"><p class="adim-baslik">6 nitelik</p><p class="adim-metin">Ağırlıklı toplam formülleri</p></div>
+<x-shape kind="arrow-right" class="ok"></x-shape>
+<div class="adim gir" style="--i:4"><p class="adim-baslik">TQI</p><p class="adim-metin">6 niteliğin toplamı</p></div>
+</div>
+<p class="formul">Tekrar Kullanılabilirlik = −0,25·DCC + 0,25·CAM + 0,5·CIS + <span style="color:#7A2332;font-weight:700">0,5·DSC</span></p>
+<div class="sira2">
+<div class="kart turuncu"><h3>Boyuttan arındırılmış TQI</h3><p class="kart-metin">Sınıf sayısı (DSC) ve hiyerarşi sayısı (NOH) 1’e sabitlenir: büyüme dışarıda kalınca ne değişiyor?</p></div>
+<div class="kart"><h3>Katkı analizi</h3><p class="kart-metin">Değişim = Σ ağırlık × (normalize değer − 1). Artışın ne kadarı hangi metrikten geliyor?</p></div>
+</div>
+<div class="alt"><p class="alt-yazi">YZM 5261 · Lucene: QMOOD ve hata tahmini</p><div class="no"></div></div>
+<aside>“QMOOD hesabı beş adımda yapılıyor. Önce kaynak koddan 11 tasarım metriğini çıkarıyorum. Sonra her metriği ilk sürümün değerine bölüyorum; böylece ilk sürümde her şey 1 oluyor ve diğer sürümler ona göre okunuyor. Ardından Bansiya ve Davis’in ağırlıklarıyla altı kalite niteliğini hesaplıyorum. Altısının toplamı da TQI, yani Toplam Kalite İndeksi.
+
+Örnek formüle bakın: Tekrar Kullanılabilirlik’in içinde 0,5 ağırlıkla DSC, yani sınıf sayısı var. Sistem iki kat büyürse bu terim tek başına puanı artırıyor.
+
+Bu yüzden iki ek analiz yaptım. Boyuttan arındırılmış TQI’da sınıf sayısını ve hiyerarşi sayısını 1’e sabitliyorum; ‘büyümeyi çıkarınca ne kalıyor?’ sorusuna cevap. Katkı analizinde ise bir niteliğin değişimini metriklere ayırıyorum: ‘artışın ne kadarı nereden geliyor?’”</aside>
+</section>

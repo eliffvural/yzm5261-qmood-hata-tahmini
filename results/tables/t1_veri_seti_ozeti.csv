@@ -1,0 +1,7 @@
+,sinif_sayisi,hatali_sinif,toplam_hata,max_hata,ort_loc,hatali_orani_%
+Eclipse JDT Core,997,206,374,9,224.7,20.7
+Equinox,324,129,244,13,122.0,39.8
+Lucene,691,64,97,9,105.9,9.3
+Mylyn,1862,245,340,12,83.8,13.2
+Eclipse PDE UI,1497,209,341,28,98.2,14.0
+TOPLAM,5371,853,1396,28,119.1,15.9
