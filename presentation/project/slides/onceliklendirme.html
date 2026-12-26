@@ -55,11 +55,13 @@
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · Pratik karşılık</p><div class="no"></div></div>
 <aside>**Emre** · yaklaşık 0:50
 
-Son olarak şunu sorduk: bu bulgu bir geliştiricinin işine nasıl yarar? Bir ekibin bütün kodu test edecek zamanı yoksa, sınıfları bir sıraya koyup en riskliden başlar. Biz de sınıfları dört farklı şekilde sıraladık ve kodun ilk yüzde 20’sini incelediğimizde hataların yüzde kaçını bulduğumuza baktık.
+Son olarak şunu sorduk: bütün bu bulgular bir geliştiricinin işine nasıl yarar? Bir ekibin bütün kodu test edecek zamanı yoksa, sınıfları bir sıraya koyup en riskliden başlar. Biz de sınıfları dört farklı şekilde sıraladık ve kodun ilk yüzde 20’sini incelediğimizde hataların yüzde kaçını bulduğumuza baktık.
 
 Rastgele sırayla yüzde 20 buluyoruz. En büyük sınıflardan başlarsak sadece yüzde 10, çünkü büyük sınıflar çok emek yiyor. Makine öğrenmesi modeliyle yüzde 34. QMOOD’un anlaşılırlığına göre sıralayınca ise yüzde 41.
 
 Burada önemli olan şu: anlaşılırlık hiçbir eğitim verisine ya da hata geçmişine ihtiyaç duymuyor, sadece koda bakıyor. Yani hata kaydı olmayan yeni bir projede bile ilk günden kullanılabilir ve yine de eğitilmiş modelle aynı düzeyde sonuç veriyor.
+
+Sonuçları Elif toparlayacak.
 
 **Hoca sorabilir:**
 - *Neden kod oranına göre ölçtünüz?* Bir sınıfı incelemenin emeği yaklaşık olarak satır sayısıyla orantılı. Sınıf sayısına göre ölçersek büyük sınıfları öne alan sıralamalar haksız avantaj kazanıyor. Sınıf sayısına göre de ölçtük: orada da anlaşılırlık önde (yüzde 58), ama LOC ile farkı anlamlı değil.

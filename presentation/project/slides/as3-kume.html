@@ -1,6 +1,6 @@
 <section id="as3-kume" lang="tr">
 <div class="ust">
-<h2>Ek 4. QMOOD’un tahmin özelliği olarak değeri</h2>
+<h2>AS3: QMOOD’un tahmin özelliği olarak değeri</h2>
 </div>
 <div class="iki" style="align-items:flex-start">
 <div class="grafik">
@@ -22,12 +22,14 @@
 <p class="kucuk">QMOOD’un doğrusal formülleri doğrusal modelle uyumlu; ağaç modelleri etkileşimleri ham metriklerden kendisi öğreniyor.</p>
 </div>
 </div>
-<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Ek · AS3</p><div class="no"></div></div>
-<aside>“Son olarak QMOOD’un tahmin değerini ölçtüm. Beş farklı özellik kümesiyle aynı tahmini yaptım: sadece satır sayısı, 6 QMOOD niteliği, 9 QMOOD metriği, 17 CK metriği ve hepsinin birleşimi. Çubuklar 0,50’den, yani rastgele tahminden başlıyor.
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS3</p><div class="no"></div></div>
+<aside>**Emre** · yaklaşık 0:40
 
-Bordo çubuklar lojistik regresyon. Sadece altı QMOOD niteliğiyle AUC 0,706; 17 CK metriğiyle 0,685. İstatistiksel olarak aynılar. Yani QMOOD, 17 metriğin bilgisini 6 sayıda özetleyebiliyor.
+Peki QMOOD’u makine öğrenmesi modeline özellik olarak versek ne olur? Aynı tahmini beş farklı özellik kümesiyle yaptık. Çubuklar 0,50’den, yani rastgele tahminden başlıyor.
 
-QMOOD’u CK metriklerine eklemek lojistik regresyonda küçük ama anlamlı bir iyileşme sağladı. Rastgele Orman’da (koyu gri) ise fark yok; ağaç modelleri metrikler arasındaki ilişkileri zaten kendileri öğreniyor. QMOOD’un formülleri doğrusal olduğu için doğrusal modelle daha uyumlu.
+Lojistik regresyonda yalnızca altı QMOOD niteliğiyle AUC 0,706, on yedi CK metriğiyle 0,685. Aradaki fark anlamlı değil; yani QMOOD on yedi metriğin bilgisini altı sayıda özetleyebiliyor. Rastgele Orman’da ise QMOOD ek bilgi katmıyor, çünkü ağaç modelleri metrikler arasındaki ilişkileri kendisi öğreniyor.
 
-AS3’ün cevabı: toplam puan büyüklüğü ölçüyor, ama nitelik düzeyinde Anlaşılırlık gerçek bir hata sinyali taşıyor.”</aside>
+**Hoca sorabilir:**
+- *QMOOD’u CK metriklerine eklemek işe yarıyor mu?* Lojistik regresyonda küçük ama anlamlı bir iyileşme var (AUC +0,020; p = 0,016). Rastgele Orman’da fark yok (p = 0,87).
+- *Neden yalnızca Lucene?* Sınıf düzeyi QMOOD değerlerini yalnızca Lucene için hesapladık; diğer dört sistemin kaynak kodu bu çalışmanın kapsamında değildi.</aside>
 </section>

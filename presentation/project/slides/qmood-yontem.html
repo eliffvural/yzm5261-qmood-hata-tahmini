@@ -25,13 +25,13 @@
 </div>
 </div>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Yöntem</p><div class="no"></div></div>
-<aside>**Elif** · yaklaşık 1:00
+<aside>**Elif** · yaklaşık 0:50
 
-QMOOD metriklerini hazır bir araçla değil, kendi yazdığımız bir çıkarıcıyla hesapladık. Sebebi şu: QMOOD’un metrik tanımları araçtan araca değişiyor ve biz her sayının nereden geldiğini açıklayabilmek istedik. Java kodunu javalang kütüphanesiyle ayrıştırdık, on bir metriği hesapladık, her metriği ilk sürümdeki değerine bölerek normalize ettik ve Bansiya ile Davis’in ağırlıklarıyla nitelikleri bulduk.
+QMOOD metriklerini hazır bir araçla değil, kendi yazdığımız bir çıkarıcıyla hesapladık. Sebebi şu: QMOOD’un metrik tanımları araçtan araca değişiyor ve biz her sayının nereden geldiğini açıklayabilmek istedik. Metrikleri ilk sürüme göre normalize edip Bansiya ve Davis’in ağırlıklarıyla nitelikleri bulduk.
 
 Alttaki formüle bakın: tekrar kullanılabilirliğin içinde sınıf sayısı 0,5 ağırlıkla duruyor. Bu yüzden iki ek analiz yaptık. Boyuttan arındırılmış TQI’da sınıf ve hiyerarşi sayısını sabitledik, katkı analizinde de değişimi metriklere ayırdık.
 
-Kendi aracımızı doğrulamak için Lucene 2.4 değerlerimizi veri setindeki Moose aracının değerleriyle karşılaştırdık. Sınıfların yüzde 93’ü eşleşti ve bütün karşılaştırmalarda sıra korelasyonu 0,90’ın üstünde. Metot sayısında birebir eşleşmenin düşük olması bir tanım farkı: Moose yapıcı metotları da sayıyor, QMOOD saymıyor. Yapıcıları ekleyince oran yüzde 55’e çıkıyor.
+Kendi aracımızı doğrulamak için Lucene 2.4 değerlerimizi veri setindeki Moose aracının değerleriyle karşılaştırdık. Sınıfların yüzde 93’ü eşleşti ve bütün karşılaştırmalarda sıra korelasyonu 0,90’ın üstünde.
 
 **Hoca sorabilir:**
 - *Aracınızın doğru hesapladığını nereden biliyorsunuz?* Moose ile karşılaştırdık: 691 sınıfın 644’ü eşleşti, bütün korelasyonlar 0,90’ın üstünde, alan sayısında değerlerin yüzde 98’i birebir aynı. Farkların sebebini de biliyoruz.

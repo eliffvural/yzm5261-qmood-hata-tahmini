@@ -1,6 +1,6 @@
 <section id="as2-cpdp" lang="tr">
 <div class="ust">
-<h2>Ek 3. Projeler arası tahmin [9]</h2>
+<h2>AS2: Projeler arası tahmin [9]</h2>
 </div>
 <div class="lejant">
 <div class="lj"><svg width="24" height="24" viewBox="0 0 24 24" aria-label="koyu gri daire"><circle cx="12" cy="12" r="10" fill="#3A3F48"/></svg><p class="lj-yazi">Proje içi (WPDP)</p></div>
@@ -17,10 +17,14 @@
 <div class="g-satir" style="height:40px"><p style="width:290px"></p><div style="display:flex;width:750px"><p style="width:75px"></p><p class="g-eksen" style="width:150px">0,60</p><p class="g-eksen" style="width:150px">0,65</p><p class="g-eksen" style="width:150px">0,70</p><p class="g-eksen" style="width:150px">0,75</p></div><p class="g-not" style="width:240px">ROC-AUC</p></div>
 </div>
 <p style="font-size:28px">Bütün modellerde başarı düşüyor. En küçük kaybı Lojistik Regresyon yaşıyor ve projeler arası en yüksek AUC’yi o alıyor.</p>
-<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Ek · AS2</p><div class="no"></div></div>
-<aside>“Gerçek hayatta yeni bir projenin geçmiş hata verisi olmayabilir. O zaman modeli başka projelerle eğitip yenisinde kullanmak gerekir. Buna projeler arası tahmin diyoruz: dört sistemle eğittim, beşincide test ettim.
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS2</p><div class="no"></div></div>
+<aside>**Emre** · yaklaşık 0:40
 
-Slayt açılınca bordo noktaların sola kaydığını göreceksiniz: koyu gri nokta proje içi başarı, bordo nokta projeler arası başarı; aradaki çizgi kaybedilen başarı. Bütün modellerde başarı düşüyor; Rastgele Orman’ın AUC değeri 0,787’den 0,711’e iniyor.
+Gerçek hayatta yeni bir projenin geçmiş hata verisi olmayabilir. O zaman modeli başka projelerle eğitip yenisinde kullanmak gerekir. Biz de dört sistemle eğitip beşincide test ettik.
 
-İlginç olan: en kısa çizgi lojistik regresyonda. En küçük kaybı o yaşıyor ve projeler arası senaryoda en yüksek AUC’yi o alıyor. Karmaşık modeller eğitim projelerine fazla uyum sağlıyor, basit model daha genel kalıplar öğreniyor. Bu bulgu Zimmermann ve arkadaşlarının ‘projeler arası tahmin zordur’ sonucuyla da uyumlu.”</aside>
+Gri nokta proje içi, bordo nokta projeler arası başarı; aradaki çizgi kaybedilen başarı. Bütün modellerde başarı düşüyor; Rastgele Orman’ın AUC’si 0,787’den 0,711’e iniyor. En az kaybı lojistik regresyon yaşıyor ve projeler arası en yüksek AUC’yi o alıyor.
+
+**Hoca sorabilir:**
+- *Karmaşık modeller neden daha çok kaybediyor?* Eğitim projelerinin kendine özgü kalıplarına fazla uyum sağlıyorlar. Basit model daha genel bir ilişki öğrendiği için yeni projeye daha iyi aktarılıyor. Bu, Zimmermann ve arkadaşlarının projeler arası tahminin zor olduğu bulgusuyla uyumlu.
+- *Projeler arası senaryoda SMOTE kullandınız mı?* Evet, eğitim verisine, yani dört kaynak sisteme uyguladık; test sistemine dokunmadık.</aside>
 </section>

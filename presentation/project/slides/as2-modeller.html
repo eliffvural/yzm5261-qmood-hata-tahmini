@@ -14,17 +14,16 @@
 </table>
 <p class="not">Ort. sıra: MCC’ye göre Friedman ortalama sırası. * Rastgele Orman’dan anlamlı farklı (Nemenyi, CD = 0,81). Cliff’s δ: Rastgele Orman’a göre etki büyüklüğü; ilk beş modelde önemsiz. Taban model hiçbir hatalı sınıf bulmadan 0,806 accuracy alır.</p>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS2</p><div class="no"></div></div>
-<aside>**Emre** · yaklaşık 1:10
+<aside>**Emre** · yaklaşık 1:00
 
 Tabloda önce en alttaki satıra bakmanızı istiyorum. Her sınıfa “hatasız” diyen taban model yüzde 80,6 accuracy alıyor. Ama tek bir hatalı sınıf bulamıyor; recall’u da MCC’si de sıfır. Accuracy’yi neden ana ölçüt yapmadığımızın cevabı bu satır.
 
-En iyi sonucu Rastgele Orman aldı: MCC 0,351, AUC 0,787. Ama bu farkın gerçek olup olmadığını test ettik. Friedman ve Nemenyi testlerine göre ilk beş model arasında anlamlı fark yok; Cliff’s delta da farkı önemsiz buluyor. Sadece KNN ve karar ağacı anlamlı biçimde geride.
+En iyi sonucu Rastgele Orman aldı: MCC 0,351, AUC 0,787. Ama bu farkın gerçek olup olmadığını test ettik. Friedman ve Nemenyi testlerine göre ilk beş model arasında anlamlı fark yok; Sadece KNN ve karar ağacı anlamlı biçimde geride.
 
 Buradan çıkan pratik sonuç şu: basit ve yorumlanabilir lojistik regresyon, karmaşık modellerle aynı düzeyde. Üstelik recall’u en yüksek model o; hatalı sınıfların yüzde 68’ini yakalıyor.
 
 **Hoca sorabilir:**
 - *Hatalı sınıfları kaçırıyor musunuz?* SMOTE recall’u belirgin biçimde artırdı: Rastgele Orman’da 0,31’den 0,46’ya, lojistik regresyonda 0,25’ten 0,68’e. Test önceliklendirmede hatalı sınıfı kaçırmamak önemli olduğu için lojistik regresyon iyi bir seçenek.
 - *MCC 0,35 düşük değil mi?* MCC’de 0 rastgele tahmin, 1 mükemmel tahmin demek; taban model 0 alıyor. Hata tahmini zor bir problem. AUC’nin 0,79 olması da modelin hatalı sınıfları büyük ölçüde doğru sıraladığını gösteriyor.
-- *İlk beş model neden eşit sayılıyor?* Nemenyi testinde kritik fark 0,81. İlk beşin ortalama sıraları arasındaki fark bundan küçük. Grafiği Ek 2’de.
-- *Başka bir projeye uygulasanız ne olur?* Ek 3’te: dört sistemle eğitip beşincide test edince bütün modellerde başarı düşüyor. Rastgele Orman’ın AUC’si 0,787’den 0,711’e iniyor, en az kaybı lojistik regresyon yaşıyor.</aside>
+- *İlk beş model neden eşit sayılıyor?* Nemenyi testinde kritik fark 0,81. İlk beşin ortalama sıraları arasındaki fark bundan küçük. Grafiği Ek 2’de.</aside>
 </section>

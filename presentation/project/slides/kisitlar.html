@@ -1,5 +1,5 @@
 <section id="kisitlar" lang="tr">
-<div class="ust"><h2>Ek 5. Geçerlilik tehditleri</h2></div>
+<div class="ust"><h2>Ek 3. Geçerlilik tehditleri</h2></div>
 <table class="tbl b">
 <tr class="bas"><th style="width:20%">Tür</th><th style="width:42%">Tehdit</th><th style="width:38%">Alınan önlem</th></tr>
 <tr><td><b>Yapı</b></td><td>Metrikler kendi çıkarıcımızla hesaplandı; tanım farkları olabilir.</td><td>Moose ile doğrulandı (ρ ≥ 0,90); farkların nedeni raporlandı.</td></tr>
@@ -8,7 +8,15 @@
 <tr><td><b>Sonuç</b></td><td>Eğilim testleri 8 sürüme, AS3 63 hatalı sınıfa dayanıyor; korelasyonlar zayıf ile orta.</td><td>Benjamini–Hochberg düzeltmesi; etki büyüklüğü raporlandı. Korelasyon nedensellik değildir.</td></tr>
 </table>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Ek · Geçerlilik</p><div class="no"></div></div>
-<aside>Soru gelirse: “Çalışmanızın zayıf yönleri neler?”
+<aside>**Sunumda gösterilmez; soru gelirse açın.** Cevaplayan: **İkisi**
 
-“Dört tür geçerlilik tehdidi var. Yapı geçerliliği: metrikleri kendi aracımızla hesapladık; Moose ile doğrulayarak riski azalttık. İç geçerlilik: modelleri ayarlamadık, ama hepsini aynı koşullarda karşılaştırdık, bu yüzden kıyas adil. Dış geçerlilik: AS1 ve AS3 yalnızca Lucene’de; sonuçları doğrudan genelleyemeyiz. Sonuç geçerliliği: örneklem küçük ve korelasyonlar zayıf ile orta; çoklu test düzeltmesi uyguladık. Son olarak korelasyon nedensellik değildir.”</aside>
+Hangi soruda açılır:
+- *Çalışmanızın zayıf yönleri neler?*
+- *Sonuçlarınıza ne kadar güvenebiliriz?*
+
+Elif: Yapı geçerliliği açısından metrikleri kendi çıkarıcımızla hesapladık, tanım farkları olabilir. Bunu Moose ile doğrulayarak ve farkları açıkça raporlayarak azalttık.
+
+Emre: İç geçerlilik açısından modelleri ayarlamadık, ama hepsini aynı koşulda ve aynı katlarda karşılaştırdık; SMOTE yalnızca eğitimde. Dış geçerlilik açısından AS1 ve AS3 tek sisteme dayanıyor. Sonuç geçerliliği açısından örneklem küçük ve korelasyonlar zayıf ile orta düzeyde; çoklu test düzeltmesi uyguladık ve nedensellik iddia etmiyoruz.
+
+**Dikkat:** Önceliklendirme analizinde Anlaşılırlığın aynı veride seçildiğini de kendiniz söyleyin; hoca sormadan söylemek güven verir.</aside>
 </section>

@@ -32,9 +32,9 @@
 </div>
 </div>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS2</p><div class="no"></div></div>
-<aside>**Emre** · yaklaşık 0:50
+<aside>**Emre** · yaklaşık 0:45
 
-Modelin hangi bilgiye dayandığını görmek için SHAP kullandık. SHAP, her metriğin her tahmine ne kadar katkı yaptığını hesaplıyor. En belirleyici metrik fanOut, yani bir sınıfın kaç başka sınıfa bağımlı olduğu. Bu sonuç beş sistemin her birinde aynı çıktı. Onu satır sayısı ve CBO izliyor.
+Modelin hangi bilgiye dayandığını görmek için SHAP kullandık. SHAP, her metriğin her tahmine ne kadar katkı yaptığını hesaplıyor. En belirleyici metrik fanOut, yani bir sınıfın kaç başka sınıfa bağımlı olduğu. Bu sonuç beş sistemin her birinde aynı çıktı.
 
 Tek tek metriklerin sırası modelden modele biraz değişiyor, çünkü metrikler birbirine çok benziyor; örneğin satır sayısıyla RFC arasındaki korelasyon 0,96. Bu yüzden metrikleri ailelere topladık. İki farklı modelde de önemin yaklaşık yarısı boyuttan, üçte biri bağlaşımdan geliyor. Kısaca hatayı en çok sınıfın büyüklüğü ve başka sınıflara bağımlılığı açıklıyor.
 

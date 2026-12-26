@@ -45,17 +45,16 @@
 </div>
 </div>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS3</p><div class="no"></div></div>
-<aside>**Emre** · yaklaşık 1:10
+<aside>**Emre** · yaklaşık 1:00
 
 Şimdi iki tarafı birleştiren soruya geliyoruz. Lucene 2.4’teki 644 sınıf için hem Elif’in çıkarıcısından gelen QMOOD değerleri hem de gerçek hata sayıları elimizde.
 
-Burada bir tuzak var: büyük sınıflar hem daha çok hata içeriyor hem de birçok metrikte yüksek değer alıyor. Bir ilişki bulsak bile asıl sebep büyüklük olabilir. Bu yüzden her ilişkiyi iki kez ölçtük: ham korelasyon ve satır sayısı sabit tutulduğundaki kısmi korelasyon.
+Burada bir tuzak var: büyük sınıflar hem daha çok hata içeriyor hem de birçok metrikte yüksek değer alıyor. Bu yüzden her ilişkiyi iki kez ölçtük: ham korelasyon ve satır sayısı sabit tutulduğundaki kısmi korelasyon.
 
 En önemli bulgu anlaşılırlık. Anlaşılması zor sınıflar daha çok hata içeriyor ve bu ilişki satır sayısının hatayla ilişkisinden bile güçlü. Büyüklük sabit tutulunca biraz zayıflıyor ama anlamlı kalıyor. TQI’da ise sağdaki grafikte gördüğünüz gibi ilişki yarıya iniyor ve anlamsızlaşıyor. Yani AS1’deki gibi, toplam puan yine büyüklüğü ölçüyor.
 
 **Hoca sorabilir:**
 - *Kısmi korelasyon nedir?* İki değişken arasındaki ilişkiyi, üçüncü bir değişkenin, burada satır sayısının etkisini çıkardıktan sonra ölçer.
 - *Korelasyonlar zayıf değil mi?* Evet, zayıf ile orta düzeyde. Ama büyüklük kontrolünden sonra da anlamlı ve satır sayısının kendi ilişkisinden güçlü. Nedensellik iddia etmiyoruz, yalnızca birlikte görüldüklerini söylüyoruz.
-- *Neden Benjamini–Hochberg düzeltmesi?* On altı değişkeni aynı anda test ettik. Düzeltme, şans eseri anlamlı çıkan sonuçları ayıklıyor.
-- *QMOOD hata tahmininde özellik olarak kullanılabilir mi?* Ek 4’te: altı QMOOD niteliği, lojistik regresyonda on yedi CK metriğiyle istatistiksel olarak aynı AUC’yi veriyor (0,706 ve 0,685).</aside>
+- *Neden Benjamini–Hochberg düzeltmesi?* On altı değişkeni aynı anda test ettik. Düzeltme, şans eseri anlamlı çıkan sonuçları ayıklıyor.</aside>
 </section>
