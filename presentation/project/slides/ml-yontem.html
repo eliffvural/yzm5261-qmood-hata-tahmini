@@ -1,28 +1,28 @@
 <section id="ml-yontem" lang="tr">
-<div class="ust">
-<p class="kas">04 · Kullanılan yaklaşım · AS2 ve AS3</p>
-<h2>Hata tahmini: adil ve sızıntısız bir deney</h2>
-</div>
-<div class="akis">
-<div class="adim gir" style="--i:0"><p class="adim-baslik">log(1 + x)</p><p class="adim-metin">Çarpık metrikleri düzeltir</p></div>
-<x-shape kind="arrow-right" class="ok"></x-shape>
-<div class="adim gir" style="--i:1"><p class="adim-baslik">Standartlaştırma</p><p class="adim-metin">Ölçekleri eşitler</p></div>
-<x-shape kind="arrow-right" class="ok"></x-shape>
-<div class="adim turuncu gir" style="--i:2"><p class="adim-baslik">SMOTE</p><p class="adim-metin">Yalnızca eğitim katlarında</p></div>
-<x-shape kind="arrow-right" class="ok"></x-shape>
-<div class="adim gir" style="--i:3"><p class="adim-baslik">7 model + taban</p><p class="adim-metin">LR, KA, KNN, RO, XGBoost, LightGBM, CatBoost</p></div>
-</div>
-<div class="sira3" style="flex:1">
-<div class="kart"><h3>Senaryolar</h3><p class="kart-metin"><b>Proje içi:</b> 5 kat × 5 tekrar, her model aynı katlarda (125 eşli ölçüm)<br><b>Projeler arası:</b> 4 sistemle eğit, 5.’de test et</p></div>
-<div class="kart"><h3>Ölçütler</h3><p class="kart-metin"><b>MCC</b> (birincil) ve <b>AUC</b>; dengesiz veride güvenilir. Accuracy yalnızca tuzağını göstermek için.</p></div>
-<div class="kart"><h3>İstatistik ve açıklama</h3><p class="kart-metin">Friedman + Nemenyi, Cliff’s δ, Benjamini–Hochberg, kısmi korelasyon (LOC sabit), SHAP</p></div>
-</div>
-<div class="alt"><p class="alt-yazi">YZM 5261 · Lucene: QMOOD ve hata tahmini</p><div class="no"></div></div>
-<aside>“Makine öğrenmesi tarafında amacım adil ve sızıntısız bir deney kurmaktı.
+<div class="ust"><h2>Yöntem (AS2 ve AS3): deney düzeni</h2></div>
+<p class="cap"><b>Tablo 3.</b> Hata tahmini deneyinin bileşenleri</p>
+<table class="tbl">
+<tr class="bas"><th style="width:17%">Bileşen</th><th style="width:51%">Seçim</th><th style="width:32%">Gerekçe</th></tr>
+<tr><td><b>Ön işleme</b></td><td>log(1 + x) dönüşümü, standartlaştırma</td><td>Metrik dağılımları çarpık</td></tr>
+<tr><td><b>Dengesizlik</b></td><td>SMOTE [3], yalnızca eğitim katlarında (işlem hattı içinde)</td><td>Veri sızıntısını önlemek</td></tr>
+<tr><td><b>Modeller</b></td><td>LR, Karar Ağacı, KNN, Rastgele Orman, XGBoost, LightGBM, CatBoost; çoğunluk sınıfı tabanı</td><td>Basitten karmaşığa karşılaştırma</td></tr>
+<tr><td><b>Doğrulama</b></td><td>Proje içi: 5 kat × 5 tekrar, tüm modeller aynı katlarda. Projeler arası: 4 sistemle eğit, 1 sistemde test et</td><td>Eşli ve tekrarlanabilir ölçüm</td></tr>
+<tr><td><b>Ölçütler</b></td><td>MCC (birincil) ve AUC; accuracy yalnızca karşılaştırma için</td><td>Dengesiz veride güvenilir</td></tr>
+<tr><td><b>İstatistik</b></td><td>Friedman ve Nemenyi [4], Cliff’s δ, Benjamini–Hochberg düzeltmesi</td><td>Farkın anlamlılığı ve büyüklüğü</td></tr>
+<tr><td><b>Açıklama</b></td><td>SHAP [5]; AS3’te LOC sabit tutularak kısmi Spearman korelasyonu</td><td>Büyüklük etkisini ayırmak</td></tr>
+</table>
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Yöntem</p><div class="no"></div></div>
+<aside>**Emre** · yaklaşık 0:40
 
-Metrikler çok çarpık olduğu için önce log dönüşümü, sonra standartlaştırma yaptım. Hatalı sınıflar az olduğu için SMOTE ile azınlık sınıfını çoğalttım. Kritik nokta: SMOTE’u sadece eğitim verisine uyguladım. Test verisine uygulasaydım model sınavdan önce cevap anahtarını görmüş olurdu; buna veri sızıntısı denir.
+Teşekkürler Elif. Makine öğrenmesi tarafında hedefimiz adil ve sızıntısız bir deney kurmaktı.
 
-Yedi model ve hiçbir şey tahmin etmeyen bir taban modeli karşılaştırdım. Her sistemde 5 katlı çapraz doğrulamayı 5 kez tekrarladım; tüm modeller aynı katları kullandı, böylece karşılaştırma eşli. Ayrıca projeler arası senaryoda 4 sistemle eğitip 5.’de test ettim.
+Hatalı sınıflar az olduğu için SMOTE ile azınlık sınıfını çoğalttık, ama bunu sadece eğitim verisinde yaptık. Test verisine de uygulasaydık model sınavdan önce cevap anahtarını görmüş olurdu.
 
-Ölçüt olarak MCC ve AUC kullandım; accuracy’yi sadece neden yanıltıcı olduğunu göstermek için raporladım. Modelleri Friedman ve Nemenyi testleriyle, farkın büyüklüğünü Cliff’s delta ile ölçtüm. AS3’te ise büyüklüğün etkisini ayırmak için LOC sabit tutularak kısmi korelasyon kullandım.”</aside>
+Yedi sınıflandırıcıyı ve hiçbir şey öğrenmeyen bir taban modeli, beş kez tekrarlanan beş katlı çapraz doğrulamayla karşılaştırdık. Başarıyı MCC ve AUC ile ölçtük, farkları Friedman ve Nemenyi testleriyle sınadık.
+
+**Hoca sorabilir:**
+- *SMOTE veri sızıntısı yaratmaz mı?* SMOTE’u bir işlem hattının içine koyduk; her katta yalnızca o katın eğitim verisine uygulanıyor, test verisine hiç dokunmuyor.
+- *Neden MCC?* Karışıklık matrisinin dört hücresini de kullanan tek bir sayı. Dengesiz veride accuracy ve F1’den daha güvenilir olduğu gösterilmiş (Chicco ve Jurman, 2020).
+- *Hiperparametre ayarı yaptınız mı?* Hayır, varsayılan ayarları kullandık. Amacımız aynı koşullarda adil bir karşılaştırmaydı; bunu geçerlilik tehdidi olarak da raporladık.
+- *Neden 5 × 5 çapraz doğrulama?* Tek bir bölünmenin şansına bağlı kalmamak için. Her model için 125 eşli ölçüm elde ettik; bu da istatistiksel testlere yetiyor.</aside>
 </section>

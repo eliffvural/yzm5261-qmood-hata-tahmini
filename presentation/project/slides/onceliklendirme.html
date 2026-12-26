@@ -1,0 +1,69 @@
+<section id="onceliklendirme" lang="tr">
+<div class="ust"><h2>Pratik karşılık: hangi sınıflar önce test edilmeli?</h2></div>
+<div class="iki" style="gap:56px">
+<div style="width:960px;display:flex;flex-direction:column;gap:14px">
+<p class="cap"><b>Şekil 5.</b> Sınıflar farklı ölçütlere göre sıralanıp incelendiğinde bulunan hata oranı (Lucene 2.4)</p>
+<div class="lejant">
+<div class="lj"><div class="lj-cizgi" style="background:#8E2C3C"></div><p class="lj-yazi">QMOOD Anlaşılırlık <b>%41</b></p></div>
+<div class="lj"><div class="lj-cizgi" style="background:#B07A22"></div><p class="lj-yazi">Model (LR) <b>%34</b></p></div>
+<div class="lj"><div class="lj-cizgi" style="background:#8A8577"></div><p class="lj-yazi">LOC <b>%10</b></p></div>
+<div class="lj"><div class="lj-cizgi" style="background:#C9C3B6"></div><p class="lj-yazi">Rastgele <b>%20</b></p></div>
+</div>
+<div style="position:relative;width:960px;height:500px">
+<svg width="760" height="460" viewBox="0 0 760 460" style="position:absolute;left:70px;top:0" aria-label="Kodun yüzde 20’si incelendiğinde QMOOD Anlaşılırlık sıralaması hataların yüzde 41’ini, model yüzde 34’ünü, rastgele sıralama yüzde 20’sini, büyük sınıfları öne alan LOC sıralaması yüzde 10’unu buluyor">
+<line x1="30" y1="20" x2="730" y2="20" stroke="#E4DFD5" stroke-width="2"/>
+<line x1="30" y1="230" x2="730" y2="230" stroke="#E4DFD5" stroke-width="2"/>
+<line x1="30" y1="440" x2="730" y2="440" stroke="#8A8577" stroke-width="2"/>
+<line x1="30" y1="440" x2="730" y2="20" stroke="#C9C3B6" stroke-width="3" stroke-dasharray="6 6"/>
+<line x1="170" y1="20" x2="170" y2="440" stroke="#3A3F48" stroke-width="2" stroke-dasharray="4 6" opacity="0.6"/>
+<path d="M30 440 L79 440 L86 400.6 L177 400.6 L184 396.2 L247 396.2 L254 387.5 L324 387.5 L331 383.1 L338 378.8 L345 365.6 L359 365.6 L366 361.2 L373 348.1 L380 330.6 L387 308.8 L443 308.8 L450 304.4 L457 286.9 L464 286.9 L471 282.5 L478 273.8 L485 269.4 L492 265 L499 260.6 L506 251.9 L520 251.9 L527 247.5 L534 247.5 L541 234.4 L548 234.4 L555 212.5 L562 203.8 L569 199.4 L590 199.4 L597 195 L604 195 L611 190.6 L618 186.3 L625 186.3 L632 181.9 L639 177.5 L646 177.5 L653 164.4 L660 155.6 L667 146.9 L674 146.9 L681 142.5 L688 138.1 L695 120.6 L702 111.9 L709 81.2 L716 76.9 L723 68.1 L730 20" fill="none" stroke="#8A8577" stroke-width="4" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;0;0.35;1" dur="3.2s" begin="0s"/></path>
+<path d="M30 440 L37 440 L44 435.6 L65 435.6 L72 383.1 L79 365.6 L93 365.6 L100 356.9 L107 348.1 L114 326.2 L128 326.2 L135 308.8 L142 308.8 L149 304.4 L163 304.4 L170 295.6 L177 286.9 L184 282.5 L191 282.5 L198 273.8 L205 269.4 L212 269.4 L219 251.9 L226 251.9 L233 247.5 L240 243.1 L247 234.4 L254 216.9 L261 208.1 L268 190.6 L275 190.6 L282 164.4 L289 164.4 L296 155.6 L303 146.9 L380 146.9 L387 142.5 L394 133.8 L408 133.8 L415 129.4 L422 120.6 L429 116.2 L450 116.2 L457 111.9 L478 111.9 L485 103.1 L492 103.1 L499 98.8 L506 98.8 L513 94.4 L541 94.4 L548 90 L555 81.2 L576 81.2 L583 72.5 L590 72.5 L597 68.1 L604 63.8 L611 55 L618 55 L625 50.6 L646 50.6 L653 46.2 L674 46.2 L681 41.9 L688 41.9 L695 37.5 L702 33.1 L723 33.1 L730 20" fill="none" stroke="#B07A22" stroke-width="4" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;0.2;0.55;1" dur="3.2s" begin="0s"/></path>
+<path d="M30 440 L37 422.5 L44 418.1 L51 400.6 L58 400.6 L65 396.2 L72 396.2 L79 374.4 L86 370 L93 365.6 L100 361.2 L107 352.5 L114 343.8 L121 317.5 L142 317.5 L149 278.1 L156 278.1 L163 273.8 L170 269.4 L177 251.9 L184 247.5 L191 247.5 L198 243.1 L205 225.6 L212 216.9 L247 216.9 L254 203.8 L261 199.4 L275 199.4 L282 195 L380 195 L387 181.9 L401 181.9 L408 177.5 L436 177.5 L443 168.8 L464 168.8 L471 164.4 L485 164.4 L492 155.6 L506 155.6 L513 151.2 L520 133.8 L555 133.8 L562 120.6 L569 120.6 L576 116.2 L583 116.2 L590 94.4 L597 94.4 L604 81.2 L611 81.2 L618 76.9 L625 76.9 L632 68.1 L639 63.8 L646 59.4 L660 59.4 L667 50.6 L695 50.6 L702 46.2 L709 37.5 L716 37.5 L723 24.4 L730 20" fill="none" stroke="#8E2C3C" stroke-width="5" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;0.4;0.75;1" dur="3.2s" begin="0s"/></path>
+<g opacity="1"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.8;0.9;1" dur="3.2s" begin="0s"/>
+<circle cx="170" cy="267.4" r="8" fill="#8E2C3C"/>
+<circle cx="170" cy="295.5" r="8" fill="#B07A22"/>
+<circle cx="170" cy="399.7" r="8" fill="#8A8577"/>
+</g>
+</svg>
+<p class="g-eksen" style="position:absolute;left:0;top:3px;width:90px;text-align:right;margin:0">%100</p>
+<p class="g-eksen" style="position:absolute;left:0;top:213px;width:90px;text-align:right;margin:0">%50</p>
+<p class="g-eksen" style="position:absolute;left:0;top:423px;width:90px;text-align:right;margin:0">0</p>
+<p class="g-not" style="position:absolute;left:252px;top:22px;width:200px;margin:0">kodun %20’si</p>
+<p class="g-eksen" style="position:absolute;left:60px;top:452px;width:80px;margin:0">0</p>
+<p class="g-eksen" style="position:absolute;left:200px;top:452px;width:80px;margin:0">%20</p>
+<p class="g-eksen" style="position:absolute;left:340px;top:452px;width:80px;margin:0">%40</p>
+<p class="g-eksen" style="position:absolute;left:480px;top:452px;width:80px;margin:0">%60</p>
+<p class="g-eksen" style="position:absolute;left:620px;top:452px;width:80px;margin:0">%80</p>
+<p class="g-eksen" style="position:absolute;left:760px;top:452px;width:80px;margin:0">%100</p>
+</div>
+<p class="g-not" style="margin-left:100px">Yatay eksen: incelenen kod oranı (LOC) · Dikey eksen: bulunan hata oranı</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:18px">
+<p class="cap"><b>Tablo 9.</b> İlk %20 incelendiğinde bulunan hataların oranı (%)</p>
+<table class="tbl k">
+<tr class="bas"><th style="width:48%">Sıralama</th><th style="width:26%;text-align:right">Sınıfların %20’si</th><th style="width:26%;text-align:right">Kodun %20’si</th></tr>
+<tr><td>Rastgele</td><td style="text-align:right">20</td><td style="text-align:right">20</td></tr>
+<tr><td>LOC</td><td style="text-align:right">49</td><td style="text-align:right">10</td></tr>
+<tr><td>QMOOD TQI</td><td style="text-align:right">44</td><td style="text-align:right">29</td></tr>
+<tr><td>Model (LR)</td><td style="text-align:right">53</td><td style="text-align:right">34</td></tr>
+<tr class="isaret"><td><b>QMOOD Anlaşılırlık</b></td><td style="text-align:right"><b>58</b></td><td style="text-align:right"><b>41</b></td></tr>
+</table>
+<p class="not">Anlaşılırlık hiçbir eğitim verisi ya da hata geçmişi kullanmaz. Yine de modelle aynı düzeyde ve kod emeğine göre LOC’tan anlamlı biçimde iyi (bootstrap, %95 güven).</p>
+<p style="font-size:26px">Anlaşılırlığı en düşük 10 sınıfın 4’ü hatalı; genel oran %10. Örnek: SegmentReader (4 hata), IndexReader (3 hata).</p>
+</div>
+</div>
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · Pratik karşılık</p><div class="no"></div></div>
+<aside>**Emre** · yaklaşık 0:50
+
+Son olarak şunu sorduk: bu bulgu bir geliştiricinin işine nasıl yarar? Bir ekibin bütün kodu test edecek zamanı yoksa, sınıfları bir sıraya koyup en riskliden başlar. Biz de sınıfları dört farklı şekilde sıraladık ve kodun ilk yüzde 20’sini incelediğimizde hataların yüzde kaçını bulduğumuza baktık.
+
+Rastgele sırayla yüzde 20 buluyoruz. En büyük sınıflardan başlarsak sadece yüzde 10, çünkü büyük sınıflar çok emek yiyor. Makine öğrenmesi modeliyle yüzde 34. QMOOD’un anlaşılırlığına göre sıralayınca ise yüzde 41.
+
+Burada önemli olan şu: anlaşılırlık hiçbir eğitim verisine ya da hata geçmişine ihtiyaç duymuyor, sadece koda bakıyor. Yani hata kaydı olmayan yeni bir projede bile ilk günden kullanılabilir ve yine de eğitilmiş modelle aynı düzeyde sonuç veriyor.
+
+**Hoca sorabilir:**
+- *Neden kod oranına göre ölçtünüz?* Bir sınıfı incelemenin emeği yaklaşık olarak satır sayısıyla orantılı. Sınıf sayısına göre ölçersek büyük sınıfları öne alan sıralamalar haksız avantaj kazanıyor. Sınıf sayısına göre de ölçtük: orada da anlaşılırlık önde (yüzde 58), ama LOC ile farkı anlamlı değil.
+- *Anlaşılırlık modelden gerçekten daha mı iyi?* Hayır, öyle iddia etmiyoruz. Güven aralıkları örtüşüyor, yani ikisi aynı düzeyde. Önemli olan, eğitim verisi gerektirmeyen bir ölçütün eğitilmiş modelle aynı sonucu vermesi.
+- *Anlaşılırlığı aynı veride seçmediniz mi?* Haklı bir nokta. Anlaşılırlık, AS3’te aynı veride en güçlü nitelik çıktığı için öne çıktı. Ama formülü 2002’den beri sabit ve hiçbir parametresi bu veriye göre ayarlanmadı. Yine de başka bir sistemde doğrulanması gerekiyor; bunu sınırlılık olarak belirtiyoruz.
+- *En riskli sınıflar hangileri?* Anlaşılırlığı en düşük 10 sınıfın 4’ü hatalı; genel oran yüzde 10. Örneğin SegmentReader’da 4, IndexReader’da 3 hata var.</aside>
+</section>

@@ -1,0 +1,43 @@
+<section id="ek-nemenyi" lang="tr">
+<div class="ust"><h2>Ek 2. Modellerin Friedman ortalama sıraları (MCC)</h2></div>
+<p class="cap"><b>Şekil 5.</b> 125 eşli ölçümde ortalama sıra; solda olmak daha iyi. Hardal bant: Rastgele Orman’dan itibaren kritik fark (Nemenyi, CD = 0,81) [4].</p>
+<div style="position:relative;width:1100px;height:470px">
+<svg width="640" height="406" viewBox="0 0 640 406" style="position:absolute;left:320px;top:0" aria-label="Ortalama sıralar: Rastgele Orman 3,06, CatBoost 3,26, Lojistik Regresyon 3,59, LightGBM 3,68, XGBoost 3,75 kritik fark bandının içinde; KNN 4,86 ve Karar Ağacı 5,81 bandın dışında">
+<rect x="89.6" y="0" width="129.6" height="406" fill="#F3E8D3"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.55;0.7;1" dur="2.2s" begin="0s"/></rect>
+<line x1="80" y1="0" x2="80" y2="406" stroke="#E4DFD5" stroke-width="2"/>
+<line x1="240" y1="0" x2="240" y2="406" stroke="#E4DFD5" stroke-width="2"/>
+<line x1="400" y1="0" x2="400" y2="406" stroke="#E4DFD5" stroke-width="2"/>
+<line x1="560" y1="0" x2="560" y2="406" stroke="#E4DFD5" stroke-width="2"/>
+<circle cx="89.6" cy="29" r="11" fill="#8E2C3C"><animate attributeName="cx" values="640;640;89.6;89.6" keyTimes="0;0;0.4;1" dur="2.2s" begin="0s"/></circle>
+<circle cx="121.6" cy="87" r="11" fill="#8E2C3C"><animate attributeName="cx" values="640;640;121.6;121.6" keyTimes="0;0.04;0.44;1" dur="2.2s" begin="0s"/></circle>
+<circle cx="174.4" cy="145" r="11" fill="#8E2C3C"><animate attributeName="cx" values="640;640;174.4;174.4" keyTimes="0;0.08;0.48;1" dur="2.2s" begin="0s"/></circle>
+<circle cx="188.8" cy="203" r="11" fill="#8E2C3C"><animate attributeName="cx" values="640;640;188.8;188.8" keyTimes="0;0.12;0.52;1" dur="2.2s" begin="0s"/></circle>
+<circle cx="200" cy="261" r="11" fill="#8E2C3C"><animate attributeName="cx" values="640;640;200;200" keyTimes="0;0.16;0.56;1" dur="2.2s" begin="0s"/></circle>
+<circle cx="377.6" cy="319" r="11" fill="#8A8577"><animate attributeName="cx" values="640;640;377.6;377.6" keyTimes="0;0.2;0.6;1" dur="2.2s" begin="0s"/></circle>
+<circle cx="529.6" cy="377" r="11" fill="#8A8577"><animate attributeName="cx" values="640;640;529.6;529.6" keyTimes="0;0.24;0.64;1" dur="2.2s" begin="0s"/></circle>
+</svg>
+<p class="g-et-k" style="position:absolute;left:0;top:12px;width:300px;text-align:left;margin:0">Rastgele Orman</p>
+<p class="g-et" style="position:absolute;left:0;top:70px;width:300px;text-align:left;margin:0">CatBoost</p>
+<p class="g-et" style="position:absolute;left:0;top:128px;width:300px;text-align:left;margin:0">Lojistik Regresyon</p>
+<p class="g-et" style="position:absolute;left:0;top:186px;width:300px;text-align:left;margin:0">LightGBM</p>
+<p class="g-et" style="position:absolute;left:0;top:244px;width:300px;text-align:left;margin:0">XGBoost</p>
+<p class="g-et" style="position:absolute;left:0;top:302px;width:300px;text-align:left;margin:0">KNN</p>
+<p class="g-et" style="position:absolute;left:0;top:360px;width:300px;text-align:left;margin:0">Karar Ağacı</p>
+<p class="g-deger" style="position:absolute;left:990px;top:12px;width:90px;text-align:right;margin:0">3,06</p>
+<p class="g-deger" style="position:absolute;left:990px;top:70px;width:90px;text-align:right;margin:0">3,26</p>
+<p class="g-deger" style="position:absolute;left:990px;top:128px;width:90px;text-align:right;margin:0">3,59</p>
+<p class="g-deger" style="position:absolute;left:990px;top:186px;width:90px;text-align:right;margin:0">3,68</p>
+<p class="g-deger" style="position:absolute;left:990px;top:244px;width:90px;text-align:right;margin:0">3,75</p>
+<p class="g-deger" style="position:absolute;left:990px;top:302px;width:90px;text-align:right;margin:0">4,86</p>
+<p class="g-deger" style="position:absolute;left:990px;top:360px;width:90px;text-align:right;margin:0">5,81</p>
+<p class="g-eksen" style="position:absolute;left:360px;top:420px;width:80px;margin:0">3</p>
+<p class="g-eksen" style="position:absolute;left:520px;top:420px;width:80px;margin:0">4</p>
+<p class="g-eksen" style="position:absolute;left:680px;top:420px;width:80px;margin:0">5</p>
+<p class="g-eksen" style="position:absolute;left:840px;top:420px;width:80px;margin:0">6</p>
+</div>
+<p style="font-size:28px;width:1500px">Bandın içindeki beş model Rastgele Orman’dan anlamlı biçimde farklı değil (Nemenyi p ≥ 0,14). KNN ve Karar Ağacı anlamlı biçimde daha kötü. AUC’ye göre sıralamada ise Rastgele Orman, CatBoost ve XGBoost eşdeğer.</p>
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Ek · AS2</p><div class="no"></div></div>
+<aside>Soru gelirse: “Bu fark gerçek mi?”
+
+“Her model 125 ölçümde sıralandı; noktalar ortalama sıralar. Friedman testi modeller arasında genel bir fark olduğunu söylüyor (p &lt; 0,001). Nemenyi testinde kritik fark 0,81: hardal bandın içinde kalan model Rastgele Orman’dan anlamlı biçimde farklı değil. İlk beş model bandın içinde, KNN ve Karar Ağacı dışında.”</aside>
+</section>

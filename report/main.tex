@@ -50,14 +50,14 @@
 \maketitle
 
 \begin{ozet}
-Nesneye dayalı tasarım kalitesini ölçen QMOOD modeli yazılım evrimi çalışmalarında sıkça kullanılmasına karşın, ürettiği kalite puanlarının gerçek hata eğilimiyle ne ölçüde örtüştüğü az incelenmiştir. Bu çalışmada Apache Lucene'in 1.9.1--3.0.0 arasındaki on sürümü için QMOOD'un 11 tasarım metriği, Bansiya ve Davis'in tanımlarına uygun olarak geliştirdiğimiz bir Java ayrıştırıcısı ile hesaplanmış ve Moose aracının değerleriyle doğrulanmıştır (Spearman $\rho=0{,}90$--$0{,}99$). Toplam Kalite İndeksi (TQI) sürümler boyunca anlamlı biçimde artmıştır ($\rho=0{,}93$; $p=0{,}001$); ancak katkı analizi bu artışın büyük ölçüde sistem boyutundan kaynaklandığını, boyuttan arındırılmış TQI'nın ise azalma eğiliminde olduğunu ($4{,}01\rightarrow3{,}76$) göstermiştir. Anlaşılırlık niteliği tutarlı biçimde düşmüştür ($\rho=-0{,}91$; $p=0{,}002$). İkinci aşamada Bug Prediction Dataset'teki beş sistemin 5371 sınıfı üzerinde yedi sınıflandırıcı, SMOTE ve $5\times5$ tekrarlı çapraz doğrulama ile karşılaştırılmıştır. Rastgele Orman en yüksek ortalama başarıyı vermiş (MCC=0,351; AUC=0,787), ancak Friedman--Nemenyi testine göre ilk beş model arasında anlamlı fark bulunmamıştır. Doğruluk (accuracy) ölçütünün dengesiz veride yanıltıcı olduğu, hiçbir hata tahmin etmeyen taban modelin 0,806 doğruluk elde etmesiyle gösterilmiştir. SHAP analizi bağlaşım (fanOut) ve boyut metriklerini en etkili özellikler olarak belirlemiştir. Son olarak sınıf düzeyinde QMOOD nitelikleri ile hata sayıları ilişkilendirilmiş; Anlaşılırlık, sınıf büyüklüğü kontrol edildikten sonra da hatalarla anlamlı ilişkili tek olumsuz nitelik olmuştur (kısmi $\rho=-0{,}165$; $q<0{,}001$). Bulgular, QMOOD'un boyuttan arındırılarak ve nitelik düzeyinde yorumlanması gerektiğini ve Lucene'de zamanla düşen anlaşılırlığın gerçek bir risk sinyali taşıdığını göstermektedir.
+Nesneye dayalı tasarım kalitesini ölçen QMOOD modeli yazılım evrimi çalışmalarında sıkça kullanılmasına karşın, ürettiği kalite puanlarının gerçek hata eğilimiyle ne ölçüde örtüştüğü az incelenmiştir. Bu çalışmada Apache Lucene'in 1.9.1--3.0.0 arasındaki on sürümü için QMOOD'un 11 tasarım metriği, Bansiya ve Davis'in tanımlarına uygun olarak geliştirdiğimiz bir Java ayrıştırıcısı ile hesaplanmış ve Moose aracının değerleriyle doğrulanmıştır (Spearman $\rho=0{,}90$--$0{,}99$). Toplam Kalite İndeksi (TQI) sürümler boyunca anlamlı biçimde artmıştır ($\rho=0{,}93$; $p=0{,}001$); ancak katkı analizi bu artışın büyük ölçüde sistem boyutundan kaynaklandığını, boyuttan arındırılmış TQI'nın ise azalma eğiliminde olduğunu ($4{,}01\rightarrow3{,}76$) göstermiştir. Anlaşılırlık niteliği tutarlı biçimde düşmüştür ($\rho=-0{,}91$; $p=0{,}002$). İkinci aşamada Bug Prediction Dataset'teki beş sistemin 5371 sınıfı üzerinde yedi sınıflandırıcı, SMOTE ve $5\times5$ tekrarlı çapraz doğrulama ile karşılaştırılmıştır. Rastgele Orman en yüksek ortalama başarıyı vermiş (MCC=0,351; AUC=0,787), ancak Friedman--Nemenyi testine göre ilk beş model arasında anlamlı fark bulunmamıştır. Doğruluk (accuracy) ölçütünün dengesiz veride yanıltıcı olduğu, hiçbir hata tahmin etmeyen taban modelin 0,806 doğruluk elde etmesiyle gösterilmiştir. SHAP analizi bağlaşım (fanOut) ve boyut metriklerini en etkili özellikler olarak belirlemiştir. Son olarak sınıf düzeyinde QMOOD nitelikleri ile hata sayıları ilişkilendirilmiş; Anlaşılırlık, sınıf büyüklüğü kontrol edildikten sonra da hatalarla anlamlı ilişkili tek olumsuz nitelik olmuştur (kısmi $\rho=-0{,}165$; $q<0{,}001$). Anlaşılırlığa göre sıralanan kodun ilk \%20'si hataların \%41'ini içermiş; eğitim verisi gerektirmeyen bu ölçüt, test önceliklendirmesinde eğitilmiş bir modelle (\%34) aynı düzeyde sonuç vermiştir. Bulgular, QMOOD'un boyuttan arındırılarak ve nitelik düzeyinde yorumlanması gerektiğini ve Lucene'de zamanla düşen anlaşılırlığın gerçek bir risk sinyali taşıdığını göstermektedir.
 \end{ozet}
 \begin{IEEEanahtar}
 QMOOD, yazılım kalitesi, yazılım evrimi, hata tahmini, CK metrikleri, makine öğrenmesi, SHAP, Apache Lucene
 \end{IEEEanahtar}
 
 \begin{abstract}
-The QMOOD model is widely used to assess object-oriented design quality across software releases, yet the extent to which its quality scores reflect actual defect-proneness has received little attention. We compute the 11 QMOOD design metrics for ten releases of Apache Lucene (1.9.1--3.0.0) with a custom Java parser that follows Bansiya and Davis's definitions, and validate it against the Moose tool (Spearman $\rho=0.90$--$0.99$). The Total Quality Index (TQI) increases significantly across releases ($\rho=0.93$, $p=0.001$); however, a contribution analysis reveals that the increase is driven mainly by system size, while a size-neutral TQI shows a declining trend ($4.01\rightarrow3.76$). Understandability decreases consistently ($\rho=-0.91$, $p=0.002$). We then compare seven classifiers on 5,371 classes from the five systems of the Bug Prediction Dataset using SMOTE and $5\times5$ repeated cross-validation. Random Forest achieves the best mean performance (MCC=0.351, AUC=0.787), but the Friedman--Nemenyi test finds no significant difference among the top five models. We show that accuracy is misleading on imbalanced data: a majority-class baseline that predicts no defects reaches 0.806 accuracy. SHAP analysis identifies coupling (fanOut) and size metrics as the most influential features. Finally, class-level QMOOD attributes are linked to defect counts: Understandability is the only attribute that remains significantly and negatively associated with defects after controlling for class size (partial $\rho=-0.165$, $q<0.001$). The results suggest that QMOOD should be interpreted at the attribute level and normalised for size, and that the declining understandability of Lucene is a genuine risk signal.
+The QMOOD model is widely used to assess object-oriented design quality across software releases, yet the extent to which its quality scores reflect actual defect-proneness has received little attention. We compute the 11 QMOOD design metrics for ten releases of Apache Lucene (1.9.1--3.0.0) with a custom Java parser that follows Bansiya and Davis's definitions, and validate it against the Moose tool (Spearman $\rho=0.90$--$0.99$). The Total Quality Index (TQI) increases significantly across releases ($\rho=0.93$, $p=0.001$); however, a contribution analysis reveals that the increase is driven mainly by system size, while a size-neutral TQI shows a declining trend ($4.01\rightarrow3.76$). Understandability decreases consistently ($\rho=-0.91$, $p=0.002$). We then compare seven classifiers on 5,371 classes from the five systems of the Bug Prediction Dataset using SMOTE and $5\times5$ repeated cross-validation. Random Forest achieves the best mean performance (MCC=0.351, AUC=0.787), but the Friedman--Nemenyi test finds no significant difference among the top five models. We show that accuracy is misleading on imbalanced data: a majority-class baseline that predicts no defects reaches 0.806 accuracy. SHAP analysis identifies coupling (fanOut) and size metrics as the most influential features. Finally, class-level QMOOD attributes are linked to defect counts: Understandability is the only attribute that remains significantly and negatively associated with defects after controlling for class size (partial $\rho=-0.165$, $q<0.001$). Ranking classes by Understandability locates 41\% of the defects in the first 20\% of the code, on par with a trained model (34\%), although it requires no training data. The results suggest that QMOOD should be interpreted at the attribute level and normalised for size, and that the declining understandability of Lucene is a genuine risk signal.
 \end{abstract}
 \begin{IEEEkeywords}
 QMOOD, software quality, software evolution, defect prediction, CK metrics, machine learning, SHAP, Apache Lucene
@@ -81,7 +81,7 @@ Bu çalışma iki yaklaşımı aynı sistem, Apache Lucene \cite{lucene} üzerin
   \item \textbf{AS3:} QMOOD'un düşük puan verdiği sınıflar gerçekten daha fazla hata içermekte midir ve QMOOD hata tahminine CK metriklerinin ötesinde bilgi katmakta mıdır?
 \end{itemize}
 
-Çalışmanın katkıları şunlardır: (i) QMOOD metriklerini özgün tanımlarına uygun hesaplayan ve harici bir araçla doğrulanmış, tamamen tekrar üretilebilir bir çıkarıcı; (ii) QMOOD'daki kalite artışının boyuttan kaynaklanan kısmını ayıran katkı analizi ve boyuttan arındırılmış TQI; (iii) doğruluk yerine MCC ve AUC ile, istatistiksel anlamlılık testleri ve etki büyüklükleri eşliğinde yapılan model karşılaştırması; (iv) QMOOD niteliklerinin sınıf büyüklüğünün karıştırıcı etkisi \cite{elemam2001} kontrol edilerek hata verisiyle ilişkilendirilmesi.
+Çalışmanın katkıları şunlardır: (i) QMOOD metriklerini özgün tanımlarına uygun hesaplayan ve harici bir araçla doğrulanmış, tamamen tekrar üretilebilir bir çıkarıcı; (ii) QMOOD'daki kalite artışının boyuttan kaynaklanan kısmını ayıran katkı analizi ve boyuttan arındırılmış TQI; (iii) doğruluk yerine MCC ve AUC ile, istatistiksel anlamlılık testleri ve etki büyüklükleri eşliğinde yapılan model karşılaştırması; (iv) QMOOD niteliklerinin sınıf büyüklüğünün karıştırıcı etkisi \cite{elemam2001} kontrol edilerek hata verisiyle ilişkilendirilmesi; (v) bu ilişkinin emek duyarlı bir test önceliklendirme değerlendirmesiyle pratik karşılığının ölçülmesi.
 
 Makalenin geri kalanı şöyle düzenlenmiştir: Bölüm~\ref{sec:ilgili} ilgili çalışmaları özetlemektedir. Bölüm~\ref{sec:yaklasim} kullanılan yaklaşımı ve araçları, Bölüm~\ref{sec:degerlendirme} üç araştırma sorusuna ait bulguları ve geçerlilik tehditlerini sunmaktadır. Bölüm~\ref{sec:sonuc} ise çalışmayı özetlemektedir.
 
@@ -250,6 +250,8 @@ Her nitelik ve metrik için hata sayısıyla Spearman korelasyonu hesaplanmışt
 \label{eq:kismi}
 \end{equation}
 Burada $x$ nitelik, $y$ hata sayısı ve $z$ LOC'tur. Çoklu test yapıldığından $p$ değerleri Benjamini--Hochberg yöntemiyle \cite{benjamini1995} düzeltilmiş ($q$ değeri), hatalı ve hatasız sınıflar Mann--Whitney U testi ve Cliff's delta ile karşılaştırılmıştır. Son olarak QMOOD'un tahmin değerini ölçmek için beş özellik kümesi (yalnızca LOC, 6 QMOOD niteliği, 9 QMOOD metriği, 17 CK+OO metriği ve bunların birleşimi) RO ve LR ile, AS2'deki işlem hattı ve $5\times5$ çapraz doğrulamayla karşılaştırılmış, farklar Wilcoxon işaretli sıralar testiyle sınanmıştır.
+
+Bulguların pratik karşılığını ölçmek için emek duyarlı bir önceliklendirme değerlendirmesi \cite{mende2010,kamei2010} yapılmıştır. Sınıflar beş farklı ölçüte göre riskliden güvenliye sıralanmıştır: rastgele, LOC (büyükten küçüğe), Anlaşılırlık (düşükten yükseğe), TQI (düşükten yükseğe) ve LR modelinin $5\times5$ çapraz doğrulamadaki ortalama test olasılığı. Her sıralama için incelenen sınıfların ve incelenen kodun (LOC) ilk \%20'sinde bulunan hata oranı hesaplanmıştır. Kod oranı, bir sınıfı incelemenin emeğinin satır sayısıyla orantılı olduğu varsayımına dayanır. Ayrıca LOC eksenindeki eğrinin altındaki alan, en iyi ve en kötü sıralamaya göre normalize edilerek $P_{opt}$ değeri bulunmuştur \cite{kamei2010}. Belirsizlik, sınıfların 2000 kez yeniden örneklenmesiyle (bootstrap) \%95 güven aralığı olarak verilmiştir \cite{efron1993}.
 
 \subsection{Kullanılan Araçlar}
 Tüm analizler Python~3.11 ile gerçekleştirilmiştir. Kullanılan kütüphaneler ve görevleri Tablo~\ref{tab:araclar}'da listelenmiştir.
@@ -567,7 +569,34 @@ Dördüncüsü, \textbf{QMOOD nitelikleri tahmin için kompakt bir özet sunmakt
 \label{fig:kume}
 \end{figure}
 
-\textbf{AS3 yanıtı:} QMOOD'un toplam kalite puanı (TQI), büyüklük kontrol edildiğinde hatalarla ilişkisini yitirmektedir. Buna karşın nitelik düzeyinde Anlaşılırlık, büyüklükten bağımsız olarak hata eğilimiyle anlamlı biçimde ilişkilidir. Altı QMOOD niteliği, doğrusal bir modelde 17 CK metriği kadar tahmin gücü taşımaktadır.
+Beşincisi, \textbf{Anlaşılırlık test önceliklendirmesinde eğitilmiş bir model kadar işe yaramaktadır} (Tablo~\ref{tab:oncelik}, Şekil~\ref{fig:oncelik}). Kodun ilk \%20'si Anlaşılırlık sırasına göre incelendiğinde hataların \%41'i bulunmaktadır. Bu oran rastgele sıralamada \%20, LR modelinde \%34, büyük sınıfları öne alan LOC sıralamasında ise yalnızca \%10'dur. Anlaşılırlık ile LOC arasındaki fark anlamlıdır (fark $+0{,}32$; \%95 GA $[0{,}10;\,0{,}53]$). Model ile Anlaşılırlığın güven aralıkları örtüşmektedir. Sınıf sayısı ekseninde de Anlaşılırlık öndedir (\%58), ancak burada LOC ile farkı anlamlı değildir. Anlaşılırlık hiçbir eğitim verisi ya da hata geçmişi gerektirmediğinden, hata kaydı bulunmayan yeni projelerde de ilk günden kullanılabilir. Anlaşılırlığı en düşük on sınıfın dördü hatalıdır (genel oran \%9,8). Örneğin \texttt{SegmentReader} sınıfında dört, \texttt{IndexReader} sınıfında üç hata bulunmaktadır.
+
+\begin{table}[!t]
+\centering
+\caption{Sınıflar farklı ölçütlere göre sıralandığında ilk \%20'de bulunan hata oranı (Lucene 2.4, 644 sınıf, 96 hata). Köşeli parantezler \%95 bootstrap güven aralığıdır.}
+\label{tab:oncelik}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Sıralama & Sınıfların \%20'si & Kodun \%20'si & $P_{opt}$ \\
+\midrule
+Rastgele & 0,20 & 0,20 & 0,50 \\
+LOC & 0,49 & 0,10 {\scriptsize[0,00; 0,27]} & 0,30 \\
+QMOOD TQI & 0,44 & 0,29 {\scriptsize[0,17; 0,42]} & 0,51 \\
+Model (LR) & 0,53 & 0,34 {\scriptsize[0,20; 0,48]} & \textbf{0,65} \\
+Anlaşılırlık & \textbf{0,58} & \textbf{0,41} {\scriptsize[0,27; 0,57]} & 0,60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{s12_onceliklendirme_egrileri.pdf}
+\caption{Önceliklendirme eğrileri. Solda incelenen sınıf oranına, sağda incelenen kod oranına (LOC) göre bulunan hata oranı. Dikey çizgi \%20 eşiğini gösterir.}
+\label{fig:oncelik}
+\end{figure}
+
+\textbf{AS3 yanıtı:} QMOOD'un toplam kalite puanı (TQI), büyüklük kontrol edildiğinde hatalarla ilişkisini yitirmektedir. Buna karşın nitelik düzeyinde Anlaşılırlık, büyüklükten bağımsız olarak hata eğilimiyle anlamlı biçimde ilişkilidir. Altı QMOOD niteliği, doğrusal bir modelde 17 CK metriği kadar tahmin gücü taşımaktadır. Anlaşılırlık ayrıca, eğitim verisi gerektirmeden test önceliklendirmesinde eğitilmiş bir model düzeyinde sonuç vermektedir.
 
 \subsection{Geçerlilik Tehditleri}
 \textbf{Yapı geçerliliği.} QMOOD metrikleri kendi geliştirdiğimiz bir çıkarıcı ile hesaplanmıştır. Metrik tanımlarındaki yorum farkları (örneğin yapıcıların sayılması) sonuçları etkileyebilir. Bu risk, Moose ile yapılan doğrulama (Tablo~\ref{tab:dogrulama}) ve tanım farklarının açıkça raporlanmasıyla azaltılmıştır. BPD'deki Lucene anlık görüntüsü 2.4.0 sürümüyle birebir aynı değildir. Bu nedenle AS3'te 47 sınıf eşleştirilememiştir.
@@ -576,16 +605,16 @@ Dördüncüsü, \textbf{QMOOD nitelikleri tahmin için kompakt bir özet sunmakt
 
 \textbf{Dış geçerlilik.} AS1 ve AS3 tek bir sistem (Lucene) üzerinde yürütülmüştür. Sonuçlar farklı alanlardaki ya da farklı dillerle yazılmış sistemlere doğrudan genellenemez. AS2'de beş farklı sistemin kullanılması bu riski kısmen azaltmaktadır.
 
-\textbf{Sonuç geçerliliği.} Sürüm düzeyi eğilim testleri sekiz gözleme dayandığından istatistiksel gücü sınırlıdır. AS3'teki hatalı sınıf sayısı (63) azdır ve bulunan korelasyonlar zayıf--orta düzeydedir. Çoklu testlerin yol açabileceği yanlış pozitifler Benjamini--Hochberg düzeltmesiyle kontrol edilmiştir. Korelasyonlar nedensellik göstermez.
+\textbf{Sonuç geçerliliği.} Sürüm düzeyi eğilim testleri sekiz gözleme dayandığından istatistiksel gücü sınırlıdır. AS3'teki hatalı sınıf sayısı (63) azdır ve bulunan korelasyonlar zayıf--orta düzeydedir. Çoklu testlerin yol açabileceği yanlış pozitifler Benjamini--Hochberg düzeltmesiyle kontrol edilmiştir. Korelasyonlar nedensellik göstermez. Önceliklendirme analizinde Anlaşılırlık, aynı veride en güçlü ilişkiyi gösterdiği için öne çıkarılmıştır. Formülü 2002'den beri sabit olduğundan bu veriye uydurulmuş bir parametre içermese de bulgunun başka sistemlerde doğrulanması gerekir.
 
 %======================================================================
 \section{SONUÇ}\label{sec:sonuc}
 %======================================================================
 Bu çalışmada Apache Lucene üzerinde QMOOD tabanlı kalite evrimi analizi ile makine öğrenmesi tabanlı hata tahmini birleştirilmiş ve iki yaklaşım aynı sınıflar üzerinde ilişkilendirilmiştir. Bu amaçla QMOOD metriklerini özgün tanımlarına uygun hesaplayan bir çıkarıcı geliştirilmiş ve Moose değerleriyle doğrulanmıştır ($\rho=0{,}90$--$0{,}99$).
 
-Elde edilen başlıca sonuçlar şunlardır. (1) Lucene'in TQI değeri on sürümde artmıştır (4,01$\rightarrow$4,67). Ancak katkı analizi bu artışın kaynağının büyüme olduğunu göstermiştir. Boyuttan arındırılmış TQI ise azalmıştır (4,01$\rightarrow$3,76). Bu süreçte bağlaşım artmış, Anlaşılırlık tutarlı biçimde düşmüştür. (2) Beş sistemde hata tahmininde Rastgele Orman en yüksek başarıyı vermiştir (MCC=0,351; AUC=0,787). Ancak ilk beş model arasında anlamlı fark bulunmamış ve basit LR projeler arası senaryoda en iyi genellemeyi sağlamıştır. Hiçbir hata tahmin etmeyen modelin 0,806 doğruluk elde etmesi, dengesiz veride doğruluğun tek başına raporlanmaması gerektiğini göstermiştir. SHAP analizine göre en belirleyici bilgi bağlaşım ve boyuttur. (3) Sınıf düzeyinde Anlaşılırlık, büyüklükten bağımsız olarak hatalarla ilişkili en güçlü QMOOD niteliğidir. TQI ise büyüklük kontrol edildiğinde ilişkisini yitirmektedir.
+Elde edilen başlıca sonuçlar şunlardır. (1) Lucene'in TQI değeri on sürümde artmıştır (4,01$\rightarrow$4,67). Ancak katkı analizi bu artışın kaynağının büyüme olduğunu göstermiştir. Boyuttan arındırılmış TQI ise azalmıştır (4,01$\rightarrow$3,76). Bu süreçte bağlaşım artmış, Anlaşılırlık tutarlı biçimde düşmüştür. (2) Beş sistemde hata tahmininde Rastgele Orman en yüksek başarıyı vermiştir (MCC=0,351; AUC=0,787). Ancak ilk beş model arasında anlamlı fark bulunmamış ve basit LR projeler arası senaryoda en iyi genellemeyi sağlamıştır. Hiçbir hata tahmin etmeyen modelin 0,806 doğruluk elde etmesi, dengesiz veride doğruluğun tek başına raporlanmaması gerektiğini göstermiştir. SHAP analizine göre en belirleyici bilgi bağlaşım ve boyuttur. (3) Sınıf düzeyinde Anlaşılırlık, büyüklükten bağımsız olarak hatalarla ilişkili en güçlü QMOOD niteliğidir. TQI ise büyüklük kontrol edildiğinde ilişkisini yitirmektedir. Anlaşılırlığa göre sıralanan kodun ilk \%20'si hataların \%41'ini içermekte, bu da eğitim verisi gerektirmeyen bir ölçütün eğitilmiş bir model düzeyinde önceliklendirme yapabildiğini göstermektedir.
 
-Bu üç sonuç birlikte değerlendirildiğinde iki pratik öneri ortaya çıkmaktadır. Birincisi, QMOOD ile sürüm karşılaştırması yapan uygulayıcılar toplam puan yerine nitelik düzeyindeki değişimleri ve boyuttan arındırılmış değerleri izlemelidir. Aksi hâlde büyüyen bir sistem yanıltıcı biçimde ``daha kaliteli'' görünebilir. İkincisi, Lucene'de zamanla düşen Anlaşılırlık ve artan bağlaşım, hata riski taşıyan sınıfların arttığına işaret etmektedir. Bu nedenle bu iki gösterge, yeniden yapılandırma önceliklerinin belirlenmesinde kullanılabilir.
+Bu üç sonuç birlikte değerlendirildiğinde iki pratik öneri ortaya çıkmaktadır. Birincisi, QMOOD ile sürüm karşılaştırması yapan uygulayıcılar toplam puan yerine nitelik düzeyindeki değişimleri ve boyuttan arındırılmış değerleri izlemelidir. Aksi hâlde büyüyen bir sistem yanıltıcı biçimde ``daha kaliteli'' görünebilir. İkincisi, Lucene'de zamanla düşen Anlaşılırlık ve artan bağlaşım, hata riski taşıyan sınıfların arttığına işaret etmektedir. Bu nedenle bu iki gösterge, yeniden yapılandırma ve test önceliklerinin belirlenmesinde kullanılabilir.
 
 Gelecek çalışmalarda analizin farklı alanlardaki birden fazla sisteme genişletilmesi, sürüm bazlı hata verisiyle QMOOD evriminin hata evrimiyle doğrudan karşılaştırılması ve hiperparametre optimizasyonunun model sıralamasına etkisinin incelenmesi planlanmaktadır.
 
@@ -687,6 +716,15 @@ J.~Romano, J.~D. Kromrey, J.~Coraggio, and J.~Skowronek, ``Appropriate statistic
 
 \bibitem{benjamini1995}
 Y.~Benjamini and Y.~Hochberg, ``Controlling the false discovery rate: A practical and powerful approach to multiple testing,'' \emph{Journal of the Royal Statistical Society: Series B}, vol.~57, no.~1, pp. 289--300, 1995.
+
+\bibitem{mende2010}
+T.~Mende and R.~Koschke, ``Effort-aware defect prediction models,'' in \emph{Proc. 14th European Conference on Software Maintenance and Reengineering (CSMR)}, 2010, pp. 107--116.
+
+\bibitem{kamei2010}
+Y.~Kamei, S.~Matsumoto, A.~Monden, K.~Matsumoto, B.~Adams, and A.~E. Hassan, ``Revisiting common bug prediction findings using effort-aware models,'' in \emph{Proc. IEEE International Conference on Software Maintenance (ICSM)}, 2010, pp. 1--10.
+
+\bibitem{efron1993}
+B.~Efron and R.~J. Tibshirani, \emph{An Introduction to the Bootstrap}. New York: Chapman \& Hall, 1993.
 
 \bibitem{javalang}
 C.~Thunes, ``javalang: Pure Python Java parser and tools,'' \url{https://github.com/c2nes/javalang}, erişim: Aralık 2026.

@@ -1,0 +1,11 @@
+sinif,fqn,Anlaşılırlık,LOC,hata,LOC_yuzdelik
+SegmentReader,org.apache.lucene.index.SegmentReader,-1.1106754658385094,22.0,4,33.0
+QueryParser,org.apache.lucene.queryParser.QueryParser,-1.0737810559006213,1009.0,1,99.0
+BasicDocMaker,org.apache.lucene.benchmark.byTask.feeds.BasicDocMaker,-1.0063975155279503,177.0,0,86.0
+SegmentTermDocs,org.apache.lucene.index.SegmentTermDocs,-0.9297903726708074,128.0,0,80.0
+IndexReader,org.apache.lucene.index.IndexReader,-0.9169798136645964,214.0,3,89.0
+LineDocMaker,org.apache.lucene.benchmark.byTask.feeds.LineDocMaker,-0.9131366459627329,38.0,0,48.0
+MultiSearcher,org.apache.lucene.search.MultiSearcher,-0.9098059006211181,111.0,1,78.0
+LogMergePolicy,org.apache.lucene.index.LogMergePolicy,-0.8928959627329194,258.0,0,91.0
+SimpleTerm,org.apache.lucene.queryParser.surround.query.SimpleTerm,-0.88444099378882,56.0,0,59.0
+PrecedenceQueryParser,org.apache.lucene.queryParser.precedence.PrecedenceQueryParser,-0.8739363354037267,822.0,0,97.0

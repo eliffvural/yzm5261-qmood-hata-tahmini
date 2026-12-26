@@ -19,13 +19,14 @@ YZM 5261 Yazılım Ölçütlerinde İleri Konular dersi dönem projesi · Elif V
 - **AS1:** TQI 4,01 → 4,67 arttı. Ancak katkı analizi artışın büyük ölçüde sistemin büyümesinden geldiğini gösterdi: boyuttan arındırılmış TQI 4,01 → 3,76’ya düştü. Anlaşılırlık tutarlı biçimde azaldı (ρ = −0,91; p = 0,002).
 - **AS2:** En iyi model Rastgele Orman (MCC = 0,351; AUC = 0,787), ancak ilk beş model arasında istatistiksel fark yok. Hiçbir hata tahmin etmeyen taban model 0,806 accuracy aldığı için başarı MCC ve AUC ile ölçüldü. En belirleyici metrikler bağlaşım (fanOut) ve boyut.
 - **AS3:** Anlaşılırlık, sınıf büyüklüğü kontrol edildikten sonra da hatalarla anlamlı biçimde ilişkili (kısmi ρ = −0,165; q < 0,001). TQI ise büyüklük kontrol edilince ilişkisini yitiriyor.
+- **Pratik karşılık:** Sınıflar Anlaşılırlığa göre sıralanıp kodun ilk %20’si incelendiğinde hataların %41’i bulunuyor (rastgele %20, LOC %10, eğitilmiş LR modeli %34). Anlaşılırlık hiçbir eğitim verisi gerektirmiyor.
 
 ## Klasör yapısı
 
 ```
 src/                 Analiz betikleri (numara sırasıyla çalıştırılır)
 data/processed/      Birleştirilmiş veri ve sınıf düzeyi QMOOD metrikleri
-results/tables/      Üretilen tablolar (t1–t22)
+results/tables/      Üretilen tablolar (t1–t25)
 results/figures/     Üretilen grafikler (PDF ve PNG)
 report/              LaTeX rapor (ders şablonu, IEEEtran) ve PDF çıktısı
 presentation/        Sunumun kaynak dosyaları
@@ -52,6 +53,7 @@ python src/03_kalite_nitelikleri.py    # AS1: kalite nitelikleri, TQI, katkı an
 python src/04_hata_tahmini.py          # AS2: makine öğrenmesi deneyleri
 python src/04b_istatistik_shap.py      # AS2: istatistiksel testler ve SHAP
 python src/05_qmood_hata_iliskisi.py   # AS3: QMOOD ile hata ilişkisi
+python src/06_onceliklendirme.py       # Test önceliklendirme (emek duyarlı değerlendirme)
 ```
 
 Tüm rastgele işlemlerde tohum 42 kullanıldığından tablolar ve grafikler aynı şekilde yeniden üretilir.

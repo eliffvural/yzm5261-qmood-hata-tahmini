@@ -1,40 +1,73 @@
 <section id="veri" lang="tr">
-<div class="ust">
-<p class="kas">02 · Veri seti</p>
-<h2>Bug Prediction Dataset: 5 sistem, 5371 sınıf</h2>
+<div class="ust"><h2>İncelenen sistem ve veri setleri</h2></div>
+<div class="iki" style="gap:72px">
+<div style="width:800px;display:flex;flex-direction:column;gap:18px">
+<p class="cap"><b>Tablo 1.</b> Bug Prediction Dataset [2]</p>
+<table class="tbl k">
+<tr class="bas"><th style="width:40%">Sistem</th><th style="width:18%;text-align:right">Sınıf</th><th style="width:18%;text-align:right">Hatalı</th><th style="width:24%;text-align:right">Hatalı (%)</th></tr>
+<tr><td>Eclipse JDT Core</td><td style="text-align:right">997</td><td style="text-align:right">206</td><td style="text-align:right">20,7</td></tr>
+<tr><td>Equinox</td><td style="text-align:right">324</td><td style="text-align:right">129</td><td style="text-align:right">39,8</td></tr>
+<tr class="isaret"><td>Lucene</td><td style="text-align:right">691</td><td style="text-align:right">64</td><td style="text-align:right">9,3</td></tr>
+<tr><td>Mylyn</td><td style="text-align:right">1862</td><td style="text-align:right">245</td><td style="text-align:right">13,2</td></tr>
+<tr><td>Eclipse PDE UI</td><td style="text-align:right">1497</td><td style="text-align:right">209</td><td style="text-align:right">14,0</td></tr>
+<tr class="toplam"><td>Toplam</td><td style="text-align:right">5371</td><td style="text-align:right">853</td><td style="text-align:right">15,9</td></tr>
+</table>
+<p class="not">Her sınıf için Moose ile hesaplanmış 17 metrik (CK, fanIn/fanOut, LOC, öznitelik ve metot sayıları). En az bir hatası olan sınıf “hatalı” kabul edildi. Hatalı sınıfların medyan LOC değeri 130, hatasızların 40.</p>
 </div>
-<div class="iki" style="align-items:flex-start">
-<div class="grafik" style="width:1100px">
-<div class="g-satir" style="height:44px;border-bottom:2px solid #D8D1C1">
-<p class="g-baslik" style="width:300px">Sistem</p><p class="g-baslik" style="width:110px;text-align:right">Sınıf</p><p class="g-baslik" style="width:110px;text-align:right">Hatalı</p><p class="g-baslik" style="width:500px">Hatalı sınıf oranı</p>
+<div style="width:792px;display:flex;flex-direction:column;gap:18px">
+<p class="cap"><b>Şekil 1.</b> İncelenen Lucene sürümlerinde sınıf sayısı (DSC)</p>
+<div style="position:relative;width:792px;height:440px">
+<svg width="760" height="360" viewBox="0 0 760 360" style="position:absolute;left:16px;top:40px" aria-label="Lucene sürümlerinde sınıf sayısı: 1.9.1’de 255, 2.0.0’da 249, 2.1.0’da 279, 2.2.0’da 322, 2.3.0 ve 2.3.2’de 372, 2.4.0 ve 2.4.1’de 460, 2.9.0’da 633, 3.0.0’da 598">
+<line x1="0" y1="359" x2="760" y2="359" stroke="#8A8577" stroke-width="2"/>
+<rect x="15" y="228.9" width="46" height="131.1" fill="#8E2C3C"><animate attributeName="height" values="0;0;131.1;131.1" keyTimes="0;0;0.35;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="360;360;228.9;228.9" keyTimes="0;0;0.35;1" dur="2.2s" begin="0s"/></rect>
+<rect x="91" y="231.9" width="46" height="128.1" fill="#8E2C3C"><animate attributeName="height" values="0;0;128.1;128.1" keyTimes="0;0.06;0.41;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="360;360;231.9;231.9" keyTimes="0;0.06;0.41;1" dur="2.2s" begin="0s"/></rect>
+<rect x="167" y="216.5" width="46" height="143.5" fill="#8E2C3C"><animate attributeName="height" values="0;0;143.5;143.5" keyTimes="0;0.12;0.47;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="360;360;216.5;216.5" keyTimes="0;0.12;0.47;1" dur="2.2s" begin="0s"/></rect>
+<rect x="243" y="194.4" width="46" height="165.6" fill="#8E2C3C"><animate attributeName="height" values="0;0;165.6;165.6" keyTimes="0;0.18;0.53;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="360;360;194.4;194.4" keyTimes="0;0.18;0.53;1" dur="2.2s" begin="0s"/></rect>
+<rect x="319" y="168.7" width="46" height="191.3" fill="#8E2C3C"><animate attributeName="height" values="0;0;191.3;191.3" keyTimes="0;0.24;0.59;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="360;360;168.7;168.7" keyTimes="0;0.24;0.59;1" dur="2.2s" begin="0s"/></rect>
+<rect x="396" y="169.7" width="44" height="189.3" fill="#F3E6E6" stroke="#8E2C3C" stroke-width="2"><animate attributeName="height" values="0;0;189.3;189.3" keyTimes="0;0.3;0.65;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="359;359;169.7;169.7" keyTimes="0;0.3;0.65;1" dur="2.2s" begin="0s"/></rect>
+<rect x="471" y="123.4" width="46" height="236.6" fill="#8E2C3C"><animate attributeName="height" values="0;0;236.6;236.6" keyTimes="0;0.36;0.71;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="360;360;123.4;123.4" keyTimes="0;0.36;0.71;1" dur="2.2s" begin="0s"/></rect>
+<rect x="548" y="124.4" width="44" height="234.6" fill="#F3E6E6" stroke="#8E2C3C" stroke-width="2"><animate attributeName="height" values="0;0;234.6;234.6" keyTimes="0;0.42;0.77;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="359;359;124.4;124.4" keyTimes="0;0.42;0.77;1" dur="2.2s" begin="0s"/></rect>
+<rect x="623" y="34.5" width="46" height="325.5" fill="#8E2C3C"><animate attributeName="height" values="0;0;325.5;325.5" keyTimes="0;0.48;0.83;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="360;360;34.5;34.5" keyTimes="0;0.48;0.83;1" dur="2.2s" begin="0s"/></rect>
+<rect x="699" y="52.5" width="46" height="307.5" fill="#8E2C3C"><animate attributeName="height" values="0;0;307.5;307.5" keyTimes="0;0.54;0.89;1" dur="2.2s" begin="0s"/><animate attributeName="y" values="360;360;52.5;52.5" keyTimes="0;0.54;0.89;1" dur="2.2s" begin="0s"/></rect>
+</svg>
+<p class="g-deger" style="position:absolute;left:16px;top:235px;width:76px;text-align:center;margin:0">255</p>
+<p class="g-deger" style="position:absolute;left:92px;top:238px;width:76px;text-align:center;margin:0">249</p>
+<p class="g-deger" style="position:absolute;left:168px;top:222px;width:76px;text-align:center;margin:0">279</p>
+<p class="g-deger" style="position:absolute;left:244px;top:200px;width:76px;text-align:center;margin:0">322</p>
+<p class="g-deger" style="position:absolute;left:320px;top:174px;width:76px;text-align:center;margin:0">372</p>
+<p class="g-deger" style="position:absolute;left:396px;top:174px;width:76px;text-align:center;margin:0">372</p>
+<p class="g-deger" style="position:absolute;left:472px;top:129px;width:76px;text-align:center;margin:0">460</p>
+<p class="g-deger" style="position:absolute;left:548px;top:129px;width:76px;text-align:center;margin:0">460</p>
+<p class="g-deger" style="position:absolute;left:624px;top:40px;width:76px;text-align:center;margin:0">633</p>
+<p class="g-deger" style="position:absolute;left:700px;top:58px;width:76px;text-align:center;margin:0">598</p>
+<p class="g-eksen" style="position:absolute;left:16px;top:406px;width:76px;margin:0">1.9.1</p>
+<p class="g-eksen" style="position:absolute;left:92px;top:406px;width:76px;margin:0">2.0.0</p>
+<p class="g-eksen" style="position:absolute;left:168px;top:406px;width:76px;margin:0">2.1.0</p>
+<p class="g-eksen" style="position:absolute;left:244px;top:406px;width:76px;margin:0">2.2.0</p>
+<p class="g-eksen" style="position:absolute;left:320px;top:406px;width:76px;margin:0">2.3.0</p>
+<p class="g-eksen" style="position:absolute;left:396px;top:406px;width:76px;margin:0">2.3.2</p>
+<p class="g-eksen" style="position:absolute;left:472px;top:406px;width:76px;margin:0">2.4.0</p>
+<p class="g-eksen" style="position:absolute;left:548px;top:406px;width:76px;margin:0">2.4.1</p>
+<p class="g-eksen" style="position:absolute;left:624px;top:406px;width:76px;margin:0">2.9.0</p>
+<p class="g-eksen" style="position:absolute;left:700px;top:406px;width:76px;margin:0">3.0.0</p>
 </div>
-<div class="g-satir" style="height:60px"><p class="g-et" style="width:300px;text-align:left">Eclipse JDT Core</p><p class="g-et" style="width:110px">997</p><p class="g-et" style="width:110px">206</p>
-<svg width="400" height="60" viewBox="0 0 400 60" aria-label="Eclipse JDT Core: yüzde 20,7 hatalı"><line x1="159" y1="4" x2="159" y2="56" stroke="#8A8577" stroke-width="2" stroke-dasharray="6 5"/><rect x="0" y="16" width="207" height="28" rx="3" fill="#3A3F48"><animate attributeName="width" values="0;0;207;207" keyTimes="0;0;0.5;1" dur="1.6s" begin="0s"/></rect></svg>
-<p class="g-deger" style="width:100px">%20,7</p></div>
-<div class="g-satir" style="height:60px"><p class="g-et" style="width:300px;text-align:left">Equinox</p><p class="g-et" style="width:110px">324</p><p class="g-et" style="width:110px">129</p>
-<svg width="400" height="60" viewBox="0 0 400 60" aria-label="Equinox: yüzde 39,8 hatalı"><line x1="159" y1="0" x2="159" y2="60" stroke="#8A8577" stroke-width="2" stroke-dasharray="6 5"/><rect x="0" y="16" width="398" height="28" rx="3" fill="#3A3F48"><animate attributeName="width" values="0;0;398;398" keyTimes="0;0.06;0.56;1" dur="1.6s" begin="0s"/></rect></svg>
-<p class="g-deger" style="width:100px">%39,8</p></div>
-<div class="g-satir" style="height:60px"><p class="g-et-k" style="width:300px;text-align:left;color:#7A2332">Lucene</p><p class="g-et-k" style="width:110px;color:#7A2332">691</p><p class="g-et-k" style="width:110px;color:#7A2332">64</p>
-<svg width="400" height="60" viewBox="0 0 400 60" aria-label="Lucene: yüzde 9,3 hatalı"><line x1="159" y1="0" x2="159" y2="60" stroke="#8A8577" stroke-width="2" stroke-dasharray="6 5"/><rect x="0" y="16" width="93" height="28" rx="3" fill="#8E2C3C"><animate attributeName="width" values="0;0;93;93" keyTimes="0;0.12;0.62;1" dur="1.6s" begin="0s"/></rect></svg>
-<p class="g-deger" style="width:100px;color:#7A2332">%9,3</p></div>
-<div class="g-satir" style="height:60px"><p class="g-et" style="width:300px;text-align:left">Mylyn</p><p class="g-et" style="width:110px">1862</p><p class="g-et" style="width:110px">245</p>
-<svg width="400" height="60" viewBox="0 0 400 60" aria-label="Mylyn: yüzde 13,2 hatalı"><line x1="159" y1="0" x2="159" y2="60" stroke="#8A8577" stroke-width="2" stroke-dasharray="6 5"/><rect x="0" y="16" width="132" height="28" rx="3" fill="#3A3F48"><animate attributeName="width" values="0;0;132;132" keyTimes="0;0.18;0.68;1" dur="1.6s" begin="0s"/></rect></svg>
-<p class="g-deger" style="width:100px">%13,2</p></div>
-<div class="g-satir" style="height:60px"><p class="g-et" style="width:300px;text-align:left">Eclipse PDE UI</p><p class="g-et" style="width:110px">1497</p><p class="g-et" style="width:110px">209</p>
-<svg width="400" height="60" viewBox="0 0 400 60" aria-label="Eclipse PDE UI: yüzde 14,0 hatalı"><line x1="159" y1="0" x2="159" y2="56" stroke="#8A8577" stroke-width="2" stroke-dasharray="6 5"/><rect x="0" y="16" width="140" height="28" rx="3" fill="#3A3F48"><animate attributeName="width" values="0;0;140;140" keyTimes="0;0.24;0.74;1" dur="1.6s" begin="0s"/></rect></svg>
-<p class="g-deger" style="width:100px">%14,0</p></div>
-<div class="g-satir" style="height:60px;border-top:2px solid #D8D1C1"><p class="g-et-k" style="width:300px;text-align:left">Toplam</p><p class="g-et-k" style="width:110px">5371</p><p class="g-et-k" style="width:110px">853</p><p class="g-not" style="width:500px">Kesikli çizgi: ortalama %15,9</p></div>
-</div>
-<div class="yan">
-<div class="satir ters gir" style="--i:0"><p class="satir-baslik">Veri dengesiz</p><p class="satir-deger">%15,9 hatalı</p><p class="satir-not">100 sınıftan yalnızca 16’sı; Lucene’de 9’u</p></div>
-<div class="satir gir" style="--i:1"><p class="satir-baslik">Hatalı / hatasız sınıf medyanı</p><p class="satir-deger">LOC 130 / 40</p><p class="satir-not">CBO 12 / 5 · WMC 29 / 10</p></div>
-<p class="kucuk">Her sınıf için 17 metrik (6 CK + fanIn, fanOut, LOC, öznitelik ve metot sayıları), Moose ile hesaplanmış. En az 1 hata → hatalı.</p>
+<div class="lejant">
+<div class="lj"><div class="lj-kutu" style="background:#8E2C3C"></div><p class="lj-yazi">Ana sürüm</p></div>
+<div class="lj"><div class="lj-kutu" style="background:#F3E6E6;border:2px solid #8E2C3C;box-sizing:border-box"></div><p class="lj-yazi">Ara (hata düzeltme) sürümü</p></div>
 </div>
 </div>
-<div class="alt"><p class="alt-yazi">YZM 5261 · Lucene: QMOOD ve hata tahmini</p><div class="no"></div></div>
-<aside>“Hata verisi için D’Ambros ve arkadaşlarının 2010’da yayımladığı Bug Prediction Dataset’i kullandım. İçinde Lucene dâhil 5 Java sistemi var, toplam 5371 sınıf. Her sınıf için CK metrikleri gibi 17 metrik ve sürüm sonrası hata sayısı bulunuyor. En az bir hatası olan sınıfı ‘hatalı’ diye etiketledim.
+</div>
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Veri</p><div class="no"></div></div>
+<aside>**Elif** · yaklaşık 0:50
 
-Çubuklar her sistemdeki hatalı sınıf oranı; kesikli çizgi ortalama, yüzde 15,9. Lucene’i bordo ile vurguladım: hatalı oranı sadece yüzde 9. Yani veri çok dengesiz; bu, birazdan göstereceğim ‘accuracy tuzağı’nın sebebi.
+İki veri kaynağımız var. Hata verisi için D’Ambros ve arkadaşlarının Bug Prediction Dataset’ini kullandık. İçinde Lucene dâhil beş açık kaynak Java sistemi ve toplam 5371 sınıf var. Her sınıf için on yedi kod metriği ve yayın sonrası hata sayısı bulunuyor. En az bir hatası olan sınıfı hatalı kabul ettik.
 
-Sağda ikinci önemli nokta: hatalı sınıflar belirgin şekilde daha büyük ve daha bağımlı. Medyan satır sayısı 130’a 40, CBO 12’ye 5. Yani büyüklük her yerde karşımıza çıkacak.”</aside>
+Tablonun son sütununa bakarsanız veri dengesiz: sınıfların sadece yüzde 16’sı hatalı, Lucene’de bu oran yüzde 9’a iniyor. Bu durum, birazdan Emre’nin anlatacağı ölçüt seçimini doğrudan etkiliyor.
+
+Kalite evrimi için Lucene’i seçtik, çünkü hem on sürümün kaynak kodu erişilebilir hem de hata verisi bu veri setinde var. Grafikte görüldüğü gibi sistem 255 sınıftan 598 sınıfa çıkıyor. Açık renkli iki çubuk ara sürüm; onları kontrol amacıyla ekledik.
+
+**Hoca sorabilir:**
+- *Neden Lucene? Veri seti eski değil mi?* Aynı sınıflar için hem kaynak kodu hem sınıf düzeyi hata verisi gerekiyordu; Lucene ikisini de sağlıyor. Veri seti 2010 tarihli ama hata tahmininde yaygın kullanılan bir kıyas seti, bu da sonuçlarımızı literatürle karşılaştırılabilir kılıyor.
+- *Ara sürümleri neden eklediniz?* Kontrol için. Hata düzeltme sürümünde tasarım kalitesi değişmemeli. Gerçekten de hiçbir nitelik 0,005’ten fazla değişmedi; bu, ölçümün kararlı olduğunu gösteriyor.
+- *Hatalı etiketini nasıl verdiniz?* Yayın sonrası en az bir hata kaydı olan sınıf hatalı, hiç olmayan hatasız.</aside>
 </section>
