@@ -1,5 +1,5 @@
 <section id="as3-korelasyon" lang="tr">
-<div class="ust"><h2>AS3: QMOOD nitelikleri ile hata sayısı arasındaki ilişki</h2></div>
+<div class="ust"><h2>Soru 3: QMOOD nitelikleri ile hata sayısı arasındaki ilişki</h2></div>
 <div class="iki" style="gap:72px">
 <div style="width:1000px;display:flex;flex-direction:column;gap:18px">
 <p class="cap"><b>Tablo 8.</b> Spearman korelasyonları, Lucene 2.4 (644 sınıf, 63’ü hatalı)</p>
@@ -44,14 +44,14 @@
 </div>
 </div>
 </div>
-<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS3</p><div class="no"></div></div>
-<aside>**Emre** · yaklaşık 1:00
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · Soru 3</p><div class="no"></div></div>
+<aside>**Emre** · yaklaşık 0:50
 
-Şimdi iki tarafı birleştiren soruya geliyoruz. Lucene 2.4’teki 644 sınıf için hem Elif’in çıkarıcısından gelen QMOOD değerleri hem de gerçek hata sayıları elimizde.
+Şimdi iki tarafı birleştiren üçüncü soruya geldik. Lucene *(lusin)* 2.4’teki 644 sınıf için hem Elif’in programından gelen QMOOD *(kumud)* değerleri hem de gerçek hata sayıları elimizde.
 
-Burada bir tuzak var: büyük sınıflar hem daha çok hata içeriyor hem de birçok metrikte yüksek değer alıyor. Bu yüzden her ilişkiyi iki kez ölçtük: ham korelasyon ve satır sayısı sabit tutulduğundaki kısmi korelasyon.
+Burada bir tuzak var: büyük sınıflar hem daha çok hata içeriyor hem de metriklerde yüksek çıkıyor. Bu yüzden her ilişkiyi iki kez ölçtük: bir kez doğrudan, bir kez de satır sayısının etkisini çıkararak.
 
-En önemli bulgu anlaşılırlık. Anlaşılması zor sınıflar daha çok hata içeriyor ve bu ilişki satır sayısının hatayla ilişkisinden bile güçlü. Büyüklük sabit tutulunca biraz zayıflıyor ama anlamlı kalıyor. TQI’da ise sağdaki grafikte gördüğünüz gibi ilişki yarıya iniyor ve anlamsızlaşıyor. Yani AS1’deki gibi, toplam puan yine büyüklüğü ölçüyor.
+En önemli bulgu anlaşılırlık. Anlaşılması zor sınıflar daha çok hata içeriyor ve bu ilişki satır sayısınınkinden bile güçlü; büyüklüğü çıkarınca da anlamlı kalıyor. TQI’da *(ti-kyu-ay)* ise ilişki yarıya iniyor ve kayboluyor. Yani toplam puan yine büyüklüğü ölçüyor.
 
 **Hoca sorabilir:**
 - *Kısmi korelasyon nedir?* İki değişken arasındaki ilişkiyi, üçüncü bir değişkenin, burada satır sayısının etkisini çıkardıktan sonra ölçer.

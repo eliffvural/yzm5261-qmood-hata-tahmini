@@ -1,5 +1,5 @@
 <section id="ml-yontem" lang="tr">
-<div class="ust"><h2>Yöntem (AS2 ve AS3): deney düzeni</h2></div>
+<div class="ust"><h2>Yöntem (Soru 2 ve Soru 3): deney düzeni</h2></div>
 <p class="cap"><b>Tablo 3.</b> Hata tahmini deneyinin bileşenleri</p>
 <table class="tbl">
 <tr class="bas"><th style="width:17%">Bileşen</th><th style="width:51%">Seçim</th><th style="width:32%">Gerekçe</th></tr>
@@ -9,20 +9,20 @@
 <tr><td><b>Doğrulama</b></td><td>Proje içi: 5 kat × 5 tekrar, tüm modeller aynı katlarda. Projeler arası: 4 sistemle eğit, 1 sistemde test et</td><td>Eşli ve tekrarlanabilir ölçüm</td></tr>
 <tr><td><b>Ölçütler</b></td><td>MCC (birincil) ve AUC; accuracy yalnızca karşılaştırma için</td><td>Dengesiz veride güvenilir</td></tr>
 <tr><td><b>İstatistik</b></td><td>Friedman ve Nemenyi [4], Cliff’s δ, Benjamini–Hochberg düzeltmesi</td><td>Farkın anlamlılığı ve büyüklüğü</td></tr>
-<tr><td><b>Açıklama</b></td><td>SHAP [5]; AS3’te LOC sabit tutularak kısmi Spearman korelasyonu</td><td>Büyüklük etkisini ayırmak</td></tr>
+<tr><td><b>Açıklama</b></td><td>SHAP [5]; Soru 3’te LOC sabit tutularak kısmi Spearman korelasyonu</td><td>Büyüklük etkisini ayırmak</td></tr>
 </table>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Yöntem</p><div class="no"></div></div>
 <aside>**Emre** · yaklaşık 0:40
 
-Teşekkürler Elif. Makine öğrenmesi tarafında hedefimiz adil ve sızıntısız bir deney kurmaktı.
+Teşekkürler Elif. Bizim için en önemlisi adil bir deney kurmaktı.
 
-Hatalı sınıflar az olduğu için SMOTE ile azınlık sınıfını çoğalttık, ama bunu sadece eğitim verisinde yaptık. Test verisine de uygulasaydık model sınavdan önce cevap anahtarını görmüş olurdu.
+Hatalı sınıflar çok az olduğu için SMOTE *(smot)* ile hatalı sınıflardan yapay örnekler üretip veriyi dengeledik. Ama bunu sadece eğitim verisine yaptık; test verisine de yapsaydık, model sınavdan önce cevap anahtarını görmüş olurdu.
 
-Yedi sınıflandırıcıyı ve hiçbir şey öğrenmeyen bir taban modeli, beş kez tekrarlanan beş katlı çapraz doğrulamayla karşılaştırdık. Başarıyı MCC ve AUC ile ölçtük, farkları Friedman ve Nemenyi testleriyle sınadık.
+Yedi modeli ve hiçbir şey öğrenmeyen bir taban modeli, beş kez tekrarlanan beş katlı çapraz doğrulamayla karşılaştırdık. Başarıyı MCC *(em-si-si)* ve AUC *(ey-yu-si)* ile ölçtük, farkların şans olup olmadığını da Friedman *(fridmın)* ve Nemenyi testleriyle kontrol ettik.
 
 **Hoca sorabilir:**
-- *SMOTE veri sızıntısı yaratmaz mı?* SMOTE’u bir işlem hattının içine koyduk; her katta yalnızca o katın eğitim verisine uygulanıyor, test verisine hiç dokunmuyor.
-- *Neden MCC?* Karışıklık matrisinin dört hücresini de kullanan tek bir sayı. Dengesiz veride accuracy ve F1’den daha güvenilir olduğu gösterilmiş (Chicco ve Jurman, 2020).
+- *SMOTE veri sızıntısı yaratmaz mı?* SMOTE’u *(smot)* bir işlem hattının içine koyduk; her katta yalnızca o katın eğitim verisine uygulanıyor, test verisine hiç dokunmuyor.
+- *Neden MCC?* Karışıklık matrisinin dört hücresini de kullanan tek bir sayı. Dengesiz veride accuracy *(ekyurısi)* ve F1’den *(ef-van)* daha güvenilir olduğu gösterilmiş (Chicco *(kikko)* ve Jurman *(curman)*, 2020).
 - *Hiperparametre ayarı yaptınız mı?* Hayır, varsayılan ayarları kullandık. Amacımız aynı koşullarda adil bir karşılaştırmaydı; bunu geçerlilik tehdidi olarak da raporladık.
 - *Neden 5 × 5 çapraz doğrulama?* Tek bir bölünmenin şansına bağlı kalmamak için. Her model için 125 eşli ölçüm elde ettik; bu da istatistiksel testlere yetiyor.</aside>
 </section>

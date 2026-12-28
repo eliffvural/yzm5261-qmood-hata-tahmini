@@ -1,5 +1,5 @@
 <section id="as1-tqi" lang="tr">
-<div class="ust"><h2>AS1: TQI artışının kaynağı sistemin büyümesi</h2></div>
+<div class="ust"><h2>Soru 1: TQI artışının kaynağı sistemin büyümesi</h2></div>
 <div class="iki" style="gap:64px">
 <div style="width:960px;display:flex;flex-direction:column;gap:14px">
 <p class="cap"><b>Şekil 2.</b> Standart ve boyuttan arındırılmış TQI</p>
@@ -58,19 +58,19 @@
 <p style="font-size:28px;margin-top:12px">Boyut sabit tutulduğunda TQI 4,01’den 3,76’ya düşüyor (ρ = −0,69; p = 0,058).</p>
 </div>
 </div>
-<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS1</p><div class="no"></div></div>
-<aside>**Elif** · yaklaşık 1:10
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · Soru 1</p><div class="no"></div></div>
+<aside>**Elif** · yaklaşık 0:50
 
-Bu slayt projenin en önemli bulgusu. Gri çizgi standart TQI, 4,01’den 4,67’ye çıkıyor. Bordo çizgide aynı hesabı tek bir farkla yaptık: sınıf sayısını ve hiyerarşi sayısını sabit tuttuk. Yani “sistem büyümeseydi puan ne olurdu” diye sorduk. Sonuç tersine dönüyor ve puan 3,76’ya düşüyor. Bu düşüşün p değeri 0,058, yani sınırda; çünkü elimizde sadece sekiz ana sürüm var.
+Bu, projenin en önemli bulgusu. Gri çizgi normal TQI *(ti-kyu-ay)*, 4,01’den 4,67’ye çıkıyor. Bordo çizgide aynı hesabı sınıf ve hiyerarşi sayısını sabit tutarak yaptık; yani “sistem büyümeseydi puan ne olurdu?” diye sorduk. Sonuç tersine dönüyor: puan 3,76’ya düşüyor. p değeri 0,058, yani sınırda; çünkü elimizde sadece sekiz ana sürüm var.
 
-Sağdaki tablo nedenini gösteriyor. Tekrar kullanılabilirlik 0,58 artmış, ama boyut terimlerinin katkısı tek başına 0,67. Yani boyutu çıkarınca bu nitelik aslında azalıyor. İşlevsellikte de durum aynı.
+Sağdaki tablo nedenini gösteriyor: tekrar kullanılabilirlik 0,58 artmış, ama sadece boyuttan gelen katkı 0,67. Boyutu çıkarınca bu nitelik aslında düşüyor.
 
-Kısacası QMOOD’un gösterdiği iyileşme tasarımdan değil, büyümeden geliyor. Bir şirketin cirosu artarken çalışan başına verimin düşmesi gibi düşünebilirsiniz.
+Yani iyileşme tasarımdan değil, büyümeden geliyor. Cirosu artan ama çalışan başına verimi düşen bir şirket gibi düşünebilirsiniz.
 
-Şimdi hata verisi tarafına geçiyoruz; bu kısmı Emre anlatacak.
+Hata tarafını Emre anlatacak.
 
 **Hoca sorabilir:**
-- *Boyuttan arındırmak QMOOD’u değiştirmek olmuyor mu?* Orijinal TQI’yı da raporladık. Arındırma onun yerine geçmiyor, büyümenin payını ayırmak için eklediğimiz ikinci bir bakış.
+- *Boyuttan arındırmak QMOOD’u değiştirmek olmuyor mu?* Orijinal TQI’yı *(ti-kyu-ay)* da raporladık. Arındırma onun yerine geçmiyor, büyümenin payını ayırmak için eklediğimiz ikinci bir bakış.
 - *p = 0,058 anlamlı değil, nasıl yorumluyorsunuz?* Sınırda olduğunu açıkça söylüyoruz ve güçlü bir iddiada bulunmuyoruz. Ama katkı analizi aynı sonucu testten bağımsız olarak sayısal biçimde gösteriyor.
 - *Katkı analizi nasıl hesaplanıyor?* Her metrik için ağırlık çarpı normalize değerin 1’den farkı. Bu katkıların toplamı niteliğin toplam değişimine eşit; böylece artışın ne kadarının hangi metrikten geldiği görülüyor. Ayrıntısı Ek 1’de.</aside>
 </section>

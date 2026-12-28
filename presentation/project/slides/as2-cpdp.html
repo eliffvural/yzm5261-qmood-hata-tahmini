@@ -1,6 +1,6 @@
 <section id="as2-cpdp" lang="tr">
 <div class="ust">
-<h2>AS2: Projeler arası tahmin [9]</h2>
+<h2>Soru 2: Projeler arası tahmin [9]</h2>
 </div>
 <div class="lejant">
 <div class="lj"><svg width="24" height="24" viewBox="0 0 24 24" aria-label="koyu gri daire"><circle cx="12" cy="12" r="10" fill="#3A3F48"/></svg><p class="lj-yazi">Proje içi (WPDP)</p></div>
@@ -17,14 +17,14 @@
 <div class="g-satir" style="height:40px"><p style="width:290px"></p><div style="display:flex;width:750px"><p style="width:75px"></p><p class="g-eksen" style="width:150px">0,60</p><p class="g-eksen" style="width:150px">0,65</p><p class="g-eksen" style="width:150px">0,70</p><p class="g-eksen" style="width:150px">0,75</p></div><p class="g-not" style="width:240px">ROC-AUC</p></div>
 </div>
 <p style="font-size:28px">Bütün modellerde başarı düşüyor. En küçük kaybı Lojistik Regresyon yaşıyor ve projeler arası en yüksek AUC’yi o alıyor.</p>
-<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS2</p><div class="no"></div></div>
-<aside>**Emre** · yaklaşık 0:40
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · Soru 2</p><div class="no"></div></div>
+<aside>**Emre** · yaklaşık 0:30
 
-Gerçek hayatta yeni bir projenin geçmiş hata verisi olmayabilir. O zaman modeli başka projelerle eğitip yenisinde kullanmak gerekir. Biz de dört sistemle eğitip beşincide test ettik.
+Yeni bir projenin geçmiş hata kaydı olmayabilir; o zaman modeli başka projelerle eğitmek gerekir. Biz de dört projeyle eğitip beşincide test ettik.
 
-Gri nokta proje içi, bordo nokta projeler arası başarı; aradaki çizgi kaybedilen başarı. Bütün modellerde başarı düşüyor; Rastgele Orman’ın AUC’si 0,787’den 0,711’e iniyor. En az kaybı lojistik regresyon yaşıyor ve projeler arası en yüksek AUC’yi o alıyor.
+Gri nokta kendi projesindeki, bordo nokta başka projedeki başarı. Hepsinde düşüş var; Rastgele Orman’ın AUC’si *(ey-yu-si)* 0,787’den 0,711’e iniyor. En az kaybı yine lojistik regresyon yaşıyor ve bu senaryoda en iyi sonucu o veriyor.
 
 **Hoca sorabilir:**
-- *Karmaşık modeller neden daha çok kaybediyor?* Eğitim projelerinin kendine özgü kalıplarına fazla uyum sağlıyorlar. Basit model daha genel bir ilişki öğrendiği için yeni projeye daha iyi aktarılıyor. Bu, Zimmermann ve arkadaşlarının projeler arası tahminin zor olduğu bulgusuyla uyumlu.
+- *Karmaşık modeller neden daha çok kaybediyor?* Eğitim projelerinin kendine özgü kalıplarına fazla uyum sağlıyorlar. Basit model daha genel bir ilişki öğrendiği için yeni projeye daha iyi aktarılıyor. Bu, Zimmermann *(zimırman)* ve arkadaşlarının projeler arası tahminin zor olduğu bulgusuyla uyumlu.
 - *Projeler arası senaryoda SMOTE kullandınız mı?* Evet, eğitim verisine, yani dört kaynak sisteme uyguladık; test sistemine dokunmadık.</aside>
 </section>

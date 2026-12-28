@@ -1,5 +1,5 @@
 <section id="qmood-yontem" lang="tr">
-<div class="ust"><h2>Yöntem (AS1): QMOOD hesabı ve araç doğrulaması</h2></div>
+<div class="ust"><h2>Yöntem (Soru 1): QMOOD hesabı ve araç doğrulaması</h2></div>
 <div class="iki" style="gap:72px">
 <div style="width:780px;display:flex;flex-direction:column;gap:28px">
 <ol>
@@ -25,17 +25,17 @@
 </div>
 </div>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Yöntem</p><div class="no"></div></div>
-<aside>**Elif** · yaklaşık 0:50
+<aside>**Elif** · yaklaşık 0:45
 
-QMOOD metriklerini hazır bir araçla değil, kendi yazdığımız bir çıkarıcıyla hesapladık. Sebebi şu: QMOOD’un metrik tanımları araçtan araca değişiyor ve biz her sayının nereden geldiğini açıklayabilmek istedik. Metrikleri ilk sürüme göre normalize edip Bansiya ve Davis’in ağırlıklarıyla nitelikleri bulduk.
+QMOOD *(kumud)* metriklerini kendi yazdığımız bir programla hesapladık, çünkü her araç bu metrikleri biraz farklı tanımlıyor; biz her sayının nereden geldiğini açıklayabilmek istedik.
 
-Alttaki formüle bakın: tekrar kullanılabilirliğin içinde sınıf sayısı 0,5 ağırlıkla duruyor. Bu yüzden iki ek analiz yaptık. Boyuttan arındırılmış TQI’da sınıf ve hiyerarşi sayısını sabitledik, katkı analizinde de değişimi metriklere ayırdık.
+Alttaki formüle bakın: tekrar kullanılabilirliğin içinde sınıf sayısı 0,5 ağırlıkla duruyor. Az önce bahsettiğim sorun bu. Bunu ayırmak için iki ek analiz yaptık: sınıf sayısını sabit tutarak TQI’yı *(ti-kyu-ay)* yeniden hesapladık, bir de değişimin hangi metrikten geldiğine baktık; buna katkı analizi diyoruz.
 
-Kendi aracımızı doğrulamak için Lucene 2.4 değerlerimizi veri setindeki Moose aracının değerleriyle karşılaştırdık. Sınıfların yüzde 93’ü eşleşti ve bütün karşılaştırmalarda sıra korelasyonu 0,90’ın üstünde.
+Programımızın doğru ölçtüğünü de kontrol ettik: Lucene *(lusin)* 2.4 değerlerimizi veri setindeki Moose *(mus)* aracının değerleriyle karşılaştırdık. Sınıfların yüzde 93’ü eşleşti, bütün metriklerde korelasyon 0,90’ın üzerinde.
 
 **Hoca sorabilir:**
-- *Aracınızın doğru hesapladığını nereden biliyorsunuz?* Moose ile karşılaştırdık: 691 sınıfın 644’ü eşleşti, bütün korelasyonlar 0,90’ın üstünde, alan sayısında değerlerin yüzde 98’i birebir aynı. Farkların sebebini de biliyoruz.
-- *Eşleşmeyen 47 sınıf neden var?* 19’u yalnızca 2.9.0 sürümünde bulunuyor; yani veri setindeki Lucene 2.4.0’dan biraz sonraki bir ana ait. Kalanların çoğu test yardımcıları ve demo kodu.
-- *Neden ilk sürüme göre normalize ettiniz?* QMOOD’un önerdiği yöntem bu. Farklı ölçekteki metrikleri ilk sürüme oranla karşılaştırınca her sürüm aynı referansa göre okunuyor.
+- *Aracınızın doğru hesapladığını nereden biliyorsunuz?* Moose *(mus)* ile karşılaştırdık: 691 sınıfın 644’ü eşleşti, bütün korelasyonlar 0,90’ın üstünde, alan sayısında değerlerin yüzde 98’i birebir aynı. Farkların sebebini de biliyoruz.
+- *Eşleşmeyen 47 sınıf neden var?* 19’u yalnızca 2.9.0 sürümünde bulunuyor; yani veri setindeki Lucene *(lusin)* 2.4.0’dan biraz sonraki bir ana ait. Kalanların çoğu test yardımcıları ve demo kodu.
+- *Neden ilk sürüme göre normalize ettiniz?* QMOOD’un *(kumud)* önerdiği yöntem bu. Farklı ölçekteki metrikleri ilk sürüme oranla karşılaştırınca her sürüm aynı referansa göre okunuyor.
 - *Ayrıştırmada sorun yaşadınız mı?* On sürümün hiçbirinde ayrıştırılamayan dosya olmadı.</aside>
 </section>

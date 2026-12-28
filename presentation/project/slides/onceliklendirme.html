@@ -53,19 +53,19 @@
 </div>
 </div>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · Pratik karşılık</p><div class="no"></div></div>
-<aside>**Emre** · yaklaşık 0:50
+<aside>**Emre** · yaklaşık 0:55
 
-Son olarak şunu sorduk: bütün bu bulgular bir geliştiricinin işine nasıl yarar? Bir ekibin bütün kodu test edecek zamanı yoksa, sınıfları bir sıraya koyup en riskliden başlar. Biz de sınıfları dört farklı şekilde sıraladık ve kodun ilk yüzde 20’sini incelediğimizde hataların yüzde kaçını bulduğumuza baktık.
+Peki bütün bunlar bir yazılım ekibinin ne işine yarar? Bütün kodu test etmeye vakit yoksa sınıfları sıraya koyup en riskliden başlarsınız. Biz de sınıfları dört şekilde sıraladık ve kodun ilk yüzde 20’sinde hataların yüzde kaçını bulduğumuza baktık.
 
-Rastgele sırayla yüzde 20 buluyoruz. En büyük sınıflardan başlarsak sadece yüzde 10, çünkü büyük sınıflar çok emek yiyor. Makine öğrenmesi modeliyle yüzde 34. QMOOD’un anlaşılırlığına göre sıralayınca ise yüzde 41.
+Rastgele bakınca yüzde 20 buluyoruz. En büyük sınıflardan başlayınca yüzde 10, çünkü büyük sınıflar çok zaman alıyor. Makine öğrenmesi modeliyle yüzde 34, QMOOD’un *(kumud)* anlaşılırlığına göre sıralayınca ise yüzde 41.
 
-Burada önemli olan şu: anlaşılırlık hiçbir eğitim verisine ya da hata geçmişine ihtiyaç duymuyor, sadece koda bakıyor. Yani hata kaydı olmayan yeni bir projede bile ilk günden kullanılabilir ve yine de eğitilmiş modelle aynı düzeyde sonuç veriyor.
+Bence en güzel tarafı şu: anlaşılırlık ne eğitim verisi ne de hata geçmişi istiyor, sadece koda bakıyor. Yani yeni bir projede bile ilk günden kullanılabilir ve eğitilmiş modelle aynı seviyede sonuç veriyor.
 
 Sonuçları Elif toparlayacak.
 
 **Hoca sorabilir:**
-- *Neden kod oranına göre ölçtünüz?* Bir sınıfı incelemenin emeği yaklaşık olarak satır sayısıyla orantılı. Sınıf sayısına göre ölçersek büyük sınıfları öne alan sıralamalar haksız avantaj kazanıyor. Sınıf sayısına göre de ölçtük: orada da anlaşılırlık önde (yüzde 58), ama LOC ile farkı anlamlı değil.
+- *Neden kod oranına göre ölçtünüz?* Bir sınıfı incelemenin emeği yaklaşık olarak satır sayısıyla orantılı. Sınıf sayısına göre ölçersek büyük sınıfları öne alan sıralamalar haksız avantaj kazanıyor. Sınıf sayısına göre de ölçtük: orada da anlaşılırlık önde (yüzde 58), ama LOC *(el-o-si)* ile farkı anlamlı değil.
 - *Anlaşılırlık modelden gerçekten daha mı iyi?* Hayır, öyle iddia etmiyoruz. Güven aralıkları örtüşüyor, yani ikisi aynı düzeyde. Önemli olan, eğitim verisi gerektirmeyen bir ölçütün eğitilmiş modelle aynı sonucu vermesi.
-- *Anlaşılırlığı aynı veride seçmediniz mi?* Haklı bir nokta. Anlaşılırlık, AS3’te aynı veride en güçlü nitelik çıktığı için öne çıktı. Ama formülü 2002’den beri sabit ve hiçbir parametresi bu veriye göre ayarlanmadı. Yine de başka bir sistemde doğrulanması gerekiyor; bunu sınırlılık olarak belirtiyoruz.
-- *En riskli sınıflar hangileri?* Anlaşılırlığı en düşük 10 sınıfın 4’ü hatalı; genel oran yüzde 10. Örneğin SegmentReader’da 4, IndexReader’da 3 hata var.</aside>
+- *Anlaşılırlığı aynı veride seçmediniz mi?* Haklı bir nokta. Anlaşılırlık, Soru 3’te aynı veride en güçlü nitelik çıktığı için öne çıktı. Ama formülü 2002’den beri sabit ve hiçbir parametresi bu veriye göre ayarlanmadı. Yine de başka bir sistemde doğrulanması gerekiyor; bunu sınırlılık olarak belirtiyoruz.
+- *En riskli sınıflar hangileri?* Anlaşılırlığı en düşük 10 sınıfın 4’ü hatalı; genel oran yüzde 10. Örneğin SegmentReader’da *(segmınt-ridır)* 4, IndexReader’da *(indeks-ridır)* 3 hata var.</aside>
 </section>

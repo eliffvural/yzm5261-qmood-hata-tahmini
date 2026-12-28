@@ -60,14 +60,14 @@
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Veri</p><div class="no"></div></div>
 <aside>**Elif** · yaklaşık 0:45
 
-İki veri kaynağımız var. Hata verisi için D’Ambros ve arkadaşlarının Bug Prediction Dataset’ini kullandık. İçinde Lucene dâhil beş açık kaynak Java sistemi ve toplam 5371 sınıf var. Her sınıf için on yedi kod metriği ve yayın sonrası hata sayısı bulunuyor. En az bir hatası olan sınıfı hatalı kabul ettik.
+Hata verisi için Bug Prediction Dataset’i *(bag pridikşın deytaset)* kullandık; D’Ambros *(dambros)* ve arkadaşlarının hazırladığı, bu alanda çok bilinen bir veri seti. İçinde Lucene *(lusin)* dâhil beş Java *(cava)* projesi, toplam 5371 sınıf var. En az bir hatası olan sınıfa “hatalı” dedik.
 
-Tablonun son sütununa bakarsanız veri dengesiz: sınıfların sadece yüzde 16’sı hatalı, Lucene’de bu oran yüzde 9’a iniyor. Bu durum, birazdan Emre’nin anlatacağı ölçüt seçimini doğrudan etkiliyor.
+Son sütuna bakarsanız veri çok dengesiz: sınıfların sadece yüzde 16’sı hatalı, Lucene’de yüzde 9. Bu, Emre’nin anlatacağı kısmı doğrudan etkiliyor.
 
-Kalite evrimi için Lucene’i seçtik, çünkü hem on sürümün kaynak kodu erişilebilir hem de hata verisi bu veri setinde var. Grafikte sistemin 255 sınıftan 598 sınıfa çıktığını görüyorsunuz.
+Kalite tarafında da Lucene’i inceledik, çünkü hem on sürümün kaynak kodu hem de hata verisi elimizde. Grafikte gördüğünüz gibi sistem 255 sınıftan 598 sınıfa, yani iki katından fazla büyümüş.
 
 **Hoca sorabilir:**
-- *Neden Lucene? Veri seti eski değil mi?* Aynı sınıflar için hem kaynak kodu hem sınıf düzeyi hata verisi gerekiyordu; Lucene ikisini de sağlıyor. Veri seti 2010 tarihli ama hata tahmininde yaygın kullanılan bir kıyas seti, bu da sonuçlarımızı literatürle karşılaştırılabilir kılıyor.
+- *Neden Lucene? Veri seti eski değil mi?* Aynı sınıflar için hem kaynak kodu hem sınıf düzeyi hata verisi gerekiyordu; Lucene *(lusin)* ikisini de sağlıyor. Veri seti 2010 tarihli ama hata tahmininde yaygın kullanılan bir kıyas seti, bu da sonuçlarımızı literatürle karşılaştırılabilir kılıyor.
 - *Ara sürümleri neden eklediniz?* Kontrol için. Hata düzeltme sürümünde tasarım kalitesi değişmemeli. Gerçekten de hiçbir nitelik 0,005’ten fazla değişmedi; bu, ölçümün kararlı olduğunu gösteriyor.
 - *Hatalı etiketini nasıl verdiniz?* Yayın sonrası en az bir hata kaydı olan sınıf hatalı, hiç olmayan hatasız.</aside>
 </section>

@@ -3,21 +3,21 @@
 <p style="width:1600px">QMOOD [1], 11 tasarım metriğini ağırlıklı formüllerle altı kalite niteliğine dönüştürür ve sürümler arası karşılaştırmada sık kullanılır. Ancak formüller sınıf sayısını (DSC) doğrudan içerir; ayrıca QMOOD puanlarının gerçek hatalarla ilişkisi az sınanmıştır.</p>
 <table class="tbl b gir" style="--i:1">
 <tr class="bas"><th style="width:8%">Soru</th><th style="width:40%">Araştırma sorusu</th><th style="width:22%">Veri</th><th style="width:30%">Yöntem</th></tr>
-<tr><td><b>AS1</b></td><td>Lucene’in QMOOD kalite nitelikleri 10 sürümde nasıl değişti?</td><td>Lucene 1.9.1–3.0.0 kaynak kodu</td><td>QMOOD, TQI, boyuttan arındırma, katkı analizi</td></tr>
-<tr><td><b>AS2</b></td><td>Sınıf metrikleriyle hatalı sınıflar ne kadar iyi tahmin edilebilir?</td><td>BPD [2]: 5 sistem, 5371 sınıf</td><td>7 sınıflandırıcı, SMOTE, 5×5 çapraz doğrulama, SHAP</td></tr>
-<tr><td><b>AS3</b></td><td>QMOOD’un düşük puan verdiği sınıflar daha çok hata içeriyor mu?</td><td>Lucene 2.4: 644 sınıf</td><td>Spearman, LOC sabit tutularak kısmi korelasyon</td></tr>
+<tr><td><b>Soru 1</b></td><td>Lucene’in QMOOD kalite nitelikleri 10 sürümde nasıl değişti?</td><td>Lucene 1.9.1–3.0.0 kaynak kodu</td><td>QMOOD, TQI, boyuttan arındırma, katkı analizi</td></tr>
+<tr><td><b>Soru 2</b></td><td>Sınıf metrikleriyle hatalı sınıflar ne kadar iyi tahmin edilebilir?</td><td>BPD [2]: 5 sistem, 5371 sınıf</td><td>7 sınıflandırıcı, SMOTE, 5×5 çapraz doğrulama, SHAP</td></tr>
+<tr><td><b>Soru 3</b></td><td>QMOOD’un düşük puan verdiği sınıflar daha çok hata içeriyor mu?</td><td>Lucene 2.4: 644 sınıf</td><td>Spearman, LOC sabit tutularak kısmi korelasyon</td></tr>
 </table>
-<p class="not">AS3, ilk iki sorunun çıktılarını aynı sınıflar üzerinde birleştirir: QMOOD değerleri bizim çıkarıcımızdan, hata sayıları BPD’den gelir.</p>
+<p class="not">Soru 3, ilk iki sorunun çıktılarını aynı sınıflar üzerinde birleştirir: QMOOD değerleri bizim çıkarıcımızdan, hata sayıları BPD’den gelir.</p>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Giriş</p><div class="no"></div></div>
-<aside>**Elif** · yaklaşık 0:50
+<aside>**Elif** · yaklaşık 1:00
 
-QMOOD, Bansiya ve Davis’in 2002’de önerdiği bir kalite modeli. On bir tasarım metriğini ağırlıklı formüllerle tekrar kullanılabilirlik, anlaşılırlık gibi altı kalite niteliğine çeviriyor. Altısının toplamına da toplam kalite indeksi, kısaca TQI deniyor.
+QMOOD *(kumud)*, Bansiya ve Davis’in *(deyvis)* 2002’de önerdiği bir kalite modeli. Koddan on bir tasarım metriği ölçüyorsunuz, model bunları altı kalite niteliğine çeviriyor: tekrar kullanılabilirlik, anlaşılırlık gibi. Altısının toplamına da toplam kalite indeksi, kısaca TQI *(ti-kyu-ay)* diyoruz.
 
-Modeli incelerken iki şey dikkatimizi çekti. Birincisi, formüllerin bazılarında sınıf sayısı doğrudan yer alıyor. Yani sistem büyüdükçe, tasarım hiç iyileşmese bile puan artabilir. İkincisi, QMOOD’un düşük puan verdiği bir sınıfın gerçekten daha çok hata çıkarıp çıkarmadığı literatürde çok az sınanmış.
+Modelde iki şey dikkatimizi çekti. Birincisi, bazı formüllerde doğrudan sınıf sayısı var; yani sistem büyüdükçe, tasarım iyileşmese bile puan yükselebiliyor. İkincisi, QMOOD’un düşük puan verdiği sınıfların gerçekten daha çok hata çıkarıp çıkarmadığı pek sınanmamış.
 
-Bu yüzden üç soru sorduk. AS1’de Lucene’in kalitesinin on sürümde nasıl değiştiğine, AS2’de sınıf metrikleriyle hatalı sınıfları ne kadar iyi tahmin edebileceğimize, AS3’te de QMOOD’un “kalitesiz” dediği sınıfların gerçekten daha çok hata içerip içermediğine baktık.
+Buradan üç araştırma sorusu çıktı; slaytlarda Soru 1, Soru 2, Soru 3 diye göreceksiniz. Birincisi: Lucene’in *(lusin)* kalitesi on sürümde nasıl değişti? İkincisi: hatalı sınıfları ne kadar iyi tahmin edebiliriz? Üçüncüsü: QMOOD’un “kalitesiz” dediği sınıflar gerçekten daha mı çok hata içeriyor?
 
 **Hoca sorabilir:**
 - *Neden QMOOD?* Sürümler arası karşılaştırma için tasarlanmış bir model ve tek tek metrikler yerine nitelik düzeyinde yorum veriyor. Derste gördüğümüz modeller arasında evrim incelemesine en uygun olanı.
-- *Bu üç soru birbirine nasıl bağlanıyor?* AS3, AS1’in ürettiği QMOOD değerlerini ve AS2’nin kullandığı hata verisini aynı 644 Lucene sınıfında birleştiriyor.</aside>
+- *Bu üç soru birbirine nasıl bağlanıyor?* Soru 3, Soru 1’in ürettiği QMOOD *(kumud)* değerlerini ve Soru 2’nin kullandığı hata verisini aynı 644 Lucene *(lusin)* sınıfında birleştiriyor.</aside>
 </section>

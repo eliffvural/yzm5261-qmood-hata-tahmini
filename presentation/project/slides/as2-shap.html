@@ -1,5 +1,5 @@
 <section id="as2-shap" lang="tr">
-<div class="ust"><h2>AS2: Tahmine en çok katkı veren metrikler</h2></div>
+<div class="ust"><h2>Soru 2: Tahmine en çok katkı veren metrikler</h2></div>
 <div class="iki" style="gap:64px">
 <div class="grafik" style="width:990px;gap:6px">
 <p class="cap" style="margin-bottom:6px"><b>Şekil 3.</b> Rastgele Orman, ortalama |SHAP| değeri, ilk 10 metrik</p>
@@ -31,14 +31,14 @@
 <p style="font-size:28px">fanOut, beş sistemin her birinde birinci sırada.</p>
 </div>
 </div>
-<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · AS2</p><div class="no"></div></div>
-<aside>**Emre** · yaklaşık 0:45
+<div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Bulgular · Soru 2</p><div class="no"></div></div>
+<aside>**Emre** · yaklaşık 0:30
 
-Modelin hangi bilgiye dayandığını görmek için SHAP kullandık. SHAP, her metriğin her tahmine ne kadar katkı yaptığını hesaplıyor. En belirleyici metrik fanOut, yani bir sınıfın kaç başka sınıfa bağımlı olduğu. Bu sonuç beş sistemin her birinde aynı çıktı.
+Model kararını neye bakarak veriyor? Bunu SHAP *(şep)* ile inceledik; her metriğin tahmine katkısını hesaplıyor. En belirleyici metrik fanOut *(fen-aut)*, yani bir sınıfın kaç başka sınıfa bağımlı olduğu. Beş projenin hepsinde böyle.
 
-Tek tek metriklerin sırası modelden modele biraz değişiyor, çünkü metrikler birbirine çok benziyor; örneğin satır sayısıyla RFC arasındaki korelasyon 0,96. Bu yüzden metrikleri ailelere topladık. İki farklı modelde de önemin yaklaşık yarısı boyuttan, üçte biri bağlaşımdan geliyor. Kısaca hatayı en çok sınıfın büyüklüğü ve başka sınıflara bağımlılığı açıklıyor.
+Metrikler birbirine çok benzediği için onları gruplara ayırdık. İki modelde de önemin yaklaşık yarısı boyuttan, üçte biri bağımlılıktan geliyor. Kısacası hatayı en çok sınıfın büyüklüğü ve bağımlılıkları açıklıyor.
 
 **Hoca sorabilir:**
-- *SHAP’ın modelin kendi önem ölçüsünden farkı ne?* Oyun teorisindeki Shapley değerine dayanıyor; her tahmin için katkıyı ve yönünü veriyor. Ağaç modellerin kendi önem ölçüleri birbiriyle ilişkili metriklerde yanıltıcı olabiliyor.
+- *SHAP’ın modelin kendi önem ölçüsünden farkı ne?* Oyun teorisindeki Shapley *(şepli)* değerine dayanıyor; her tahmin için katkıyı ve yönünü veriyor. Ağaç modellerin kendi önem ölçüleri birbiriyle ilişkili metriklerde yanıltıcı olabiliyor.
 - *Neden Rastgele Orman ve CatBoost?* En iyi iki model. İki farklı ağaç ailesinde aynı tabloyu görmek, sonucun tek bir modele bağlı olmadığını gösteriyor.</aside>
 </section>

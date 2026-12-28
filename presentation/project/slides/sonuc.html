@@ -2,24 +2,24 @@
 <div class="ust"><h2>Sonuçlar</h2></div>
 <table class="tbl b">
 <tr class="bas"><th style="width:8%">Soru</th><th style="width:50%">Bulgu</th><th style="width:42%">Çıkarım</th></tr>
-<tr><td><b>AS1</b></td><td>TQI 4,01’den 4,67’ye yükseldi; boyuttan arındırılınca 3,76’ya düştü. Anlaşılırlık tutarlı biçimde azaldı (ρ = −0,91).</td><td>Toplam QMOOD puanı büyümeden etkileniyor; nitelik düzeyinde ve boyuttan arındırılmış olarak izlenmeli.</td></tr>
-<tr><td><b>AS2</b></td><td>En iyi model Rastgele Orman (MCC 0,351; AUC 0,787), ancak ilk beş model istatistiksel olarak eşdeğer. Belirleyici metrikler bağlaşım ve boyut.</td><td>Yorumlanabilir lojistik regresyon da aynı düzeyde. Dengesiz veride accuracy yanıltıcı.</td></tr>
-<tr><td><b>AS3</b></td><td>Anlaşılırlık, büyüklük sabitken de hatayla ilişkili (kısmi ρ = −0,165). TQI bu kontrolden sonra ilişkisini yitiriyor.</td><td>Düşen anlaşılırlık gerçek bir risk sinyali: kodun %20’si bu sıraya göre incelenince hataların %41’i bulunuyor.</td></tr>
+<tr><td><b>Soru 1</b></td><td>TQI 4,01’den 4,67’ye yükseldi; boyuttan arındırılınca 3,76’ya düştü. Anlaşılırlık tutarlı biçimde azaldı (ρ = −0,91).</td><td>Toplam QMOOD puanı büyümeden etkileniyor; nitelik düzeyinde ve boyuttan arındırılmış olarak izlenmeli.</td></tr>
+<tr><td><b>Soru 2</b></td><td>En iyi model Rastgele Orman (MCC 0,351; AUC 0,787), ancak ilk beş model istatistiksel olarak eşdeğer. Belirleyici metrikler bağlaşım ve boyut.</td><td>Yorumlanabilir lojistik regresyon da aynı düzeyde. Dengesiz veride accuracy yanıltıcı.</td></tr>
+<tr><td><b>Soru 3</b></td><td>Anlaşılırlık, büyüklük sabitken de hatayla ilişkili (kısmi ρ = −0,165). TQI bu kontrolden sonra ilişkisini yitiriyor.</td><td>Düşen anlaşılırlık gerçek bir risk sinyali: kodun %20’si bu sıraya göre incelenince hataların %41’i bulunuyor.</td></tr>
 </table>
 <div class="sira2" style="gap:64px;margin-top:8px">
-<div style="display:flex;flex-direction:column;gap:8px"><h3>Sınırlılıklar</h3><p style="font-size:28px">AS1 ve AS3 tek sisteme dayanıyor; hiperparametre ayarı yapılmadı; korelasyonlar zayıf ile orta düzeyde ve nedensellik göstermiyor.</p></div>
+<div style="display:flex;flex-direction:column;gap:8px"><h3>Sınırlılıklar</h3><p style="font-size:28px">Soru 1 ve Soru 3 tek sisteme dayanıyor; hiperparametre ayarı yapılmadı; korelasyonlar zayıf ile orta düzeyde ve nedensellik göstermiyor.</p></div>
 <div style="display:flex;flex-direction:column;gap:8px"><h3>Gelecek çalışma</h3><p style="font-size:28px">Farklı alanlardan birden çok sisteme genişletmek ve hiperparametre optimizasyonunun etkisini ölçmek.</p></div>
 </div>
 <div class="alt"><p class="alt-yazi">E. Vural, E. Taş · YZM 5261</p><p class="alt-yazi">Sonuç</p><div class="no"></div></div>
-<aside>**Elif** · yaklaşık 0:50
+<aside>**Elif** · yaklaşık 0:45
 
-Teşekkürler Emre. Toparlarsak: AS1’de QMOOD Lucene’in kalitesinin arttığını söylüyor, ama büyümeyi çıkarınca kalite azalıyor ve anlaşılırlık sürekli düşüyor. AS2’de hatalı sınıfları orta düzeyde tahmin edebiliyoruz; en belirleyici bilgi bağlaşım ile boyut.
+Teşekkürler Emre. Toparlarsak: birinci soruda QMOOD *(kumud)* kalitenin arttığını söylüyor, ama büyümeyi çıkarınca kalite düşüyor ve anlaşılırlık sürekli geriliyor. İkinci soruda hatalı sınıfları orta düzeyde tahmin edebildik; en belirleyici bilgi büyüklük ve bağımlılık.
 
-AS3’te iki taraf birleşiyor: AS1’de düşen anlaşılırlık, büyüklükten bağımsız olarak hatayla ilişkili ve test önceliklendirmede eğitilmiş bir model kadar işe yarıyor. Yani bu düşüş soyut bir puan değil, gerçek bir risk sinyali.
+Üçüncü soruda ikisi birleşiyor: düşen o anlaşılırlık, büyüklükten bağımsız olarak hatayla ilişkili ve hangi sınıfın önce test edileceğini seçerken eğitilmiş bir model kadar işe yarıyor. Yani bu düşüş gerçek bir risk işareti.
 
-Sınırlılıklarımız da var: analiz tek sisteme dayanıyor ve korelasyonlar nedensellik göstermiyor. İleride bunu başka sistemlerde doğrulamak istiyoruz. Dinlediğiniz için teşekkürler.
+Sınırlılığımız da var: tek bir sistem inceledik ve korelasyon nedensellik demek değil. İleride başka sistemlerde de denemek istiyoruz. Dinlediğiniz için teşekkür ederiz.
 
 **Hoca sorabilir:**
-- *Bu sonuç pratikte ne işe yarar?* QMOOD kullanan biri toplam puana değil, nitelik düzeyine ve boyuttan arındırılmış değere bakmalı. Anlaşılırlığı düşen sınıflar da yeniden düzenleme ve test önceliği için aday.
+- *Bu sonuç pratikte ne işe yarar?* QMOOD *(kumud)* kullanan biri toplam puana değil, nitelik düzeyine ve boyuttan arındırılmış değere bakmalı. Anlaşılırlığı düşen sınıflar da yeniden düzenleme ve test önceliği için aday.
 - *Başka sistemlerde de aynı sonuç çıkar mı?* Bilmiyoruz; bu bir dış geçerlilik tehdidi. Bu yüzden gelecek çalışma olarak farklı sistemlere genişletmeyi öneriyoruz.</aside>
 </section>
